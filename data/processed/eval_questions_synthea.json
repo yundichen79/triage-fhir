@@ -1,0 +1,3574 @@
+[
+  {
+    "id": "demo_0000",
+    "question": "What is the birth date of patient 178186?",
+    "ground_truth_answer": "1956-09-02",
+    "ground_truth_resource_ids": [
+      "Patient/178186"
+    ],
+    "patient_subject_id": "178186"
+  },
+  {
+    "id": "dgender_0001",
+    "question": "What is the gender of patient 178186?",
+    "ground_truth_answer": "female",
+    "ground_truth_resource_ids": [
+      "Patient/178186"
+    ],
+    "patient_subject_id": "178186"
+  },
+  {
+    "id": "dcond_0002",
+    "question": "How many conditions does patient 178186 have?",
+    "ground_truth_answer": "38",
+    "ground_truth_resource_ids": [
+      "178188",
+      "178195",
+      "178201",
+      "178207",
+      "178213",
+      "178219",
+      "178227",
+      "178243",
+      "178244",
+      "178245"
+    ],
+    "patient_subject_id": "178186"
+  },
+  {
+    "id": "denc_0003",
+    "question": "How many encounters does patient 178186 have?",
+    "ground_truth_answer": "46",
+    "ground_truth_resource_ids": [
+      "178187",
+      "178194",
+      "178200",
+      "178206",
+      "178212",
+      "178218",
+      "178226",
+      "178232",
+      "178242",
+      "178257"
+    ],
+    "patient_subject_id": "178186"
+  },
+  {
+    "id": "dmed_0004",
+    "question": "How many medication requests does patient 178186 have?",
+    "ground_truth_answer": "39",
+    "ground_truth_resource_ids": [
+      "178233",
+      "178247",
+      "178250",
+      "178258",
+      "178305",
+      "178308",
+      "178342",
+      "178373",
+      "178376",
+      "178409"
+    ],
+    "patient_subject_id": "178186"
+  },
+  {
+    "id": "dwt_0005",
+    "question": "What was the most recent body weight (kg) recorded for patient 178186?",
+    "ground_truth_answer": "73.1",
+    "ground_truth_resource_ids": [
+      "Observation/179016"
+    ],
+    "patient_subject_id": "178186"
+  },
+  {
+    "id": "dbmi_0006",
+    "question": "What was the most recent BMI recorded for patient 178186?",
+    "ground_truth_answer": "28.0",
+    "ground_truth_resource_ids": [
+      "Observation/179017"
+    ],
+    "patient_subject_id": "178186"
+  },
+  {
+    "id": "dhr_0007",
+    "question": "What was the most recent heart rate recorded for patient 178186?",
+    "ground_truth_answer": "95.0",
+    "ground_truth_resource_ids": [
+      "Observation/179019"
+    ],
+    "patient_subject_id": "178186"
+  },
+  {
+    "id": "demo_0008",
+    "question": "What is the birth date of patient 179097?",
+    "ground_truth_answer": "1944-06-26",
+    "ground_truth_resource_ids": [
+      "Patient/179097"
+    ],
+    "patient_subject_id": "179097"
+  },
+  {
+    "id": "dgender_0009",
+    "question": "What is the gender of patient 179097?",
+    "ground_truth_answer": "female",
+    "ground_truth_resource_ids": [
+      "Patient/179097"
+    ],
+    "patient_subject_id": "179097"
+  },
+  {
+    "id": "dcond_0010",
+    "question": "How many conditions does patient 179097 have?",
+    "ground_truth_answer": "35",
+    "ground_truth_resource_ids": [
+      "179099",
+      "179106",
+      "179112",
+      "179118",
+      "179124",
+      "179130",
+      "179140",
+      "179146",
+      "179152",
+      "179158"
+    ],
+    "patient_subject_id": "179097"
+  },
+  {
+    "id": "denc_0011",
+    "question": "How many encounters does patient 179097 have?",
+    "ground_truth_answer": "78",
+    "ground_truth_resource_ids": [
+      "179098",
+      "179105",
+      "179111",
+      "179117",
+      "179123",
+      "179129",
+      "179139",
+      "179145",
+      "179151",
+      "179157"
+    ],
+    "patient_subject_id": "179097"
+  },
+  {
+    "id": "dmed_0012",
+    "question": "How many medication requests does patient 179097 have?",
+    "ground_truth_answer": "51",
+    "ground_truth_resource_ids": [
+      "179171",
+      "179190",
+      "179205",
+      "179244",
+      "179254",
+      "179263",
+      "179316",
+      "179326",
+      "179335",
+      "179344"
+    ],
+    "patient_subject_id": "179097"
+  },
+  {
+    "id": "dwt_0013",
+    "question": "What was the most recent body weight (kg) recorded for patient 179097?",
+    "ground_truth_answer": "74.3",
+    "ground_truth_resource_ids": [
+      "Observation/180028"
+    ],
+    "patient_subject_id": "179097"
+  },
+  {
+    "id": "dbmi_0014",
+    "question": "What was the most recent BMI recorded for patient 179097?",
+    "ground_truth_answer": "27.9",
+    "ground_truth_resource_ids": [
+      "Observation/180029"
+    ],
+    "patient_subject_id": "179097"
+  },
+  {
+    "id": "dhr_0015",
+    "question": "What was the most recent heart rate recorded for patient 179097?",
+    "ground_truth_answer": "68.0",
+    "ground_truth_resource_ids": [
+      "Observation/180031"
+    ],
+    "patient_subject_id": "179097"
+  },
+  {
+    "id": "demo_0016",
+    "question": "What is the birth date of patient 180145?",
+    "ground_truth_answer": "1958-06-07",
+    "ground_truth_resource_ids": [
+      "Patient/180145"
+    ],
+    "patient_subject_id": "180145"
+  },
+  {
+    "id": "dgender_0017",
+    "question": "What is the gender of patient 180145?",
+    "ground_truth_answer": "female",
+    "ground_truth_resource_ids": [
+      "Patient/180145"
+    ],
+    "patient_subject_id": "180145"
+  },
+  {
+    "id": "dcond_0018",
+    "question": "How many conditions does patient 180145 have?",
+    "ground_truth_answer": "37",
+    "ground_truth_resource_ids": [
+      "180147",
+      "180148",
+      "180149",
+      "180159",
+      "180165",
+      "180172",
+      "180178",
+      "180185",
+      "180191",
+      "180198"
+    ],
+    "patient_subject_id": "180145"
+  },
+  {
+    "id": "denc_0019",
+    "question": "How many encounters does patient 180145 have?",
+    "ground_truth_answer": "53",
+    "ground_truth_resource_ids": [
+      "180146",
+      "180158",
+      "180164",
+      "180171",
+      "180177",
+      "180184",
+      "180190",
+      "180197",
+      "180203",
+      "180211"
+    ],
+    "patient_subject_id": "180145"
+  },
+  {
+    "id": "dmed_0020",
+    "question": "How many medication requests does patient 180145 have?",
+    "ground_truth_answer": "14",
+    "ground_truth_resource_ids": [
+      "180281",
+      "180351",
+      "180427",
+      "180517",
+      "180620",
+      "180702",
+      "180788",
+      "180857",
+      "180878",
+      "181077"
+    ],
+    "patient_subject_id": "180145"
+  },
+  {
+    "id": "dwt_0021",
+    "question": "What was the most recent body weight (kg) recorded for patient 180145?",
+    "ground_truth_answer": "50.4",
+    "ground_truth_resource_ids": [
+      "Observation/181240"
+    ],
+    "patient_subject_id": "180145"
+  },
+  {
+    "id": "dbmi_0022",
+    "question": "What was the most recent BMI recorded for patient 180145?",
+    "ground_truth_answer": "21.0",
+    "ground_truth_resource_ids": [
+      "Observation/181241"
+    ],
+    "patient_subject_id": "180145"
+  },
+  {
+    "id": "dhr_0023",
+    "question": "What was the most recent heart rate recorded for patient 180145?",
+    "ground_truth_answer": "95.0",
+    "ground_truth_resource_ids": [
+      "Observation/181243"
+    ],
+    "patient_subject_id": "180145"
+  },
+  {
+    "id": "demo_0024",
+    "question": "What is the birth date of patient 181314?",
+    "ground_truth_answer": "1996-03-27",
+    "ground_truth_resource_ids": [
+      "Patient/181314"
+    ],
+    "patient_subject_id": "181314"
+  },
+  {
+    "id": "dgender_0025",
+    "question": "What is the gender of patient 181314?",
+    "ground_truth_answer": "male",
+    "ground_truth_resource_ids": [
+      "Patient/181314"
+    ],
+    "patient_subject_id": "181314"
+  },
+  {
+    "id": "dcond_0026",
+    "question": "How many conditions does patient 181314 have?",
+    "ground_truth_answer": "20",
+    "ground_truth_resource_ids": [
+      "181331",
+      "181337",
+      "181343",
+      "181344",
+      "181350",
+      "181351",
+      "181357",
+      "181358",
+      "181359",
+      "181365"
+    ],
+    "patient_subject_id": "181314"
+  },
+  {
+    "id": "denc_0027",
+    "question": "How many encounters does patient 181314 have?",
+    "ground_truth_answer": "20",
+    "ground_truth_resource_ids": [
+      "181315",
+      "181330",
+      "181336",
+      "181342",
+      "181349",
+      "181356",
+      "181364",
+      "181410",
+      "181417",
+      "181425"
+    ],
+    "patient_subject_id": "181314"
+  },
+  {
+    "id": "dmed_0028",
+    "question": "How many medication requests does patient 181314 have?",
+    "ground_truth_answer": "2",
+    "ground_truth_resource_ids": [
+      "181318",
+      "181321"
+    ],
+    "patient_subject_id": "181314"
+  },
+  {
+    "id": "dwt_0029",
+    "question": "What was the most recent body weight (kg) recorded for patient 181314?",
+    "ground_truth_answer": "92.6",
+    "ground_truth_resource_ids": [
+      "Observation/181506"
+    ],
+    "patient_subject_id": "181314"
+  },
+  {
+    "id": "dbmi_0030",
+    "question": "What was the most recent BMI recorded for patient 181314?",
+    "ground_truth_answer": "24.8",
+    "ground_truth_resource_ids": [
+      "Observation/181507"
+    ],
+    "patient_subject_id": "181314"
+  },
+  {
+    "id": "dhr_0031",
+    "question": "What was the most recent heart rate recorded for patient 181314?",
+    "ground_truth_answer": "69.0",
+    "ground_truth_resource_ids": [
+      "Observation/181509"
+    ],
+    "patient_subject_id": "181314"
+  },
+  {
+    "id": "demo_0032",
+    "question": "What is the birth date of patient 181559?",
+    "ground_truth_answer": "1946-11-02",
+    "ground_truth_resource_ids": [
+      "Patient/181559"
+    ],
+    "patient_subject_id": "181559"
+  },
+  {
+    "id": "dgender_0033",
+    "question": "What is the gender of patient 181559?",
+    "ground_truth_answer": "male",
+    "ground_truth_resource_ids": [
+      "Patient/181559"
+    ],
+    "patient_subject_id": "181559"
+  },
+  {
+    "id": "dcond_0034",
+    "question": "How many conditions does patient 181559 have?",
+    "ground_truth_answer": "86",
+    "ground_truth_resource_ids": [
+      "181570",
+      "181576",
+      "181582",
+      "181588",
+      "181594",
+      "181600",
+      "181608",
+      "181614",
+      "181620",
+      "181626"
+    ],
+    "patient_subject_id": "181559"
+  },
+  {
+    "id": "denc_0035",
+    "question": "How many encounters does patient 181559 have?",
+    "ground_truth_answer": "415",
+    "ground_truth_resource_ids": [
+      "181560",
+      "181569",
+      "181575",
+      "181581",
+      "181587",
+      "181593",
+      "181599",
+      "181607",
+      "181613",
+      "181619"
+    ],
+    "patient_subject_id": "181559"
+  },
+  {
+    "id": "dmed_0036",
+    "question": "How many medication requests does patient 181559 have?",
+    "ground_truth_answer": "76",
+    "ground_truth_resource_ids": [
+      "181699",
+      "181702",
+      "181759",
+      "181762",
+      "181828",
+      "181831",
+      "181887",
+      "181890",
+      "181956",
+      "181959"
+    ],
+    "patient_subject_id": "181559"
+  },
+  {
+    "id": "dwt_0037",
+    "question": "What was the most recent body weight (kg) recorded for patient 181559?",
+    "ground_truth_answer": "90.2",
+    "ground_truth_resource_ids": [
+      "Observation/187604"
+    ],
+    "patient_subject_id": "181559"
+  },
+  {
+    "id": "dbmi_0038",
+    "question": "What was the most recent BMI recorded for patient 181559?",
+    "ground_truth_answer": "28.4",
+    "ground_truth_resource_ids": [
+      "Observation/187605"
+    ],
+    "patient_subject_id": "181559"
+  },
+  {
+    "id": "dhr_0039",
+    "question": "What was the most recent heart rate recorded for patient 181559?",
+    "ground_truth_answer": "69.0",
+    "ground_truth_resource_ids": [
+      "Observation/187607"
+    ],
+    "patient_subject_id": "181559"
+  },
+  {
+    "id": "demo_0040",
+    "question": "What is the birth date of patient 188116?",
+    "ground_truth_answer": "1994-07-28",
+    "ground_truth_resource_ids": [
+      "Patient/188116"
+    ],
+    "patient_subject_id": "188116"
+  },
+  {
+    "id": "dgender_0041",
+    "question": "What is the gender of patient 188116?",
+    "ground_truth_answer": "female",
+    "ground_truth_resource_ids": [
+      "Patient/188116"
+    ],
+    "patient_subject_id": "188116"
+  },
+  {
+    "id": "dcond_0042",
+    "question": "How many conditions does patient 188116 have?",
+    "ground_truth_answer": "28",
+    "ground_truth_resource_ids": [
+      "188118",
+      "188124",
+      "188130",
+      "188137",
+      "188138",
+      "188139",
+      "188145",
+      "188151",
+      "188177",
+      "188178"
+    ],
+    "patient_subject_id": "188116"
+  },
+  {
+    "id": "denc_0043",
+    "question": "How many encounters does patient 188116 have?",
+    "ground_truth_answer": "88",
+    "ground_truth_resource_ids": [
+      "188117",
+      "188123",
+      "188129",
+      "188136",
+      "188144",
+      "188150",
+      "188156",
+      "188162",
+      "188170",
+      "188176"
+    ],
+    "patient_subject_id": "188116"
+  },
+  {
+    "id": "dmed_0044",
+    "question": "How many medication requests does patient 188116 have?",
+    "ground_truth_answer": "7",
+    "ground_truth_resource_ids": [
+      "188163",
+      "188243",
+      "188274",
+      "188298",
+      "188331",
+      "188404",
+      "188749"
+    ],
+    "patient_subject_id": "188116"
+  },
+  {
+    "id": "dwt_0045",
+    "question": "What was the most recent body weight (kg) recorded for patient 188116?",
+    "ground_truth_answer": "71.7",
+    "ground_truth_resource_ids": [
+      "Observation/188907"
+    ],
+    "patient_subject_id": "188116"
+  },
+  {
+    "id": "dbmi_0046",
+    "question": "What was the most recent BMI recorded for patient 188116?",
+    "ground_truth_answer": "30.1",
+    "ground_truth_resource_ids": [
+      "Observation/188908"
+    ],
+    "patient_subject_id": "188116"
+  },
+  {
+    "id": "dhr_0047",
+    "question": "What was the most recent heart rate recorded for patient 188116?",
+    "ground_truth_answer": "67.0",
+    "ground_truth_resource_ids": [
+      "Observation/188910"
+    ],
+    "patient_subject_id": "188116"
+  },
+  {
+    "id": "demo_0048",
+    "question": "What is the birth date of patient 189018?",
+    "ground_truth_answer": "1964-09-29",
+    "ground_truth_resource_ids": [
+      "Patient/189018"
+    ],
+    "patient_subject_id": "189018"
+  },
+  {
+    "id": "dgender_0049",
+    "question": "What is the gender of patient 189018?",
+    "ground_truth_answer": "female",
+    "ground_truth_resource_ids": [
+      "Patient/189018"
+    ],
+    "patient_subject_id": "189018"
+  },
+  {
+    "id": "dcond_0050",
+    "question": "How many conditions does patient 189018 have?",
+    "ground_truth_answer": "49",
+    "ground_truth_resource_ids": [
+      "189020",
+      "189026",
+      "189032",
+      "189038",
+      "189046",
+      "189052",
+      "189063",
+      "189064",
+      "189080",
+      "189081"
+    ],
+    "patient_subject_id": "189018"
+  },
+  {
+    "id": "denc_0051",
+    "question": "How many encounters does patient 189018 have?",
+    "ground_truth_answer": "39",
+    "ground_truth_resource_ids": [
+      "189019",
+      "189025",
+      "189031",
+      "189037",
+      "189045",
+      "189051",
+      "189062",
+      "189069",
+      "189079",
+      "189086"
+    ],
+    "patient_subject_id": "189018"
+  },
+  {
+    "id": "dmed_0052",
+    "question": "How many medication requests does patient 189018 have?",
+    "ground_truth_answer": "99",
+    "ground_truth_resource_ids": [
+      "189053",
+      "189070",
+      "189087",
+      "189090",
+      "189093",
+      "189119",
+      "189122",
+      "189125",
+      "189171",
+      "189174"
+    ],
+    "patient_subject_id": "189018"
+  },
+  {
+    "id": "dwt_0053",
+    "question": "What was the most recent body weight (kg) recorded for patient 189018?",
+    "ground_truth_answer": "77.4",
+    "ground_truth_resource_ids": [
+      "Observation/190824"
+    ],
+    "patient_subject_id": "189018"
+  },
+  {
+    "id": "dbmi_0054",
+    "question": "What was the most recent BMI recorded for patient 189018?",
+    "ground_truth_answer": "28.9",
+    "ground_truth_resource_ids": [
+      "Observation/190825"
+    ],
+    "patient_subject_id": "189018"
+  },
+  {
+    "id": "dhr_0055",
+    "question": "What was the most recent heart rate recorded for patient 189018?",
+    "ground_truth_answer": "64.0",
+    "ground_truth_resource_ids": [
+      "Observation/190827"
+    ],
+    "patient_subject_id": "189018"
+  },
+  {
+    "id": "demo_0056",
+    "question": "What is the birth date of patient 190877?",
+    "ground_truth_answer": "1988-12-23",
+    "ground_truth_resource_ids": [
+      "Patient/190877"
+    ],
+    "patient_subject_id": "190877"
+  },
+  {
+    "id": "dgender_0057",
+    "question": "What is the gender of patient 190877?",
+    "ground_truth_answer": "female",
+    "ground_truth_resource_ids": [
+      "Patient/190877"
+    ],
+    "patient_subject_id": "190877"
+  },
+  {
+    "id": "dcond_0058",
+    "question": "How many conditions does patient 190877 have?",
+    "ground_truth_answer": "34",
+    "ground_truth_resource_ids": [
+      "190879",
+      "190892",
+      "190898",
+      "190904",
+      "190910",
+      "190911",
+      "190917",
+      "190930",
+      "190936",
+      "190965"
+    ],
+    "patient_subject_id": "190877"
+  },
+  {
+    "id": "denc_0059",
+    "question": "How many encounters does patient 190877 have?",
+    "ground_truth_answer": "88",
+    "ground_truth_resource_ids": [
+      "190878",
+      "190884",
+      "190891",
+      "190897",
+      "190903",
+      "190909",
+      "190916",
+      "190922",
+      "190929",
+      "190935"
+    ],
+    "patient_subject_id": "190877"
+  },
+  {
+    "id": "dmed_0060",
+    "question": "How many medication requests does patient 190877 have?",
+    "ground_truth_answer": "4",
+    "ground_truth_resource_ids": [
+      "190949",
+      "190957",
+      "191198",
+      "191201"
+    ],
+    "patient_subject_id": "190877"
+  },
+  {
+    "id": "dwt_0061",
+    "question": "What was the most recent body weight (kg) recorded for patient 190877?",
+    "ground_truth_answer": "83.1",
+    "ground_truth_resource_ids": [
+      "Observation/191708"
+    ],
+    "patient_subject_id": "190877"
+  },
+  {
+    "id": "dbmi_0062",
+    "question": "What was the most recent BMI recorded for patient 190877?",
+    "ground_truth_answer": "28.9",
+    "ground_truth_resource_ids": [
+      "Observation/191709"
+    ],
+    "patient_subject_id": "190877"
+  },
+  {
+    "id": "dhr_0063",
+    "question": "What was the most recent heart rate recorded for patient 190877?",
+    "ground_truth_answer": "92.0",
+    "ground_truth_resource_ids": [
+      "Observation/191711"
+    ],
+    "patient_subject_id": "190877"
+  },
+  {
+    "id": "demo_0064",
+    "question": "What is the birth date of patient 191746?",
+    "ground_truth_answer": "2007-08-25",
+    "ground_truth_resource_ids": [
+      "Patient/191746"
+    ],
+    "patient_subject_id": "191746"
+  },
+  {
+    "id": "dgender_0065",
+    "question": "What is the gender of patient 191746?",
+    "ground_truth_answer": "female",
+    "ground_truth_resource_ids": [
+      "Patient/191746"
+    ],
+    "patient_subject_id": "191746"
+  },
+  {
+    "id": "dcond_0066",
+    "question": "How many conditions does patient 191746 have?",
+    "ground_truth_answer": "20",
+    "ground_truth_resource_ids": [
+      "191748",
+      "191773",
+      "191774",
+      "191798",
+      "191837",
+      "191873",
+      "191914",
+      "191948",
+      "191949",
+      "191973"
+    ],
+    "patient_subject_id": "191746"
+  },
+  {
+    "id": "denc_0067",
+    "question": "How many encounters does patient 191746 have?",
+    "ground_truth_answer": "28",
+    "ground_truth_resource_ids": [
+      "191747",
+      "191765",
+      "191772",
+      "191791",
+      "191797",
+      "191829",
+      "191836",
+      "191865",
+      "191872",
+      "191894"
+    ],
+    "patient_subject_id": "191746"
+  },
+  {
+    "id": "dmed_0068",
+    "question": "How many medication requests does patient 191746 have?",
+    "ground_truth_answer": "5",
+    "ground_truth_resource_ids": [
+      "191975",
+      "192034",
+      "192060",
+      "192101",
+      "192145"
+    ],
+    "patient_subject_id": "191746"
+  },
+  {
+    "id": "dwt_0069",
+    "question": "What was the most recent body weight (kg) recorded for patient 191746?",
+    "ground_truth_answer": "63.1",
+    "ground_truth_resource_ids": [
+      "Observation/192116"
+    ],
+    "patient_subject_id": "191746"
+  },
+  {
+    "id": "dbmi_0070",
+    "question": "What was the most recent BMI recorded for patient 191746?",
+    "ground_truth_answer": "21.2",
+    "ground_truth_resource_ids": [
+      "Observation/192117"
+    ],
+    "patient_subject_id": "191746"
+  },
+  {
+    "id": "dhr_0071",
+    "question": "What was the most recent heart rate recorded for patient 191746?",
+    "ground_truth_answer": "80.0",
+    "ground_truth_resource_ids": [
+      "Observation/192120"
+    ],
+    "patient_subject_id": "191746"
+  },
+  {
+    "id": "demo_0072",
+    "question": "What is the birth date of patient 192153?",
+    "ground_truth_answer": "1958-10-29",
+    "ground_truth_resource_ids": [
+      "Patient/192153"
+    ],
+    "patient_subject_id": "192153"
+  },
+  {
+    "id": "dgender_0073",
+    "question": "What is the gender of patient 192153?",
+    "ground_truth_answer": "male",
+    "ground_truth_resource_ids": [
+      "Patient/192153"
+    ],
+    "patient_subject_id": "192153"
+  },
+  {
+    "id": "dcond_0074",
+    "question": "How many conditions does patient 192153 have?",
+    "ground_truth_answer": "34",
+    "ground_truth_resource_ids": [
+      "192155",
+      "192156",
+      "192162",
+      "192168",
+      "192174",
+      "192180",
+      "192181",
+      "192182",
+      "192206",
+      "192207"
+    ],
+    "patient_subject_id": "192153"
+  },
+  {
+    "id": "denc_0075",
+    "question": "How many encounters does patient 192153 have?",
+    "ground_truth_answer": "37",
+    "ground_truth_resource_ids": [
+      "192154",
+      "192161",
+      "192167",
+      "192173",
+      "192179",
+      "192187",
+      "192197",
+      "192205",
+      "192257",
+      "192265"
+    ],
+    "patient_subject_id": "192153"
+  },
+  {
+    "id": "dmed_0076",
+    "question": "How many medication requests does patient 192153 have?",
+    "ground_truth_answer": "20",
+    "ground_truth_resource_ids": [
+      "192188",
+      "192198",
+      "192286",
+      "192316",
+      "192388",
+      "192418",
+      "192456",
+      "192459",
+      "192518",
+      "192562"
+    ],
+    "patient_subject_id": "192153"
+  },
+  {
+    "id": "dwt_0077",
+    "question": "What was the most recent body weight (kg) recorded for patient 192153?",
+    "ground_truth_answer": "70.6",
+    "ground_truth_resource_ids": [
+      "Observation/192842"
+    ],
+    "patient_subject_id": "192153"
+  },
+  {
+    "id": "dbmi_0078",
+    "question": "What was the most recent BMI recorded for patient 192153?",
+    "ground_truth_answer": "20.1",
+    "ground_truth_resource_ids": [
+      "Observation/192843"
+    ],
+    "patient_subject_id": "192153"
+  },
+  {
+    "id": "dhr_0079",
+    "question": "What was the most recent heart rate recorded for patient 192153?",
+    "ground_truth_answer": "80.0",
+    "ground_truth_resource_ids": [
+      "Observation/192845"
+    ],
+    "patient_subject_id": "192153"
+  },
+  {
+    "id": "demo_0080",
+    "question": "What is the birth date of patient 192908?",
+    "ground_truth_answer": "2021-07-13",
+    "ground_truth_resource_ids": [
+      "Patient/192908"
+    ],
+    "patient_subject_id": "192908"
+  },
+  {
+    "id": "dgender_0081",
+    "question": "What is the gender of patient 192908?",
+    "ground_truth_answer": "male",
+    "ground_truth_resource_ids": [
+      "Patient/192908"
+    ],
+    "patient_subject_id": "192908"
+  },
+  {
+    "id": "dcond_0082",
+    "question": "How many conditions does patient 192908 have?",
+    "ground_truth_answer": "9",
+    "ground_truth_resource_ids": [
+      "192910",
+      "192975",
+      "193040",
+      "193061",
+      "193089",
+      "193116",
+      "193148",
+      "193200",
+      "193237"
+    ],
+    "patient_subject_id": "192908"
+  },
+  {
+    "id": "denc_0083",
+    "question": "How many encounters does patient 192908 have?",
+    "ground_truth_answer": "22",
+    "ground_truth_resource_ids": [
+      "192909",
+      "192938",
+      "192954",
+      "192974",
+      "192984",
+      "193004",
+      "193019",
+      "193039",
+      "193045",
+      "193060"
+    ],
+    "patient_subject_id": "192908"
+  },
+  {
+    "id": "dmed_0084",
+    "question": "How many medication requests does patient 192908 have?",
+    "ground_truth_answer": "1",
+    "ground_truth_resource_ids": [
+      "192977"
+    ],
+    "patient_subject_id": "192908"
+  },
+  {
+    "id": "dwt_0085",
+    "question": "What was the most recent body weight (kg) recorded for patient 192908?",
+    "ground_truth_answer": "18.3",
+    "ground_truth_resource_ids": [
+      "Observation/193240"
+    ],
+    "patient_subject_id": "192908"
+  },
+  {
+    "id": "dbmi_0086",
+    "question": "What was the most recent BMI recorded for patient 192908?",
+    "ground_truth_answer": "18.5",
+    "ground_truth_resource_ids": [
+      "Observation/193244"
+    ],
+    "patient_subject_id": "192908"
+  },
+  {
+    "id": "dhr_0087",
+    "question": "What was the most recent heart rate recorded for patient 192908?",
+    "ground_truth_answer": "63.0",
+    "ground_truth_resource_ids": [
+      "Observation/193247"
+    ],
+    "patient_subject_id": "192908"
+  },
+  {
+    "id": "demo_0088",
+    "question": "What is the birth date of patient 193257?",
+    "ground_truth_answer": "2008-03-11",
+    "ground_truth_resource_ids": [
+      "Patient/193257"
+    ],
+    "patient_subject_id": "193257"
+  },
+  {
+    "id": "dgender_0089",
+    "question": "What is the gender of patient 193257?",
+    "ground_truth_answer": "female",
+    "ground_truth_resource_ids": [
+      "Patient/193257"
+    ],
+    "patient_subject_id": "193257"
+  },
+  {
+    "id": "dcond_0090",
+    "question": "How many conditions does patient 193257 have?",
+    "ground_truth_answer": "17",
+    "ground_truth_resource_ids": [
+      "193259",
+      "193295",
+      "193333",
+      "193339",
+      "193340",
+      "193351",
+      "193373",
+      "193380",
+      "193381",
+      "193382"
+    ],
+    "patient_subject_id": "193257"
+  },
+  {
+    "id": "denc_0091",
+    "question": "How many encounters does patient 193257 have?",
+    "ground_truth_answer": "22",
+    "ground_truth_resource_ids": [
+      "193258",
+      "193264",
+      "193279",
+      "193294",
+      "193326",
+      "193332",
+      "193338",
+      "193350",
+      "193372",
+      "193379"
+    ],
+    "patient_subject_id": "193257"
+  },
+  {
+    "id": "dmed_0092",
+    "question": "How many medication requests does patient 193257 have?",
+    "ground_truth_answer": "4",
+    "ground_truth_resource_ids": [
+      "193341",
+      "193519",
+      "193565",
+      "193598"
+    ],
+    "patient_subject_id": "193257"
+  },
+  {
+    "id": "dwt_0093",
+    "question": "What was the most recent body weight (kg) recorded for patient 193257?",
+    "ground_truth_answer": "76.9",
+    "ground_truth_resource_ids": [
+      "Observation/193575"
+    ],
+    "patient_subject_id": "193257"
+  },
+  {
+    "id": "dbmi_0094",
+    "question": "What was the most recent BMI recorded for patient 193257?",
+    "ground_truth_answer": "28.0",
+    "ground_truth_resource_ids": [
+      "Observation/193576"
+    ],
+    "patient_subject_id": "193257"
+  },
+  {
+    "id": "dhr_0095",
+    "question": "What was the most recent heart rate recorded for patient 193257?",
+    "ground_truth_answer": "70.0",
+    "ground_truth_resource_ids": [
+      "Observation/193579"
+    ],
+    "patient_subject_id": "193257"
+  },
+  {
+    "id": "demo_0096",
+    "question": "What is the birth date of patient 193606?",
+    "ground_truth_answer": "1965-12-09",
+    "ground_truth_resource_ids": [
+      "Patient/193606"
+    ],
+    "patient_subject_id": "193606"
+  },
+  {
+    "id": "dgender_0097",
+    "question": "What is the gender of patient 193606?",
+    "ground_truth_answer": "male",
+    "ground_truth_resource_ids": [
+      "Patient/193606"
+    ],
+    "patient_subject_id": "193606"
+  },
+  {
+    "id": "dcond_0098",
+    "question": "How many conditions does patient 193606 have?",
+    "ground_truth_answer": "34",
+    "ground_truth_resource_ids": [
+      "193608",
+      "193609",
+      "193610",
+      "193616",
+      "193622",
+      "193628",
+      "193629",
+      "193630",
+      "193636",
+      "193642"
+    ],
+    "patient_subject_id": "193606"
+  },
+  {
+    "id": "denc_0099",
+    "question": "How many encounters does patient 193606 have?",
+    "ground_truth_answer": "86",
+    "ground_truth_resource_ids": [
+      "193607",
+      "193615",
+      "193621",
+      "193627",
+      "193635",
+      "193641",
+      "193647",
+      "193653",
+      "193659",
+      "193666"
+    ],
+    "patient_subject_id": "193606"
+  },
+  {
+    "id": "dwt_0100",
+    "question": "What was the most recent body weight (kg) recorded for patient 193606?",
+    "ground_truth_answer": "95.3",
+    "ground_truth_resource_ids": [
+      "Observation/194252"
+    ],
+    "patient_subject_id": "193606"
+  },
+  {
+    "id": "dbmi_0101",
+    "question": "What was the most recent BMI recorded for patient 193606?",
+    "ground_truth_answer": "27.4",
+    "ground_truth_resource_ids": [
+      "Observation/194253"
+    ],
+    "patient_subject_id": "193606"
+  },
+  {
+    "id": "dhr_0102",
+    "question": "What was the most recent heart rate recorded for patient 193606?",
+    "ground_truth_answer": "87.0",
+    "ground_truth_resource_ids": [
+      "Observation/194255"
+    ],
+    "patient_subject_id": "193606"
+  },
+  {
+    "id": "demo_0103",
+    "question": "What is the birth date of patient 194303?",
+    "ground_truth_answer": "1934-07-11",
+    "ground_truth_resource_ids": [
+      "Patient/194303"
+    ],
+    "patient_subject_id": "194303"
+  },
+  {
+    "id": "dgender_0104",
+    "question": "What is the gender of patient 194303?",
+    "ground_truth_answer": "male",
+    "ground_truth_resource_ids": [
+      "Patient/194303"
+    ],
+    "patient_subject_id": "194303"
+  },
+  {
+    "id": "dcond_0105",
+    "question": "How many conditions does patient 194303 have?",
+    "ground_truth_answer": "39",
+    "ground_truth_resource_ids": [
+      "194314",
+      "194320",
+      "194326",
+      "194332",
+      "194338",
+      "194358",
+      "194372",
+      "194380",
+      "194386",
+      "194392"
+    ],
+    "patient_subject_id": "194303"
+  },
+  {
+    "id": "denc_0106",
+    "question": "How many encounters does patient 194303 have?",
+    "ground_truth_answer": "42",
+    "ground_truth_resource_ids": [
+      "194304",
+      "194313",
+      "194319",
+      "194325",
+      "194331",
+      "194337",
+      "194357",
+      "194364",
+      "194371",
+      "194379"
+    ],
+    "patient_subject_id": "194303"
+  },
+  {
+    "id": "dmed_0107",
+    "question": "How many medication requests does patient 194303 have?",
+    "ground_truth_answer": "73",
+    "ground_truth_resource_ids": [
+      "194339",
+      "194342",
+      "194345",
+      "194348",
+      "194421",
+      "194424",
+      "194427",
+      "194430",
+      "194433",
+      "194436"
+    ],
+    "patient_subject_id": "194303"
+  },
+  {
+    "id": "dwt_0108",
+    "question": "What was the most recent body weight (kg) recorded for patient 194303?",
+    "ground_truth_answer": "91.6",
+    "ground_truth_resource_ids": [
+      "Observation/195035"
+    ],
+    "patient_subject_id": "194303"
+  },
+  {
+    "id": "dbmi_0109",
+    "question": "What was the most recent BMI recorded for patient 194303?",
+    "ground_truth_answer": "27.4",
+    "ground_truth_resource_ids": [
+      "Observation/195036"
+    ],
+    "patient_subject_id": "194303"
+  },
+  {
+    "id": "dhr_0110",
+    "question": "What was the most recent heart rate recorded for patient 194303?",
+    "ground_truth_answer": "97.0",
+    "ground_truth_resource_ids": [
+      "Observation/195038"
+    ],
+    "patient_subject_id": "194303"
+  },
+  {
+    "id": "demo_0111",
+    "question": "What is the birth date of patient 195092?",
+    "ground_truth_answer": "2000-09-16",
+    "ground_truth_resource_ids": [
+      "Patient/195092"
+    ],
+    "patient_subject_id": "195092"
+  },
+  {
+    "id": "dgender_0112",
+    "question": "What is the gender of patient 195092?",
+    "ground_truth_answer": "female",
+    "ground_truth_resource_ids": [
+      "Patient/195092"
+    ],
+    "patient_subject_id": "195092"
+  },
+  {
+    "id": "dcond_0113",
+    "question": "How many conditions does patient 195092 have?",
+    "ground_truth_answer": "23",
+    "ground_truth_resource_ids": [
+      "195094",
+      "195156",
+      "195157",
+      "195232",
+      "195233",
+      "195413",
+      "195414",
+      "195433",
+      "195434",
+      "195435"
+    ],
+    "patient_subject_id": "195092"
+  },
+  {
+    "id": "denc_0114",
+    "question": "How many encounters does patient 195092 have?",
+    "ground_truth_answer": "63",
+    "ground_truth_resource_ids": [
+      "195093",
+      "195102",
+      "195116",
+      "195123",
+      "195131",
+      "195137",
+      "195143",
+      "195149",
+      "195155",
+      "195169"
+    ],
+    "patient_subject_id": "195092"
+  },
+  {
+    "id": "dmed_0115",
+    "question": "How many medication requests does patient 195092 have?",
+    "ground_truth_answer": "9",
+    "ground_truth_resource_ids": [
+      "195095",
+      "195107",
+      "195124",
+      "195159",
+      "195172",
+      "195212",
+      "195417",
+      "195531",
+      "195714"
+    ],
+    "patient_subject_id": "195092"
+  },
+  {
+    "id": "dwt_0116",
+    "question": "What was the most recent body weight (kg) recorded for patient 195092?",
+    "ground_truth_answer": "67.2",
+    "ground_truth_resource_ids": [
+      "Observation/195732"
+    ],
+    "patient_subject_id": "195092"
+  },
+  {
+    "id": "dbmi_0117",
+    "question": "What was the most recent BMI recorded for patient 195092?",
+    "ground_truth_answer": "25.8",
+    "ground_truth_resource_ids": [
+      "Observation/195733"
+    ],
+    "patient_subject_id": "195092"
+  },
+  {
+    "id": "dhr_0118",
+    "question": "What was the most recent heart rate recorded for patient 195092?",
+    "ground_truth_answer": "96.0",
+    "ground_truth_resource_ids": [
+      "Observation/195735"
+    ],
+    "patient_subject_id": "195092"
+  },
+  {
+    "id": "demo_0119",
+    "question": "What is the birth date of patient 195751?",
+    "ground_truth_answer": "1977-08-15",
+    "ground_truth_resource_ids": [
+      "Patient/195751"
+    ],
+    "patient_subject_id": "195751"
+  },
+  {
+    "id": "dgender_0120",
+    "question": "What is the gender of patient 195751?",
+    "ground_truth_answer": "female",
+    "ground_truth_resource_ids": [
+      "Patient/195751"
+    ],
+    "patient_subject_id": "195751"
+  },
+  {
+    "id": "dcond_0121",
+    "question": "How many conditions does patient 195751 have?",
+    "ground_truth_answer": "16",
+    "ground_truth_resource_ids": [
+      "195753",
+      "195759",
+      "195765",
+      "195771",
+      "195772",
+      "195778",
+      "195830",
+      "195831",
+      "195890",
+      "195891"
+    ],
+    "patient_subject_id": "195751"
+  },
+  {
+    "id": "denc_0122",
+    "question": "How many encounters does patient 195751 have?",
+    "ground_truth_answer": "67",
+    "ground_truth_resource_ids": [
+      "195752",
+      "195758",
+      "195764",
+      "195770",
+      "195777",
+      "195783",
+      "195793",
+      "195799",
+      "195805",
+      "195811"
+    ],
+    "patient_subject_id": "195751"
+  },
+  {
+    "id": "dmed_0123",
+    "question": "How many medication requests does patient 195751 have?",
+    "ground_truth_answer": "9",
+    "ground_truth_resource_ids": [
+      "195785",
+      "195893",
+      "195903",
+      "195936",
+      "196008",
+      "196048",
+      "196122",
+      "196156",
+      "196275"
+    ],
+    "patient_subject_id": "195751"
+  },
+  {
+    "id": "dwt_0124",
+    "question": "What was the most recent body weight (kg) recorded for patient 195751?",
+    "ground_truth_answer": "64.4",
+    "ground_truth_resource_ids": [
+      "Observation/196293"
+    ],
+    "patient_subject_id": "195751"
+  },
+  {
+    "id": "dbmi_0125",
+    "question": "What was the most recent BMI recorded for patient 195751?",
+    "ground_truth_answer": "27.4",
+    "ground_truth_resource_ids": [
+      "Observation/196294"
+    ],
+    "patient_subject_id": "195751"
+  },
+  {
+    "id": "dhr_0126",
+    "question": "What was the most recent heart rate recorded for patient 195751?",
+    "ground_truth_answer": "84.0",
+    "ground_truth_resource_ids": [
+      "Observation/196296"
+    ],
+    "patient_subject_id": "195751"
+  },
+  {
+    "id": "demo_0127",
+    "question": "What is the birth date of patient 196328?",
+    "ground_truth_answer": "1952-07-09",
+    "ground_truth_resource_ids": [
+      "Patient/196328"
+    ],
+    "patient_subject_id": "196328"
+  },
+  {
+    "id": "dgender_0128",
+    "question": "What is the gender of patient 196328?",
+    "ground_truth_answer": "male",
+    "ground_truth_resource_ids": [
+      "Patient/196328"
+    ],
+    "patient_subject_id": "196328"
+  },
+  {
+    "id": "dcond_0129",
+    "question": "How many conditions does patient 196328 have?",
+    "ground_truth_answer": "49",
+    "ground_truth_resource_ids": [
+      "196337",
+      "196338",
+      "196344",
+      "196350",
+      "196359",
+      "196367",
+      "196375",
+      "196382",
+      "196389",
+      "196390"
+    ],
+    "patient_subject_id": "196328"
+  },
+  {
+    "id": "denc_0130",
+    "question": "How many encounters does patient 196328 have?",
+    "ground_truth_answer": "62",
+    "ground_truth_resource_ids": [
+      "196329",
+      "196336",
+      "196343",
+      "196349",
+      "196358",
+      "196366",
+      "196374",
+      "196381",
+      "196388",
+      "196397"
+    ],
+    "patient_subject_id": "196328"
+  },
+  {
+    "id": "dmed_0131",
+    "question": "How many medication requests does patient 196328 have?",
+    "ground_truth_answer": "42",
+    "ground_truth_resource_ids": [
+      "196401",
+      "196422",
+      "196469",
+      "196513",
+      "196535",
+      "196588",
+      "196591",
+      "196594",
+      "196597",
+      "196600"
+    ],
+    "patient_subject_id": "196328"
+  },
+  {
+    "id": "dwt_0132",
+    "question": "What was the most recent body weight (kg) recorded for patient 196328?",
+    "ground_truth_answer": "108.3",
+    "ground_truth_resource_ids": [
+      "Observation/197718"
+    ],
+    "patient_subject_id": "196328"
+  },
+  {
+    "id": "dbmi_0133",
+    "question": "What was the most recent BMI recorded for patient 196328?",
+    "ground_truth_answer": "32.6",
+    "ground_truth_resource_ids": [
+      "Observation/197719"
+    ],
+    "patient_subject_id": "196328"
+  },
+  {
+    "id": "dhr_0134",
+    "question": "What was the most recent heart rate recorded for patient 196328?",
+    "ground_truth_answer": "98.0",
+    "ground_truth_resource_ids": [
+      "Observation/197721"
+    ],
+    "patient_subject_id": "196328"
+  },
+  {
+    "id": "demo_0135",
+    "question": "What is the birth date of patient 197783?",
+    "ground_truth_answer": "1980-05-03",
+    "ground_truth_resource_ids": [
+      "Patient/197783"
+    ],
+    "patient_subject_id": "197783"
+  },
+  {
+    "id": "dgender_0136",
+    "question": "What is the gender of patient 197783?",
+    "ground_truth_answer": "male",
+    "ground_truth_resource_ids": [
+      "Patient/197783"
+    ],
+    "patient_subject_id": "197783"
+  },
+  {
+    "id": "dcond_0137",
+    "question": "How many conditions does patient 197783 have?",
+    "ground_truth_answer": "30",
+    "ground_truth_resource_ids": [
+      "197785",
+      "197792",
+      "197798",
+      "197804",
+      "197810",
+      "197811",
+      "197812",
+      "197813",
+      "197823",
+      "197824"
+    ],
+    "patient_subject_id": "197783"
+  },
+  {
+    "id": "denc_0138",
+    "question": "How many encounters does patient 197783 have?",
+    "ground_truth_answer": "21",
+    "ground_truth_resource_ids": [
+      "197784",
+      "197791",
+      "197797",
+      "197803",
+      "197809",
+      "197822",
+      "197868",
+      "197889",
+      "197904",
+      "197963"
+    ],
+    "patient_subject_id": "197783"
+  },
+  {
+    "id": "dmed_0139",
+    "question": "How many medication requests does patient 197783 have?",
+    "ground_truth_answer": "10",
+    "ground_truth_resource_ids": [
+      "197972",
+      "198218",
+      "198223",
+      "198241",
+      "198246",
+      "198250",
+      "198253",
+      "198256",
+      "198259",
+      "198262"
+    ],
+    "patient_subject_id": "197783"
+  },
+  {
+    "id": "dwt_0140",
+    "question": "What was the most recent body weight (kg) recorded for patient 197783?",
+    "ground_truth_answer": "91.0",
+    "ground_truth_resource_ids": [
+      "Observation/198123"
+    ],
+    "patient_subject_id": "197783"
+  },
+  {
+    "id": "dbmi_0141",
+    "question": "What was the most recent BMI recorded for patient 197783?",
+    "ground_truth_answer": "30.4",
+    "ground_truth_resource_ids": [
+      "Observation/198124"
+    ],
+    "patient_subject_id": "197783"
+  },
+  {
+    "id": "dhr_0142",
+    "question": "What was the most recent heart rate recorded for patient 197783?",
+    "ground_truth_answer": "74.0",
+    "ground_truth_resource_ids": [
+      "Observation/198126"
+    ],
+    "patient_subject_id": "197783"
+  },
+  {
+    "id": "demo_0143",
+    "question": "What is the birth date of patient 198279?",
+    "ground_truth_answer": "1959-02-11",
+    "ground_truth_resource_ids": [
+      "Patient/198279"
+    ],
+    "patient_subject_id": "198279"
+  },
+  {
+    "id": "dgender_0144",
+    "question": "What is the gender of patient 198279?",
+    "ground_truth_answer": "female",
+    "ground_truth_resource_ids": [
+      "Patient/198279"
+    ],
+    "patient_subject_id": "198279"
+  },
+  {
+    "id": "dcond_0145",
+    "question": "How many conditions does patient 198279 have?",
+    "ground_truth_answer": "57",
+    "ground_truth_resource_ids": [
+      "198281",
+      "198287",
+      "198293",
+      "198294",
+      "198300",
+      "198306",
+      "198314",
+      "198320",
+      "198321",
+      "198340"
+    ],
+    "patient_subject_id": "198279"
+  },
+  {
+    "id": "denc_0146",
+    "question": "How many encounters does patient 198279 have?",
+    "ground_truth_answer": "53",
+    "ground_truth_resource_ids": [
+      "198280",
+      "198286",
+      "198292",
+      "198299",
+      "198305",
+      "198313",
+      "198319",
+      "198331",
+      "198339",
+      "198345"
+    ],
+    "patient_subject_id": "198279"
+  },
+  {
+    "id": "dmed_0147",
+    "question": "How many medication requests does patient 198279 have?",
+    "ground_truth_answer": "68",
+    "ground_truth_resource_ids": [
+      "198332",
+      "198361",
+      "198364",
+      "198374",
+      "198458",
+      "198461",
+      "198517",
+      "198520",
+      "198582",
+      "198585"
+    ],
+    "patient_subject_id": "198279"
+  },
+  {
+    "id": "dwt_0148",
+    "question": "What was the most recent body weight (kg) recorded for patient 198279?",
+    "ground_truth_answer": "77.8",
+    "ground_truth_resource_ids": [
+      "Observation/199766"
+    ],
+    "patient_subject_id": "198279"
+  },
+  {
+    "id": "dbmi_0149",
+    "question": "What was the most recent BMI recorded for patient 198279?",
+    "ground_truth_answer": "30.5",
+    "ground_truth_resource_ids": [
+      "Observation/199212"
+    ],
+    "patient_subject_id": "198279"
+  },
+  {
+    "id": "dhr_0150",
+    "question": "What was the most recent heart rate recorded for patient 198279?",
+    "ground_truth_answer": "78.1",
+    "ground_truth_resource_ids": [
+      "Observation/199763"
+    ],
+    "patient_subject_id": "198279"
+  },
+  {
+    "id": "demo_0151",
+    "question": "What is the birth date of patient 200105?",
+    "ground_truth_answer": "2009-12-30",
+    "ground_truth_resource_ids": [
+      "Patient/200105"
+    ],
+    "patient_subject_id": "200105"
+  },
+  {
+    "id": "dgender_0152",
+    "question": "What is the gender of patient 200105?",
+    "ground_truth_answer": "male",
+    "ground_truth_resource_ids": [
+      "Patient/200105"
+    ],
+    "patient_subject_id": "200105"
+  },
+  {
+    "id": "dcond_0153",
+    "question": "How many conditions does patient 200105 have?",
+    "ground_truth_answer": "14",
+    "ground_truth_resource_ids": [
+      "200107",
+      "200108",
+      "200109",
+      "200110",
+      "200111",
+      "200112",
+      "200121",
+      "200163",
+      "200192",
+      "200193"
+    ],
+    "patient_subject_id": "200105"
+  },
+  {
+    "id": "denc_0154",
+    "question": "How many encounters does patient 200105 have?",
+    "ground_truth_answer": "38",
+    "ground_truth_resource_ids": [
+      "200106",
+      "200120",
+      "200138",
+      "200144",
+      "200150",
+      "200156",
+      "200162",
+      "200179",
+      "200185",
+      "200191"
+    ],
+    "patient_subject_id": "200105"
+  },
+  {
+    "id": "dmed_0155",
+    "question": "How many medication requests does patient 200105 have?",
+    "ground_truth_answer": "2",
+    "ground_truth_resource_ids": [
+      "200113",
+      "200233"
+    ],
+    "patient_subject_id": "200105"
+  },
+  {
+    "id": "dwt_0156",
+    "question": "What was the most recent body weight (kg) recorded for patient 200105?",
+    "ground_truth_answer": "62.4",
+    "ground_truth_resource_ids": [
+      "Observation/200487"
+    ],
+    "patient_subject_id": "200105"
+  },
+  {
+    "id": "dbmi_0157",
+    "question": "What was the most recent BMI recorded for patient 200105?",
+    "ground_truth_answer": "22.5",
+    "ground_truth_resource_ids": [
+      "Observation/200488"
+    ],
+    "patient_subject_id": "200105"
+  },
+  {
+    "id": "dhr_0158",
+    "question": "What was the most recent heart rate recorded for patient 200105?",
+    "ground_truth_answer": "75.0",
+    "ground_truth_resource_ids": [
+      "Observation/200491"
+    ],
+    "patient_subject_id": "200105"
+  },
+  {
+    "id": "demo_0159",
+    "question": "What is the birth date of patient 200524?",
+    "ground_truth_answer": "1977-08-30",
+    "ground_truth_resource_ids": [
+      "Patient/200524"
+    ],
+    "patient_subject_id": "200524"
+  },
+  {
+    "id": "dgender_0160",
+    "question": "What is the gender of patient 200524?",
+    "ground_truth_answer": "male",
+    "ground_truth_resource_ids": [
+      "Patient/200524"
+    ],
+    "patient_subject_id": "200524"
+  },
+  {
+    "id": "dcond_0161",
+    "question": "How many conditions does patient 200524 have?",
+    "ground_truth_answer": "29",
+    "ground_truth_resource_ids": [
+      "200526",
+      "200532",
+      "200538",
+      "200544",
+      "200550",
+      "200551",
+      "200552",
+      "200553",
+      "200618",
+      "200635"
+    ],
+    "patient_subject_id": "200524"
+  },
+  {
+    "id": "denc_0162",
+    "question": "How many encounters does patient 200524 have?",
+    "ground_truth_answer": "27",
+    "ground_truth_resource_ids": [
+      "200525",
+      "200531",
+      "200537",
+      "200543",
+      "200549",
+      "200601",
+      "200611",
+      "200617",
+      "200628",
+      "200634"
+    ],
+    "patient_subject_id": "200524"
+  },
+  {
+    "id": "dmed_0163",
+    "question": "How many medication requests does patient 200524 have?",
+    "ground_truth_answer": "13",
+    "ground_truth_resource_ids": [
+      "200583",
+      "200586",
+      "200621",
+      "200637",
+      "200670",
+      "200704",
+      "200731",
+      "200770",
+      "200799",
+      "200853"
+    ],
+    "patient_subject_id": "200524"
+  },
+  {
+    "id": "dwt_0164",
+    "question": "What was the most recent body weight (kg) recorded for patient 200524?",
+    "ground_truth_answer": "72.3",
+    "ground_truth_resource_ids": [
+      "Observation/200952"
+    ],
+    "patient_subject_id": "200524"
+  },
+  {
+    "id": "dbmi_0165",
+    "question": "What was the most recent BMI recorded for patient 200524?",
+    "ground_truth_answer": "25.1",
+    "ground_truth_resource_ids": [
+      "Observation/200953"
+    ],
+    "patient_subject_id": "200524"
+  },
+  {
+    "id": "dhr_0166",
+    "question": "What was the most recent heart rate recorded for patient 200524?",
+    "ground_truth_answer": "64.0",
+    "ground_truth_resource_ids": [
+      "Observation/200955"
+    ],
+    "patient_subject_id": "200524"
+  },
+  {
+    "id": "demo_0167",
+    "question": "What is the birth date of patient 200980?",
+    "ground_truth_answer": "1990-10-04",
+    "ground_truth_resource_ids": [
+      "Patient/200980"
+    ],
+    "patient_subject_id": "200980"
+  },
+  {
+    "id": "dgender_0168",
+    "question": "What is the gender of patient 200980?",
+    "ground_truth_answer": "female",
+    "ground_truth_resource_ids": [
+      "Patient/200980"
+    ],
+    "patient_subject_id": "200980"
+  },
+  {
+    "id": "dcond_0169",
+    "question": "How many conditions does patient 200980 have?",
+    "ground_truth_answer": "44",
+    "ground_truth_resource_ids": [
+      "200982",
+      "200983",
+      "200989",
+      "200995",
+      "200996",
+      "201002",
+      "201008",
+      "201009",
+      "201035",
+      "201155"
+    ],
+    "patient_subject_id": "200980"
+  },
+  {
+    "id": "denc_0170",
+    "question": "How many encounters does patient 200980 have?",
+    "ground_truth_answer": "64",
+    "ground_truth_resource_ids": [
+      "200981",
+      "200988",
+      "200994",
+      "201001",
+      "201007",
+      "201017",
+      "201028",
+      "201034",
+      "201061",
+      "201067"
+    ],
+    "patient_subject_id": "200980"
+  },
+  {
+    "id": "dmed_0171",
+    "question": "How many medication requests does patient 200980 have?",
+    "ground_truth_answer": "15",
+    "ground_truth_resource_ids": [
+      "201010",
+      "201020",
+      "201051",
+      "201076",
+      "201125",
+      "201184",
+      "201212",
+      "201352",
+      "201421",
+      "201574"
+    ],
+    "patient_subject_id": "200980"
+  },
+  {
+    "id": "dwt_0172",
+    "question": "What was the most recent body weight (kg) recorded for patient 200980?",
+    "ground_truth_answer": "76.5",
+    "ground_truth_resource_ids": [
+      "Observation/201753"
+    ],
+    "patient_subject_id": "200980"
+  },
+  {
+    "id": "dbmi_0173",
+    "question": "What was the most recent BMI recorded for patient 200980?",
+    "ground_truth_answer": "29.2",
+    "ground_truth_resource_ids": [
+      "Observation/201754"
+    ],
+    "patient_subject_id": "200980"
+  },
+  {
+    "id": "dhr_0174",
+    "question": "What was the most recent heart rate recorded for patient 200980?",
+    "ground_truth_answer": "92.0",
+    "ground_truth_resource_ids": [
+      "Observation/201756"
+    ],
+    "patient_subject_id": "200980"
+  },
+  {
+    "id": "demo_0175",
+    "question": "What is the birth date of patient 201795?",
+    "ground_truth_answer": "2025-08-11",
+    "ground_truth_resource_ids": [
+      "Patient/201795"
+    ],
+    "patient_subject_id": "201795"
+  },
+  {
+    "id": "dgender_0176",
+    "question": "What is the gender of patient 201795?",
+    "ground_truth_answer": "male",
+    "ground_truth_resource_ids": [
+      "Patient/201795"
+    ],
+    "patient_subject_id": "201795"
+  },
+  {
+    "id": "dcond_0177",
+    "question": "How many conditions does patient 201795 have?",
+    "ground_truth_answer": "3",
+    "ground_truth_resource_ids": [
+      "201797",
+      "201863",
+      "201885"
+    ],
+    "patient_subject_id": "201795"
+  },
+  {
+    "id": "denc_0178",
+    "question": "How many encounters does patient 201795 have?",
+    "ground_truth_answer": "7",
+    "ground_truth_resource_ids": [
+      "201796",
+      "201825",
+      "201841",
+      "201862",
+      "201884",
+      "201892",
+      "201901"
+    ],
+    "patient_subject_id": "201795"
+  },
+  {
+    "id": "dmed_0179",
+    "question": "How many medication requests does patient 201795 have?",
+    "ground_truth_answer": "2",
+    "ground_truth_resource_ids": [
+      "201923",
+      "201926"
+    ],
+    "patient_subject_id": "201795"
+  },
+  {
+    "id": "dwt_0180",
+    "question": "What was the most recent body weight (kg) recorded for patient 201795?",
+    "ground_truth_answer": "7.8",
+    "ground_truth_resource_ids": [
+      "Observation/201866"
+    ],
+    "patient_subject_id": "201795"
+  },
+  {
+    "id": "dhr_0181",
+    "question": "What was the most recent heart rate recorded for patient 201795?",
+    "ground_truth_answer": "88.0",
+    "ground_truth_resource_ids": [
+      "Observation/201871"
+    ],
+    "patient_subject_id": "201795"
+  },
+  {
+    "id": "demo_0182",
+    "question": "What is the birth date of patient 201936?",
+    "ground_truth_answer": "1962-05-09",
+    "ground_truth_resource_ids": [
+      "Patient/201936"
+    ],
+    "patient_subject_id": "201936"
+  },
+  {
+    "id": "dgender_0183",
+    "question": "What is the gender of patient 201936?",
+    "ground_truth_answer": "female",
+    "ground_truth_resource_ids": [
+      "Patient/201936"
+    ],
+    "patient_subject_id": "201936"
+  },
+  {
+    "id": "dcond_0184",
+    "question": "How many conditions does patient 201936 have?",
+    "ground_truth_answer": "42",
+    "ground_truth_resource_ids": [
+      "201938",
+      "201944",
+      "201950",
+      "201956",
+      "201957",
+      "201958",
+      "201968",
+      "201975",
+      "201981",
+      "201988"
+    ],
+    "patient_subject_id": "201936"
+  },
+  {
+    "id": "denc_0185",
+    "question": "How many encounters does patient 201936 have?",
+    "ground_truth_answer": "35",
+    "ground_truth_resource_ids": [
+      "201937",
+      "201943",
+      "201949",
+      "201955",
+      "201967",
+      "201974",
+      "201980",
+      "201987",
+      "201994",
+      "202000"
+    ],
+    "patient_subject_id": "201936"
+  },
+  {
+    "id": "dmed_0186",
+    "question": "How many medication requests does patient 201936 have?",
+    "ground_truth_answer": "23",
+    "ground_truth_resource_ids": [
+      "202008",
+      "202046",
+      "202059",
+      "202104",
+      "202125",
+      "202176",
+      "202223",
+      "202260",
+      "202306",
+      "202367"
+    ],
+    "patient_subject_id": "201936"
+  },
+  {
+    "id": "dwt_0187",
+    "question": "What was the most recent body weight (kg) recorded for patient 201936?",
+    "ground_truth_answer": "81.0",
+    "ground_truth_resource_ids": [
+      "Observation/202630"
+    ],
+    "patient_subject_id": "201936"
+  },
+  {
+    "id": "dbmi_0188",
+    "question": "What was the most recent BMI recorded for patient 201936?",
+    "ground_truth_answer": "30.3",
+    "ground_truth_resource_ids": [
+      "Observation/202631"
+    ],
+    "patient_subject_id": "201936"
+  },
+  {
+    "id": "dhr_0189",
+    "question": "What was the most recent heart rate recorded for patient 201936?",
+    "ground_truth_answer": "85.0",
+    "ground_truth_resource_ids": [
+      "Observation/202633"
+    ],
+    "patient_subject_id": "201936"
+  },
+  {
+    "id": "demo_0190",
+    "question": "What is the birth date of patient 202670?",
+    "ground_truth_answer": "1988-03-16",
+    "ground_truth_resource_ids": [
+      "Patient/202670"
+    ],
+    "patient_subject_id": "202670"
+  },
+  {
+    "id": "dgender_0191",
+    "question": "What is the gender of patient 202670?",
+    "ground_truth_answer": "male",
+    "ground_truth_resource_ids": [
+      "Patient/202670"
+    ],
+    "patient_subject_id": "202670"
+  },
+  {
+    "id": "dcond_0192",
+    "question": "How many conditions does patient 202670 have?",
+    "ground_truth_answer": "17",
+    "ground_truth_resource_ids": [
+      "202672",
+      "202679",
+      "202685",
+      "202691",
+      "202697",
+      "202703",
+      "202709",
+      "202710",
+      "202757",
+      "202785"
+    ],
+    "patient_subject_id": "202670"
+  },
+  {
+    "id": "denc_0193",
+    "question": "How many encounters does patient 202670 have?",
+    "ground_truth_answer": "20",
+    "ground_truth_resource_ids": [
+      "202671",
+      "202678",
+      "202684",
+      "202690",
+      "202696",
+      "202702",
+      "202708",
+      "202750",
+      "202756",
+      "202784"
+    ],
+    "patient_subject_id": "202670"
+  },
+  {
+    "id": "dmed_0194",
+    "question": "How many medication requests does patient 202670 have?",
+    "ground_truth_answer": "4",
+    "ground_truth_resource_ids": [
+      "202903",
+      "202906",
+      "202935",
+      "202944"
+    ],
+    "patient_subject_id": "202670"
+  },
+  {
+    "id": "dwt_0195",
+    "question": "What was the most recent body weight (kg) recorded for patient 202670?",
+    "ground_truth_answer": "99.8",
+    "ground_truth_resource_ids": [
+      "Observation/202876"
+    ],
+    "patient_subject_id": "202670"
+  },
+  {
+    "id": "dbmi_0196",
+    "question": "What was the most recent BMI recorded for patient 202670?",
+    "ground_truth_answer": "30.3",
+    "ground_truth_resource_ids": [
+      "Observation/202877"
+    ],
+    "patient_subject_id": "202670"
+  },
+  {
+    "id": "dhr_0197",
+    "question": "What was the most recent heart rate recorded for patient 202670?",
+    "ground_truth_answer": "68.0",
+    "ground_truth_resource_ids": [
+      "Observation/202879"
+    ],
+    "patient_subject_id": "202670"
+  },
+  {
+    "id": "demo_0198",
+    "question": "What is the birth date of patient 202958?",
+    "ground_truth_answer": "1994-10-18",
+    "ground_truth_resource_ids": [
+      "Patient/202958"
+    ],
+    "patient_subject_id": "202958"
+  },
+  {
+    "id": "dgender_0199",
+    "question": "What is the gender of patient 202958?",
+    "ground_truth_answer": "male",
+    "ground_truth_resource_ids": [
+      "Patient/202958"
+    ],
+    "patient_subject_id": "202958"
+  },
+  {
+    "id": "dcond_0200",
+    "question": "How many conditions does patient 202958 have?",
+    "ground_truth_answer": "17",
+    "ground_truth_resource_ids": [
+      "202960",
+      "202966",
+      "202972",
+      "202973",
+      "202979",
+      "202985",
+      "202986",
+      "202992",
+      "203041",
+      "203067"
+    ],
+    "patient_subject_id": "202958"
+  },
+  {
+    "id": "denc_0201",
+    "question": "How many encounters does patient 202958 have?",
+    "ground_truth_answer": "19",
+    "ground_truth_resource_ids": [
+      "202959",
+      "202965",
+      "202971",
+      "202978",
+      "202984",
+      "202991",
+      "202998",
+      "203040",
+      "203066",
+      "203074"
+    ],
+    "patient_subject_id": "202958"
+  },
+  {
+    "id": "dmed_0202",
+    "question": "How many medication requests does patient 202958 have?",
+    "ground_truth_answer": "1",
+    "ground_truth_resource_ids": [
+      "203188"
+    ],
+    "patient_subject_id": "202958"
+  },
+  {
+    "id": "dwt_0203",
+    "question": "What was the most recent body weight (kg) recorded for patient 202958?",
+    "ground_truth_answer": "90.4",
+    "ground_truth_resource_ids": [
+      "Observation/203207"
+    ],
+    "patient_subject_id": "202958"
+  },
+  {
+    "id": "dbmi_0204",
+    "question": "What was the most recent BMI recorded for patient 202958?",
+    "ground_truth_answer": "29.1",
+    "ground_truth_resource_ids": [
+      "Observation/203208"
+    ],
+    "patient_subject_id": "202958"
+  },
+  {
+    "id": "dhr_0205",
+    "question": "What was the most recent heart rate recorded for patient 202958?",
+    "ground_truth_answer": "83.0",
+    "ground_truth_resource_ids": [
+      "Observation/203210"
+    ],
+    "patient_subject_id": "202958"
+  },
+  {
+    "id": "demo_0206",
+    "question": "What is the birth date of patient 203237?",
+    "ground_truth_answer": "2025-11-11",
+    "ground_truth_resource_ids": [
+      "Patient/203237"
+    ],
+    "patient_subject_id": "203237"
+  },
+  {
+    "id": "dgender_0207",
+    "question": "What is the gender of patient 203237?",
+    "ground_truth_answer": "male",
+    "ground_truth_resource_ids": [
+      "Patient/203237"
+    ],
+    "patient_subject_id": "203237"
+  },
+  {
+    "id": "dcond_0208",
+    "question": "How many conditions does patient 203237 have?",
+    "ground_truth_answer": "2",
+    "ground_truth_resource_ids": [
+      "203239",
+      "203285"
+    ],
+    "patient_subject_id": "203237"
+  },
+  {
+    "id": "denc_0209",
+    "question": "How many encounters does patient 203237 have?",
+    "ground_truth_answer": "3",
+    "ground_truth_resource_ids": [
+      "203238",
+      "203267",
+      "203284"
+    ],
+    "patient_subject_id": "203237"
+  },
+  {
+    "id": "dwt_0210",
+    "question": "What was the most recent body weight (kg) recorded for patient 203237?",
+    "ground_truth_answer": "7.1",
+    "ground_truth_resource_ids": [
+      "Observation/203288"
+    ],
+    "patient_subject_id": "203237"
+  },
+  {
+    "id": "dhr_0211",
+    "question": "What was the most recent heart rate recorded for patient 203237?",
+    "ground_truth_answer": "71.0",
+    "ground_truth_resource_ids": [
+      "Observation/203293"
+    ],
+    "patient_subject_id": "203237"
+  },
+  {
+    "id": "demo_0212",
+    "question": "What is the birth date of patient 203307?",
+    "ground_truth_answer": "1934-07-11",
+    "ground_truth_resource_ids": [
+      "Patient/203307"
+    ],
+    "patient_subject_id": "203307"
+  },
+  {
+    "id": "dgender_0213",
+    "question": "What is the gender of patient 203307?",
+    "ground_truth_answer": "male",
+    "ground_truth_resource_ids": [
+      "Patient/203307"
+    ],
+    "patient_subject_id": "203307"
+  },
+  {
+    "id": "dcond_0214",
+    "question": "How many conditions does patient 203307 have?",
+    "ground_truth_answer": "56",
+    "ground_truth_resource_ids": [
+      "203309",
+      "203315",
+      "203325",
+      "203332",
+      "203346",
+      "203361",
+      "203367",
+      "203375",
+      "203382",
+      "203383"
+    ],
+    "patient_subject_id": "203307"
+  },
+  {
+    "id": "denc_0215",
+    "question": "How many encounters does patient 203307 have?",
+    "ground_truth_answer": "77",
+    "ground_truth_resource_ids": [
+      "203308",
+      "203314",
+      "203324",
+      "203331",
+      "203337",
+      "203345",
+      "203360",
+      "203366",
+      "203374",
+      "203381"
+    ],
+    "patient_subject_id": "203307"
+  },
+  {
+    "id": "dmed_0216",
+    "question": "How many medication requests does patient 203307 have?",
+    "ground_truth_answer": "43",
+    "ground_truth_resource_ids": [
+      "203338",
+      "203350",
+      "203353",
+      "203410",
+      "203438",
+      "203490",
+      "203532",
+      "203577",
+      "203603",
+      "203663"
+    ],
+    "patient_subject_id": "203307"
+  },
+  {
+    "id": "dwt_0217",
+    "question": "What was the most recent body weight (kg) recorded for patient 203307?",
+    "ground_truth_answer": "75.7",
+    "ground_truth_resource_ids": [
+      "Observation/204710"
+    ],
+    "patient_subject_id": "203307"
+  },
+  {
+    "id": "dbmi_0218",
+    "question": "What was the most recent BMI recorded for patient 203307?",
+    "ground_truth_answer": "23.1",
+    "ground_truth_resource_ids": [
+      "Observation/204711"
+    ],
+    "patient_subject_id": "203307"
+  },
+  {
+    "id": "dhr_0219",
+    "question": "What was the most recent heart rate recorded for patient 203307?",
+    "ground_truth_answer": "89.0",
+    "ground_truth_resource_ids": [
+      "Observation/204713"
+    ],
+    "patient_subject_id": "203307"
+  },
+  {
+    "id": "demo_0220",
+    "question": "What is the birth date of patient 204873?",
+    "ground_truth_answer": "1996-12-01",
+    "ground_truth_resource_ids": [
+      "Patient/204873"
+    ],
+    "patient_subject_id": "204873"
+  },
+  {
+    "id": "dgender_0221",
+    "question": "What is the gender of patient 204873?",
+    "ground_truth_answer": "female",
+    "ground_truth_resource_ids": [
+      "Patient/204873"
+    ],
+    "patient_subject_id": "204873"
+  },
+  {
+    "id": "dcond_0222",
+    "question": "How many conditions does patient 204873 have?",
+    "ground_truth_answer": "29",
+    "ground_truth_resource_ids": [
+      "204875",
+      "204881",
+      "204887",
+      "204893",
+      "204906",
+      "204907",
+      "204913",
+      "204919",
+      "204931",
+      "204953"
+    ],
+    "patient_subject_id": "204873"
+  },
+  {
+    "id": "denc_0223",
+    "question": "How many encounters does patient 204873 have?",
+    "ground_truth_answer": "71",
+    "ground_truth_resource_ids": [
+      "204874",
+      "204880",
+      "204886",
+      "204892",
+      "204898",
+      "204905",
+      "204912",
+      "204918",
+      "204924",
+      "204930"
+    ],
+    "patient_subject_id": "204873"
+  },
+  {
+    "id": "dmed_0224",
+    "question": "How many medication requests does patient 204873 have?",
+    "ground_truth_answer": "6",
+    "ground_truth_resource_ids": [
+      "204937",
+      "204945",
+      "205037",
+      "205116",
+      "205176",
+      "205270"
+    ],
+    "patient_subject_id": "204873"
+  },
+  {
+    "id": "dwt_0225",
+    "question": "What was the most recent body weight (kg) recorded for patient 204873?",
+    "ground_truth_answer": "74.2",
+    "ground_truth_resource_ids": [
+      "Observation/205397"
+    ],
+    "patient_subject_id": "204873"
+  },
+  {
+    "id": "dbmi_0226",
+    "question": "What was the most recent BMI recorded for patient 204873?",
+    "ground_truth_answer": "26.4",
+    "ground_truth_resource_ids": [
+      "Observation/205398"
+    ],
+    "patient_subject_id": "204873"
+  },
+  {
+    "id": "dhr_0227",
+    "question": "What was the most recent heart rate recorded for patient 204873?",
+    "ground_truth_answer": "70.0",
+    "ground_truth_resource_ids": [
+      "Observation/205400"
+    ],
+    "patient_subject_id": "204873"
+  },
+  {
+    "id": "demo_0228",
+    "question": "What is the birth date of patient 205538?",
+    "ground_truth_answer": "1982-10-10",
+    "ground_truth_resource_ids": [
+      "Patient/205538"
+    ],
+    "patient_subject_id": "205538"
+  },
+  {
+    "id": "dgender_0229",
+    "question": "What is the gender of patient 205538?",
+    "ground_truth_answer": "female",
+    "ground_truth_resource_ids": [
+      "Patient/205538"
+    ],
+    "patient_subject_id": "205538"
+  },
+  {
+    "id": "dcond_0230",
+    "question": "How many conditions does patient 205538 have?",
+    "ground_truth_answer": "39",
+    "ground_truth_resource_ids": [
+      "205540",
+      "205546",
+      "205552",
+      "205558",
+      "205559",
+      "205560",
+      "205576",
+      "205577",
+      "205586",
+      "205597"
+    ],
+    "patient_subject_id": "205538"
+  },
+  {
+    "id": "denc_0231",
+    "question": "How many encounters does patient 205538 have?",
+    "ground_truth_answer": "72",
+    "ground_truth_resource_ids": [
+      "205539",
+      "205545",
+      "205551",
+      "205557",
+      "205565",
+      "205575",
+      "205585",
+      "205596",
+      "205623",
+      "205629"
+    ],
+    "patient_subject_id": "205538"
+  },
+  {
+    "id": "dmed_0232",
+    "question": "How many medication requests does patient 205538 have?",
+    "ground_truth_answer": "24",
+    "ground_truth_resource_ids": [
+      "205567",
+      "205578",
+      "205589",
+      "205614",
+      "205643",
+      "205681",
+      "205811",
+      "205835",
+      "205846",
+      "205874"
+    ],
+    "patient_subject_id": "205538"
+  },
+  {
+    "id": "dwt_0233",
+    "question": "What was the most recent body weight (kg) recorded for patient 205538?",
+    "ground_truth_answer": "72.8",
+    "ground_truth_resource_ids": [
+      "Observation/206405"
+    ],
+    "patient_subject_id": "205538"
+  },
+  {
+    "id": "dbmi_0234",
+    "question": "What was the most recent BMI recorded for patient 205538?",
+    "ground_truth_answer": "29.6",
+    "ground_truth_resource_ids": [
+      "Observation/206406"
+    ],
+    "patient_subject_id": "205538"
+  },
+  {
+    "id": "dhr_0235",
+    "question": "What was the most recent heart rate recorded for patient 205538?",
+    "ground_truth_answer": "71.0",
+    "ground_truth_resource_ids": [
+      "Observation/206408"
+    ],
+    "patient_subject_id": "205538"
+  },
+  {
+    "id": "demo_0236",
+    "question": "What is the birth date of patient 206444?",
+    "ground_truth_answer": "1916-02-27",
+    "ground_truth_resource_ids": [
+      "Patient/206444"
+    ],
+    "patient_subject_id": "206444"
+  },
+  {
+    "id": "dgender_0237",
+    "question": "What is the gender of patient 206444?",
+    "ground_truth_answer": "male",
+    "ground_truth_resource_ids": [
+      "Patient/206444"
+    ],
+    "patient_subject_id": "206444"
+  },
+  {
+    "id": "dcond_0238",
+    "question": "How many conditions does patient 206444 have?",
+    "ground_truth_answer": "42",
+    "ground_truth_resource_ids": [
+      "206455",
+      "206462",
+      "206468",
+      "206475",
+      "206481",
+      "206497",
+      "206509",
+      "206515",
+      "206521",
+      "206527"
+    ],
+    "patient_subject_id": "206444"
+  },
+  {
+    "id": "denc_0239",
+    "question": "How many encounters does patient 206444 have?",
+    "ground_truth_answer": "69",
+    "ground_truth_resource_ids": [
+      "206445",
+      "206454",
+      "206461",
+      "206467",
+      "206474",
+      "206480",
+      "206486",
+      "206496",
+      "206508",
+      "206514"
+    ],
+    "patient_subject_id": "206444"
+  },
+  {
+    "id": "dmed_0240",
+    "question": "How many medication requests does patient 206444 have?",
+    "ground_truth_answer": "16",
+    "ground_truth_resource_ids": [
+      "206487",
+      "206498",
+      "206501",
+      "206551",
+      "206625",
+      "206684",
+      "206770",
+      "206836",
+      "206898",
+      "206979"
+    ],
+    "patient_subject_id": "206444"
+  },
+  {
+    "id": "dwt_0241",
+    "question": "What was the most recent body weight (kg) recorded for patient 206444?",
+    "ground_truth_answer": "86.2",
+    "ground_truth_resource_ids": [
+      "Observation/207356"
+    ],
+    "patient_subject_id": "206444"
+  },
+  {
+    "id": "dbmi_0242",
+    "question": "What was the most recent BMI recorded for patient 206444?",
+    "ground_truth_answer": "27.1",
+    "ground_truth_resource_ids": [
+      "Observation/207357"
+    ],
+    "patient_subject_id": "206444"
+  },
+  {
+    "id": "dhr_0243",
+    "question": "What was the most recent heart rate recorded for patient 206444?",
+    "ground_truth_answer": "71.0",
+    "ground_truth_resource_ids": [
+      "Observation/207359"
+    ],
+    "patient_subject_id": "206444"
+  },
+  {
+    "id": "demo_0244",
+    "question": "What is the birth date of patient 207501?",
+    "ground_truth_answer": "1940-08-18",
+    "ground_truth_resource_ids": [
+      "Patient/207501"
+    ],
+    "patient_subject_id": "207501"
+  },
+  {
+    "id": "dgender_0245",
+    "question": "What is the gender of patient 207501?",
+    "ground_truth_answer": "female",
+    "ground_truth_resource_ids": [
+      "Patient/207501"
+    ],
+    "patient_subject_id": "207501"
+  },
+  {
+    "id": "dcond_0246",
+    "question": "How many conditions does patient 207501 have?",
+    "ground_truth_answer": "29",
+    "ground_truth_resource_ids": [
+      "207510",
+      "207516",
+      "207522",
+      "207528",
+      "207529",
+      "207546",
+      "207556",
+      "207564",
+      "207570",
+      "207571"
+    ],
+    "patient_subject_id": "207501"
+  },
+  {
+    "id": "denc_0247",
+    "question": "How many encounters does patient 207501 have?",
+    "ground_truth_answer": "41",
+    "ground_truth_resource_ids": [
+      "207502",
+      "207509",
+      "207515",
+      "207521",
+      "207527",
+      "207537",
+      "207545",
+      "207555",
+      "207563",
+      "207569"
+    ],
+    "patient_subject_id": "207501"
+  },
+  {
+    "id": "dmed_0248",
+    "question": "How many medication requests does patient 207501 have?",
+    "ground_truth_answer": "32",
+    "ground_truth_resource_ids": [
+      "207538",
+      "207581",
+      "207584",
+      "207622",
+      "207625",
+      "207638",
+      "207698",
+      "207701",
+      "207767",
+      "207770"
+    ],
+    "patient_subject_id": "207501"
+  },
+  {
+    "id": "dwt_0249",
+    "question": "What was the most recent body weight (kg) recorded for patient 207501?",
+    "ground_truth_answer": "68.1",
+    "ground_truth_resource_ids": [
+      "Observation/208402"
+    ],
+    "patient_subject_id": "207501"
+  },
+  {
+    "id": "dbmi_0250",
+    "question": "What was the most recent BMI recorded for patient 207501?",
+    "ground_truth_answer": "27.7",
+    "ground_truth_resource_ids": [
+      "Observation/208403"
+    ],
+    "patient_subject_id": "207501"
+  },
+  {
+    "id": "dhr_0251",
+    "question": "What was the most recent heart rate recorded for patient 207501?",
+    "ground_truth_answer": "83.0",
+    "ground_truth_resource_ids": [
+      "Observation/208405"
+    ],
+    "patient_subject_id": "207501"
+  },
+  {
+    "id": "demo_0252",
+    "question": "What is the birth date of patient 208476?",
+    "ground_truth_answer": "2026-02-28",
+    "ground_truth_resource_ids": [
+      "Patient/208476"
+    ],
+    "patient_subject_id": "208476"
+  },
+  {
+    "id": "dgender_0253",
+    "question": "What is the gender of patient 208476?",
+    "ground_truth_answer": "female",
+    "ground_truth_resource_ids": [
+      "Patient/208476"
+    ],
+    "patient_subject_id": "208476"
+  },
+  {
+    "id": "dcond_0254",
+    "question": "How many conditions does patient 208476 have?",
+    "ground_truth_answer": "1",
+    "ground_truth_resource_ids": [
+      "208478"
+    ],
+    "patient_subject_id": "208476"
+  },
+  {
+    "id": "denc_0255",
+    "question": "How many encounters does patient 208476 have?",
+    "ground_truth_answer": "2",
+    "ground_truth_resource_ids": [
+      "208477",
+      "208506"
+    ],
+    "patient_subject_id": "208476"
+  },
+  {
+    "id": "dwt_0256",
+    "question": "What was the most recent body weight (kg) recorded for patient 208476?",
+    "ground_truth_answer": "4.1",
+    "ground_truth_resource_ids": [
+      "Observation/208509"
+    ],
+    "patient_subject_id": "208476"
+  },
+  {
+    "id": "dhr_0257",
+    "question": "What was the most recent heart rate recorded for patient 208476?",
+    "ground_truth_answer": "86.0",
+    "ground_truth_resource_ids": [
+      "Observation/208514"
+    ],
+    "patient_subject_id": "208476"
+  },
+  {
+    "id": "demo_0258",
+    "question": "What is the birth date of patient 208523?",
+    "ground_truth_answer": "1971-05-28",
+    "ground_truth_resource_ids": [
+      "Patient/208523"
+    ],
+    "patient_subject_id": "208523"
+  },
+  {
+    "id": "dgender_0259",
+    "question": "What is the gender of patient 208523?",
+    "ground_truth_answer": "male",
+    "ground_truth_resource_ids": [
+      "Patient/208523"
+    ],
+    "patient_subject_id": "208523"
+  },
+  {
+    "id": "dcond_0260",
+    "question": "How many conditions does patient 208523 have?",
+    "ground_truth_answer": "42",
+    "ground_truth_resource_ids": [
+      "208541",
+      "208547",
+      "208553",
+      "208554",
+      "208560",
+      "208561",
+      "208567",
+      "208573",
+      "208574",
+      "208575"
+    ],
+    "patient_subject_id": "208523"
+  },
+  {
+    "id": "denc_0261",
+    "question": "How many encounters does patient 208523 have?",
+    "ground_truth_answer": "38",
+    "ground_truth_resource_ids": [
+      "208524",
+      "208532",
+      "208540",
+      "208546",
+      "208552",
+      "208559",
+      "208566",
+      "208572",
+      "208625",
+      "208632"
+    ],
+    "patient_subject_id": "208523"
+  },
+  {
+    "id": "dmed_0262",
+    "question": "How many medication requests does patient 208523 have?",
+    "ground_truth_answer": "52",
+    "ground_truth_resource_ids": [
+      "208525",
+      "208609",
+      "208612",
+      "208634",
+      "208661",
+      "208664",
+      "208676",
+      "208722",
+      "208725",
+      "208728"
+    ],
+    "patient_subject_id": "208523"
+  },
+  {
+    "id": "dwt_0263",
+    "question": "What was the most recent body weight (kg) recorded for patient 208523?",
+    "ground_truth_answer": "84.6",
+    "ground_truth_resource_ids": [
+      "Observation/209413"
+    ],
+    "patient_subject_id": "208523"
+  },
+  {
+    "id": "dbmi_0264",
+    "question": "What was the most recent BMI recorded for patient 208523?",
+    "ground_truth_answer": "27.3",
+    "ground_truth_resource_ids": [
+      "Observation/209414"
+    ],
+    "patient_subject_id": "208523"
+  },
+  {
+    "id": "dhr_0265",
+    "question": "What was the most recent heart rate recorded for patient 208523?",
+    "ground_truth_answer": "88.0",
+    "ground_truth_resource_ids": [
+      "Observation/209416"
+    ],
+    "patient_subject_id": "208523"
+  },
+  {
+    "id": "demo_0266",
+    "question": "What is the birth date of patient 209453?",
+    "ground_truth_answer": "2011-08-24",
+    "ground_truth_resource_ids": [
+      "Patient/209453"
+    ],
+    "patient_subject_id": "209453"
+  },
+  {
+    "id": "dgender_0267",
+    "question": "What is the gender of patient 209453?",
+    "ground_truth_answer": "female",
+    "ground_truth_resource_ids": [
+      "Patient/209453"
+    ],
+    "patient_subject_id": "209453"
+  },
+  {
+    "id": "dcond_0268",
+    "question": "How many conditions does patient 209453 have?",
+    "ground_truth_answer": "7",
+    "ground_truth_resource_ids": [
+      "209455",
+      "209480",
+      "209544",
+      "209550",
+      "209582",
+      "209599",
+      "209693"
+    ],
+    "patient_subject_id": "209453"
+  },
+  {
+    "id": "denc_0269",
+    "question": "How many encounters does patient 209453 have?",
+    "ground_truth_answer": "18",
+    "ground_truth_resource_ids": [
+      "209454",
+      "209460",
+      "209479",
+      "209491",
+      "209518",
+      "209535",
+      "209543",
+      "209549",
+      "209565",
+      "209581"
+    ],
+    "patient_subject_id": "209453"
+  },
+  {
+    "id": "dmed_0270",
+    "question": "How many medication requests does patient 209453 have?",
+    "ground_truth_answer": "3",
+    "ground_truth_resource_ids": [
+      "209481",
+      "209484",
+      "209685"
+    ],
+    "patient_subject_id": "209453"
+  },
+  {
+    "id": "dwt_0271",
+    "question": "What was the most recent body weight (kg) recorded for patient 209453?",
+    "ground_truth_answer": "55.4",
+    "ground_truth_resource_ids": [
+      "Observation/209696"
+    ],
+    "patient_subject_id": "209453"
+  },
+  {
+    "id": "dbmi_0272",
+    "question": "What was the most recent BMI recorded for patient 209453?",
+    "ground_truth_answer": "23.0",
+    "ground_truth_resource_ids": [
+      "Observation/209697"
+    ],
+    "patient_subject_id": "209453"
+  },
+  {
+    "id": "dhr_0273",
+    "question": "What was the most recent heart rate recorded for patient 209453?",
+    "ground_truth_answer": "82.0",
+    "ground_truth_resource_ids": [
+      "Observation/209700"
+    ],
+    "patient_subject_id": "209453"
+  },
+  {
+    "id": "demo_0274",
+    "question": "What is the birth date of patient 209725?",
+    "ground_truth_answer": "2005-05-12",
+    "ground_truth_resource_ids": [
+      "Patient/209725"
+    ],
+    "patient_subject_id": "209725"
+  },
+  {
+    "id": "dgender_0275",
+    "question": "What is the gender of patient 209725?",
+    "ground_truth_answer": "male",
+    "ground_truth_resource_ids": [
+      "Patient/209725"
+    ],
+    "patient_subject_id": "209725"
+  },
+  {
+    "id": "dcond_0276",
+    "question": "How many conditions does patient 209725 have?",
+    "ground_truth_answer": "21",
+    "ground_truth_resource_ids": [
+      "209727",
+      "209733",
+      "209770",
+      "209782",
+      "209796",
+      "209797",
+      "209829",
+      "209830",
+      "209865",
+      "209889"
+    ],
+    "patient_subject_id": "209725"
+  },
+  {
+    "id": "denc_0277",
+    "question": "How many encounters does patient 209725 have?",
+    "ground_truth_answer": "22",
+    "ground_truth_resource_ids": [
+      "209726",
+      "209732",
+      "209738",
+      "209769",
+      "209776",
+      "209781",
+      "209789",
+      "209795",
+      "209822",
+      "209828"
+    ],
+    "patient_subject_id": "209725"
+  },
+  {
+    "id": "dwt_0278",
+    "question": "What was the most recent body weight (kg) recorded for patient 209725?",
+    "ground_truth_answer": "110.2",
+    "ground_truth_resource_ids": [
+      "Observation/210025"
+    ],
+    "patient_subject_id": "209725"
+  },
+  {
+    "id": "dbmi_0279",
+    "question": "What was the most recent BMI recorded for patient 209725?",
+    "ground_truth_answer": "35.6",
+    "ground_truth_resource_ids": [
+      "Observation/210026"
+    ],
+    "patient_subject_id": "209725"
+  },
+  {
+    "id": "dhr_0280",
+    "question": "What was the most recent heart rate recorded for patient 209725?",
+    "ground_truth_answer": "85.0",
+    "ground_truth_resource_ids": [
+      "Observation/210029"
+    ],
+    "patient_subject_id": "209725"
+  },
+  {
+    "id": "demo_0281",
+    "question": "What is the birth date of patient 210076?",
+    "ground_truth_answer": "1959-02-11",
+    "ground_truth_resource_ids": [
+      "Patient/210076"
+    ],
+    "patient_subject_id": "210076"
+  },
+  {
+    "id": "dgender_0282",
+    "question": "What is the gender of patient 210076?",
+    "ground_truth_answer": "female",
+    "ground_truth_resource_ids": [
+      "Patient/210076"
+    ],
+    "patient_subject_id": "210076"
+  },
+  {
+    "id": "dcond_0283",
+    "question": "How many conditions does patient 210076 have?",
+    "ground_truth_answer": "74",
+    "ground_truth_resource_ids": [
+      "210086",
+      "210092",
+      "210098",
+      "210108",
+      "210117",
+      "210124",
+      "210130",
+      "210131",
+      "210138",
+      "210144"
+    ],
+    "patient_subject_id": "210076"
+  },
+  {
+    "id": "denc_0284",
+    "question": "How many encounters does patient 210076 have?",
+    "ground_truth_answer": "122",
+    "ground_truth_resource_ids": [
+      "210077",
+      "210085",
+      "210091",
+      "210097",
+      "210107",
+      "210116",
+      "210123",
+      "210129",
+      "210137",
+      "210143"
+    ],
+    "patient_subject_id": "210076"
+  },
+  {
+    "id": "dmed_0285",
+    "question": "How many medication requests does patient 210076 have?",
+    "ground_truth_answer": "195",
+    "ground_truth_resource_ids": [
+      "210078",
+      "210154",
+      "210157",
+      "210165",
+      "210213",
+      "210216",
+      "210235",
+      "210306",
+      "210309",
+      "210312"
+    ],
+    "patient_subject_id": "210076"
+  },
+  {
+    "id": "dwt_0286",
+    "question": "What was the most recent body weight (kg) recorded for patient 210076?",
+    "ground_truth_answer": "79.0",
+    "ground_truth_resource_ids": [
+      "Observation/213404"
+    ],
+    "patient_subject_id": "210076"
+  },
+  {
+    "id": "dbmi_0287",
+    "question": "What was the most recent BMI recorded for patient 210076?",
+    "ground_truth_answer": "28.1",
+    "ground_truth_resource_ids": [
+      "Observation/213405"
+    ],
+    "patient_subject_id": "210076"
+  },
+  {
+    "id": "dhr_0288",
+    "question": "What was the most recent heart rate recorded for patient 210076?",
+    "ground_truth_answer": "81.0",
+    "ground_truth_resource_ids": [
+      "Observation/213407"
+    ],
+    "patient_subject_id": "210076"
+  },
+  {
+    "id": "demo_0289",
+    "question": "What is the birth date of patient 213476?",
+    "ground_truth_answer": "1971-02-02",
+    "ground_truth_resource_ids": [
+      "Patient/213476"
+    ],
+    "patient_subject_id": "213476"
+  },
+  {
+    "id": "dgender_0290",
+    "question": "What is the gender of patient 213476?",
+    "ground_truth_answer": "female",
+    "ground_truth_resource_ids": [
+      "Patient/213476"
+    ],
+    "patient_subject_id": "213476"
+  },
+  {
+    "id": "dcond_0291",
+    "question": "How many conditions does patient 213476 have?",
+    "ground_truth_answer": "29",
+    "ground_truth_resource_ids": [
+      "213478",
+      "213484",
+      "213490",
+      "213491",
+      "213501",
+      "213510",
+      "213516",
+      "213524",
+      "213525",
+      "213531"
+    ],
+    "patient_subject_id": "213476"
+  },
+  {
+    "id": "denc_0292",
+    "question": "How many encounters does patient 213476 have?",
+    "ground_truth_answer": "36",
+    "ground_truth_resource_ids": [
+      "213477",
+      "213483",
+      "213489",
+      "213500",
+      "213509",
+      "213515",
+      "213523",
+      "213530",
+      "213538",
+      "213545"
+    ],
+    "patient_subject_id": "213476"
+  },
+  {
+    "id": "dmed_0293",
+    "question": "How many medication requests does patient 213476 have?",
+    "ground_truth_answer": "18",
+    "ground_truth_resource_ids": [
+      "213546",
+      "213556",
+      "213565",
+      "213613",
+      "213627",
+      "213661",
+      "213715",
+      "213736",
+      "213783",
+      "213803"
+    ],
+    "patient_subject_id": "213476"
+  },
+  {
+    "id": "dwt_0294",
+    "question": "What was the most recent body weight (kg) recorded for patient 213476?",
+    "ground_truth_answer": "73.0",
+    "ground_truth_resource_ids": [
+      "Observation/214065"
+    ],
+    "patient_subject_id": "213476"
+  },
+  {
+    "id": "dbmi_0295",
+    "question": "What was the most recent BMI recorded for patient 213476?",
+    "ground_truth_answer": "29.4",
+    "ground_truth_resource_ids": [
+      "Observation/214066"
+    ],
+    "patient_subject_id": "213476"
+  },
+  {
+    "id": "dhr_0296",
+    "question": "What was the most recent heart rate recorded for patient 213476?",
+    "ground_truth_answer": "71.0",
+    "ground_truth_resource_ids": [
+      "Observation/214068"
+    ],
+    "patient_subject_id": "213476"
+  },
+  {
+    "id": "demo_0297",
+    "question": "What is the birth date of patient 214109?",
+    "ground_truth_answer": "1934-07-11",
+    "ground_truth_resource_ids": [
+      "Patient/214109"
+    ],
+    "patient_subject_id": "214109"
+  },
+  {
+    "id": "dgender_0298",
+    "question": "What is the gender of patient 214109?",
+    "ground_truth_answer": "male",
+    "ground_truth_resource_ids": [
+      "Patient/214109"
+    ],
+    "patient_subject_id": "214109"
+  },
+  {
+    "id": "dcond_0299",
+    "question": "How many conditions does patient 214109 have?",
+    "ground_truth_answer": "137",
+    "ground_truth_resource_ids": [
+      "214111",
+      "214112",
+      "214118",
+      "214124",
+      "214130",
+      "214136",
+      "214146",
+      "214153",
+      "214161",
+      "214167"
+    ],
+    "patient_subject_id": "214109"
+  }
+]

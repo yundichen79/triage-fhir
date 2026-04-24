@@ -1,0 +1,33 @@
+# Environment & secrets
+.env
+.env.local
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# Large generated / downloaded files
+synthea-with-dependencies.jar
+synthea_output/
+data/raw/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+
+# Claude Code session files
+.claude/
+
+# macOS
+.DS_Store

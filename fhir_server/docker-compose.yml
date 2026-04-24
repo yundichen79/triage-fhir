@@ -1,0 +1,36 @@
+services:
+  hapi-fhir:
+    image: hapiproject/hapi:latest
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      hapi.fhir.bulk_import_enabled: "true"
+      hapi.fhir.enforce_referential_integrity_on_write: "false"
+      hapi.fhir.enforce_referential_integrity_on_delete: "false"
+      hapi.fhir.allow_external_references: "true"
+      spring.datasource.url: jdbc:postgresql://db:5432/hapi
+      spring.datasource.username: postgres
+      spring.datasource.password: anything
+      spring.datasource.driverClassName: org.postgresql.Driver
+      spring.jpa.properties.hibernate.dialect: ca.uhn.fhir.jpa.model.dialect.HapiFhirPostgres94Dialect
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: on-failure
+
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_DB: hapi
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: anything
+    volumes:
+      - hapi_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  hapi_data:
