@@ -128,9 +128,9 @@ PipelineResult:
 
 ---
 
-## 👩‍💻 Chatbot
+## 🤹 Chatbot
 
-TRIAGE-FHIR ships with a chatbot interface that makes the pipeline interactive and observable. Select a synthetic patient, ask any clinical question, and watch all three agents work in real time — the browser streams live stage updates as the pipeline moves from FHIR retrieval through verification and into reasoning.
+TRIAGE-FHIR ships with a chatbot interface that makes the pipeline interactive and observable. Select a synthetic patient, ask any clinical question, and watch all three agents work in real time: the browser streams live stage updates as the pipeline moves from FHIR retrieval through verification and into reasoning.
 
 The final response shows the normalized answer alongside a collapsible audit trace that cites every FHIR resource the system touched. Three metadata pills at the bottom of each response show exactly how much work went into the answer: refinement rounds triggered, total LLM calls made, and number of FHIR resources retrieved.
 
