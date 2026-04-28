@@ -43,6 +43,7 @@ def run_pipeline(
     patient_context: dict,
     use_verification: bool = True,
     multi_turn: bool = True,
+    on_progress=None,
 ) -> PipelineResult:
     """
     Run the full TRIAGE-FHIR pipeline on a clinical question.
@@ -68,6 +69,11 @@ def run_pipeline(
 
     for round_num in range(MAX_REFINEMENT_ROUNDS):
         # ── Step 1: Query Agent ─────────────────────────────────────────────
+        if on_progress:
+            if round_num == 0:
+                on_progress("query", "Querying FHIR server...")
+            else:
+                on_progress("refine", f"Refining query (round {round_num + 1})...")
         query_result = run_query_agent(
             question,
             patient_context,
@@ -78,6 +84,8 @@ def run_pipeline(
 
         # ── Step 2: Verification Agent ──────────────────────────────────────
         if use_verification:
+            if on_progress:
+                on_progress("verify", "Verifying retrieved data...")
             verification_result = run_verification_agent(question, query_result)
             llm_calls += 1
             result.refinement_rounds = round_num + 1
@@ -93,6 +101,8 @@ def run_pipeline(
     result.verification_result = verification_result
 
     # ── Step 3: Reasoning Agent ─────────────────────────────────────────────
+    if on_progress:
+        on_progress("reason", "Reasoning over evidence...")
     reasoning_result = run_reasoning_agent(question, query_result, verification_result)
     llm_calls += 1
 

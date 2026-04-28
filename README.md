@@ -128,6 +128,18 @@ PipelineResult:
 
 ---
 
+## 👩‍💻 Chatbot
+
+TRIAGE-FHIR ships with a chatbot interface that makes the pipeline interactive and observable. Select a synthetic patient, ask any clinical question, and watch all three agents work in real time — the browser streams live stage updates as the pipeline moves from FHIR retrieval through verification and into reasoning.
+
+The final response shows the normalized answer alongside a collapsible audit trace that cites every FHIR resource the system touched. Three metadata pills at the bottom of each response show exactly how much work went into the answer: refinement rounds triggered, total LLM calls made, and number of FHIR resources retrieved.
+
+| Homepage | Agents at work | Answer + audit trace |                               
+|:---:|:---:|:---:|                                                                
+| ![Homepage](static/homepage.png) | ![Agent calls](static/agent_calls.png) | ![Answer](static/answering.png) |                                                       
+
+---
+
 ## ⚡️ Quick test
 
 ```bash
@@ -198,6 +210,9 @@ python evaluation/analyze_results.py results/*.json
 
 ```
 triage-fhir-synthea/
+├── app.py                           # FastAPI server + SSE streaming
+├── static/
+│   └── index.html                   # Chatbot web UI
 ├── config.py                        # API keys, model names, loop limits
 ├── requirements.txt
 ├── data/
