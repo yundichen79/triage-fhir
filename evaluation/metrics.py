@@ -23,6 +23,16 @@ def normalize(text: str) -> str:
 
     text = text.strip().lower()
 
+    # Map common "data absent" phrasings to a single canonical token so that
+    # ground-truth "not found" matches model outputs like "insufficient data".
+    _NOT_FOUND = {
+        "not found", "insufficient data", "no data", "no data available",
+        "not available", "n/a", "none", "no observation", "no observations",
+        "no results", "no record", "no records", "unknown",
+    }
+    if text in _NOT_FOUND:
+        return "not found"
+
     # Strip common units
     units_pattern = r"\s*(mg/dl|mg/l|mmol/l|meq/l|g/dl|u/l|iu/l|mm hg|mmhg|bpm|breaths/min|°c|°f|kg|lbs|cm|mm|ml|l|%)\s*$"
     text = re.sub(units_pattern, "", text, flags=re.IGNORECASE).strip()
@@ -45,13 +55,14 @@ def normalize(text: str) -> str:
         except ValueError:
             pass
 
-    # Try to round numeric values to 1 decimal place
+    # Round to 1 decimal place, then collapse to integer if whole
+    # Rounding first ensures e.g. normalize("27.97") == normalize("28.0") == "28"
     try:
         num = float(text.replace(",", ""))
-        # Keep as integer if it's a whole number
-        if num == int(num):
-            return str(int(num))
-        return f"{num:.1f}"
+        rounded = round(num, 1)
+        if rounded == int(rounded):
+            return str(int(rounded))
+        return f"{rounded:.1f}"
     except ValueError:
         pass
 

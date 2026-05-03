@@ -27,9 +27,11 @@ ANSWER: <your concise answer>
 Answer format rules:
 - Numbers: just the number (e.g., 180 not "180 mg/dL")
 - Dates: YYYY-MM-DD format
-- Counts: just the integer
+- Counts: just the integer (use 0 if the search confirmed no matching records exist)
 - Yes/no questions: yes or no (lowercase)
+- Directional/trend questions: exactly one of: increased, decreased, unchanged
 - Lists: comma-separated
+- If the FHIR search confirms no records exist for an observation question: not found
 
 {get_resource_table_text()}
 """

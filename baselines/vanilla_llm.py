@@ -1,13 +1,13 @@
 """
 Vanilla LLM Baseline — answers clinical questions without any FHIR data retrieval.
-Uses GPT-4o (OpenAI) or Claude (Anthropic) with a zero-shot prompt.
+Uses Claude with a zero-shot prompt (no tools, no FHIR access).
 """
 
 from dataclasses import dataclass, field
-import openai
-from config import OPENAI_API_KEY, GPT_MODEL
 
-openai_client = openai.OpenAI(api_key=OPENAI_API_KEY)
+from config import CLAUDE_MODEL, make_anthropic_client
+
+client = make_anthropic_client()
 
 SYSTEM_PROMPT = (
     "You are a clinical assistant. Answer the following clinical question as concisely as possible. "
@@ -28,16 +28,13 @@ class VanillaResult:
 def run(question: str, patient_context: dict = None) -> VanillaResult:
     result = VanillaResult()
     try:
-        response = openai_client.chat.completions.create(
-            model=GPT_MODEL,
-            messages=[
-                {"role": "system", "content": SYSTEM_PROMPT},
-                {"role": "user", "content": question},
-            ],
+        response = client.messages.create(
+            model=CLAUDE_MODEL,
+            system=SYSTEM_PROMPT,
+            messages=[{"role": "user", "content": question}],
             max_tokens=256,
-            temperature=0,
         )
-        result.answer = response.choices[0].message.content.strip()
+        result.answer = response.content[0].text.strip()
     except Exception as e:
         result.error = str(e)
         result.answer = "error"

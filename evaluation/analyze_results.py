@@ -29,6 +29,7 @@ def build_summary_row(data: dict) -> dict:
     return {
         "System": agg["system"],
         "N": agg["n_questions"],
+        "Errors": agg.get("n_errors", 0),
         "Prec": round(agg["mean_retrieval_precision"], 3),
         "Recall": round(agg["mean_retrieval_recall"], 3),
         "F1": round(agg["mean_retrieval_f1"], 3),
@@ -119,13 +120,18 @@ def main():
     parser.add_argument("paths", nargs="+", help="Result JSON files or a directory of JSON files")
     args = parser.parse_args()
 
-    # Collect all JSON paths
+    # Collect all JSON paths; exclude .partial.json (interrupted runs)
     json_paths = []
     for p in args.paths:
         if os.path.isdir(p):
-            json_paths.extend(glob.glob(os.path.join(p, "*.json")))
-        else:
+            json_paths.extend(
+                f for f in glob.glob(os.path.join(p, "*.json"))
+                if not f.endswith(".partial.json")
+            )
+        elif not p.endswith(".partial.json"):
             json_paths.append(p)
+        else:
+            print(f"Skipping partial result file: {p}")
 
     if not json_paths:
         print("No result files found.")

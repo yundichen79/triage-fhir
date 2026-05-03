@@ -15,6 +15,7 @@ from config import MAX_REFINEMENT_ROUNDS
 from agents.query_agent import QueryAgentResult, run_query_agent
 from agents.verification_agent import VerificationResult, run_verification_agent
 from agents.reasoning_agent import ReasoningAgentResult, run_reasoning_agent
+from tools.fhir_client import get_client
 
 
 @dataclass
@@ -60,6 +61,16 @@ def run_pipeline(
         question=question,
         patient_subject_id=patient_context.get("subject_id", ""),
     )
+
+    # Pre-resolve the FHIR Patient id once and inject it into the Query Agent user prompt
+    # ("Patient FHIR UUID (pre-resolved): …") so the model can skip get_patient_fhir_id
+    # and use consistent, correct patient reference parameters on every search.
+    # (Single-turn needs this to fit retrieval in one batch; multi-turn also benefits by
+    # not wasting turns on ID resolution and by avoiding mismatched / bare 'patient' params.)
+    if "fhir_id" not in patient_context and patient_context.get("subject_id"):
+        fhir_id = get_client().get_patient_fhir_id(patient_context.get("subject_id", ""))
+        if fhir_id:
+            patient_context = {**patient_context, "fhir_id": fhir_id}
 
     feedback = None
     query_result = None

@@ -37,6 +37,11 @@ def _build_user_prompt(
     query_result: QueryAgentResult,
     verification: VerificationResult,
 ) -> str:
+    summary = getattr(query_result, "retrieved_resources_summary", "") or ""
+    plan = getattr(query_result, "plan_steps", []) or []
+    # Cap to 15 resources so the reasoning agent context stays within a workable size.
+    # The retrieval summary already contains counts and key values for the rest.
+    resources = (query_result.retrieved_resources or [])[:15]
     return f"""## Clinical Question
 {question}
 
@@ -45,11 +50,15 @@ Status: {verification.status}
 Confidence: {verification.confidence}
 Issues noted: {json.dumps(verification.issues)}
 
+## Query Agent Plan & Summary
+{json.dumps(plan, indent=2, default=str)}
+{("Retrieval summary: " + summary) if summary else ""}
+
 ## Retrieved Resource IDs
 {json.dumps(query_result.retrieved_resource_ids, indent=2)}
 
-## Retrieved FHIR Resources (Full JSON)
-{json.dumps(query_result.retrieved_resources, indent=2, default=str)}
+## Retrieved FHIR Resources (Full JSON, up to 15)
+{json.dumps(resources, indent=2, default=str)}
 """
 
 
@@ -58,15 +67,26 @@ def _parse_answer(raw_text: str) -> tuple[str, str]:
     Extract the ANSWER and DERIVATION from the model's output.
     Returns (answer, audit_trace).
     """
-    # Extract ANSWER line
+    def _clean(s: str) -> str:
+        """Strip markdown decoration and surrounding whitespace."""
+        return re.sub(r"^[\s*_`'\"]+|[\s*_`'\"]+$", "", s.strip()).strip()
+
     answer = ""
-    match = re.search(r"ANSWER:\s*(.+?)(?:\n|$)", raw_text)
+    # Primary: handle "ANSWER: value" on the same line, with optional markdown bold/italic
+    # around the ANSWER label (e.g. **ANSWER:** value, **ANSWER: value**)
+    match = re.search(r"\*{0,2}ANSWER\*{0,2}:?\s*([^\n]+)", raw_text, re.IGNORECASE)
     if match:
-        answer = match.group(1).strip()
+        answer = _clean(match.group(1))
+
+    # Fallback: value on the line immediately after ANSWER: (model put a line break)
+    if not answer:
+        match2 = re.search(r"\*{0,2}ANSWER\*{0,2}:?\s*\n+\s*([^\n]+)", raw_text, re.IGNORECASE)
+        if match2:
+            answer = _clean(match2.group(1))
 
     # Extract DERIVATION block (everything between DERIVATION: and ANSWER:)
     audit_trace = ""
-    deriv_match = re.search(r"DERIVATION:\s*(.*?)(?=ANSWER:|$)", raw_text, re.DOTALL)
+    deriv_match = re.search(r"DERIVATION:\s*(.*?)(?=\*{0,2}ANSWER|$)", raw_text, re.DOTALL)
     if deriv_match:
         audit_trace = deriv_match.group(1).strip()
 
@@ -98,16 +118,25 @@ def run_reasoning_agent(
     """
     result = ReasoningAgentResult()
 
-    if not query_result.retrieved_resources and not query_result.retrieved_resource_ids:
-        result.answer = "insufficient data"
-        result.audit_trace = "No FHIR resources were retrieved to reason over."
+    summary = getattr(query_result, "retrieved_resources_summary", "") or ""
+    plan = getattr(query_result, "plan_steps", []) or []
+    if (not query_result.retrieved_resources
+            and not query_result.retrieved_resource_ids
+            and not summary
+            and not plan):
+        # Truly nothing happened — retrieval failed before any search ran.
+        # "not found" is safe here because no search was attempted.
+        result.answer = "not found"
+        result.audit_trace = "No FHIR resources were retrieved and no search summary was produced."
         return result
+    # When summary or plan is present (even with no resource bodies), the LLM must reason
+    # over the question + summary to distinguish "0 active conditions" from "not found".
 
     response = client.messages.create(
         model=CLAUDE_MODEL,
         system=SYSTEM_PROMPT,
         messages=[{"role": "user", "content": _build_user_prompt(question, query_result, verification)}],
-        max_tokens=2048,
+        max_tokens=4096,
     )
 
     raw_text = ""

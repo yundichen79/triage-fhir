@@ -29,14 +29,21 @@ A single, concise answer on the ANSWER line. Match the expected format:
 - For dates: use YYYY-MM-DD format (e.g., `2150-03-15`)
 - For counts: return just the integer (e.g., `5`)
 - For yes/no questions: return `yes` or `no` (lowercase)
+- For directional/trend questions (increased/decreased/unchanged): return exactly one of those three words
 - For lists: return comma-separated values (e.g., `glucose, potassium, sodium`)
 - For names: return the name as it appears in the data
 
 ## Rules
 
 - You MUST cite a specific FHIR Resource ID for every clinical fact you use.
-- Do NOT hallucinate values. If the retrieved resources do not contain enough information to answer, say: `ANSWER: insufficient data`
-- The ANSWER must be on its own line starting with exactly `ANSWER:`.
+- If the "Retrieved FHIR Resources" JSON already contains a field you need (e.g. on **Patient/**: `birthDate`, `gender`, `name`; on **Observation/**: `value*`), you must extract it and answer — do not answer `insufficient data` when that field is present in the provided JSON.
+- Do NOT hallucinate. When no resource bodies were retrieved, use the retrieval summary to determine the answer:
+  - If the summary confirms a search ran and returned `total=0`, and the question asks **"How many…"** → `ANSWER: 0`
+  - If the summary confirms a search ran and returned `total=0`, and the question asks **"What was the most recent…"** → `ANSWER: not found`
+  - If there is no summary and no resources at all → `ANSWER: not found`
+- A count of zero is a real answer — never write `ANSWER: not found` for a "How many…" question when `total=0` is confirmed in the summary.
+- The ANSWER line must contain ONLY the answer value — no units, no parentheticals, no explanations. Wrong: `ANSWER: 23 (based on bundle total)`. Right: `ANSWER: 23`.
+- The ANSWER must be on its own line starting with exactly `ANSWER:`. You MUST always produce this line — if you truly cannot determine a value, write `ANSWER: not found`.
 - Keep the derivation concise — 3-7 steps is ideal.
 - Strip units from numeric answers (e.g., answer `180` not `180 mg/dL`).
 - For dates, always use YYYY-MM-DD format regardless of how dates appear in the FHIR data.

@@ -3,1121 +3,1291 @@
     "system": "single_turn",
     "n_questions": 50,
     "n_errors": 0,
-    "timestamp": "2026-04-19T18:09:12.086106",
-    "mean_retrieval_precision": 0.28,
-    "mean_retrieval_recall": 0.28,
-    "mean_retrieval_f1": 0.28,
-    "answer_correctness": 0.02,
-    "mean_refinement_rounds": 1.96,
-    "mean_llm_calls": 4.92
+    "timestamp": "2026-04-25T19:21:07.786164",
+    "mean_retrieval_precision": 0.8412081339712918,
+    "mean_retrieval_recall": 0.96,
+    "mean_retrieval_f1": 0.8682253378805104,
+    "answer_correctness": 0.84,
+    "mean_refinement_rounds": 1.12,
+    "mean_llm_calls": 3.24
   },
   "results": [
     {
       "question_id": "demo_0000",
-      "question": "What is the birth date of patient 178186?",
-      "patient_subject_id": "178186",
-      "ground_truth_answer": "1956-09-02",
-      "predicted_answer": "insufficient data",
+      "question": "What is the birth date of patient 13745?",
+      "patient_subject_id": "13745",
+      "ground_truth_answer": "1947-11-15",
+      "predicted_answer": "1947-11-15",
       "ground_truth_resource_ids": [
-        "Patient/178186"
+        "Patient/13745"
       ],
       "predicted_resource_ids": [
-        "Patient/178186"
-      ],
-      "refinement_rounds": 2,
-      "total_llm_calls": 5,
-      "elapsed_seconds": 23.83,
-      "retrieval_precision": 1.0,
-      "retrieval_recall": 1.0,
-      "retrieval_f1": 1.0,
-      "answer_correctness": 0
-    },
-    {
-      "question_id": "dgender_0001",
-      "question": "What is the gender of patient 178186?",
-      "patient_subject_id": "178186",
-      "ground_truth_answer": "female",
-      "predicted_answer": "unknown",
-      "ground_truth_resource_ids": [
-        "Patient/178186"
-      ],
-      "predicted_resource_ids": [
-        "Patient/178186"
-      ],
-      "refinement_rounds": 2,
-      "total_llm_calls": 5,
-      "elapsed_seconds": 25.58,
-      "retrieval_precision": 1.0,
-      "retrieval_recall": 1.0,
-      "retrieval_f1": 1.0,
-      "answer_correctness": 0
-    },
-    {
-      "question_id": "dcond_0002",
-      "question": "How many conditions does patient 178186 have?",
-      "patient_subject_id": "178186",
-      "ground_truth_answer": "38",
-      "predicted_answer": "insufficient data",
-      "ground_truth_resource_ids": [
-        "178188",
-        "178195",
-        "178201",
-        "178207",
-        "178213",
-        "178219",
-        "178227",
-        "178243",
-        "178244",
-        "178245"
-      ],
-      "predicted_resource_ids": [],
-      "refinement_rounds": 2,
-      "total_llm_calls": 5,
-      "elapsed_seconds": 11.2,
-      "retrieval_precision": 0.0,
-      "retrieval_recall": 0.0,
-      "retrieval_f1": 0.0,
-      "answer_correctness": 0
-    },
-    {
-      "question_id": "denc_0003",
-      "question": "How many encounters does patient 178186 have?",
-      "patient_subject_id": "178186",
-      "ground_truth_answer": "46",
-      "predicted_answer": "insufficient data",
-      "ground_truth_resource_ids": [
-        "178187",
-        "178194",
-        "178200",
-        "178206",
-        "178212",
-        "178218",
-        "178226",
-        "178232",
-        "178242",
-        "178257"
-      ],
-      "predicted_resource_ids": [],
-      "refinement_rounds": 2,
-      "total_llm_calls": 5,
-      "elapsed_seconds": 7.06,
-      "retrieval_precision": 0.0,
-      "retrieval_recall": 0.0,
-      "retrieval_f1": 0.0,
-      "answer_correctness": 0
-    },
-    {
-      "question_id": "dmed_0004",
-      "question": "How many medication requests does patient 178186 have?",
-      "patient_subject_id": "178186",
-      "ground_truth_answer": "39",
-      "predicted_answer": "insufficient data",
-      "ground_truth_resource_ids": [
-        "178233",
-        "178247",
-        "178250",
-        "178258",
-        "178305",
-        "178308",
-        "178342",
-        "178373",
-        "178376",
-        "178409"
-      ],
-      "predicted_resource_ids": [],
-      "refinement_rounds": 2,
-      "total_llm_calls": 5,
-      "elapsed_seconds": 7.25,
-      "retrieval_precision": 0.0,
-      "retrieval_recall": 0.0,
-      "retrieval_f1": 0.0,
-      "answer_correctness": 0
-    },
-    {
-      "question_id": "dwt_0005",
-      "question": "What was the most recent body weight (kg) recorded for patient 178186?",
-      "patient_subject_id": "178186",
-      "ground_truth_answer": "73.1",
-      "predicted_answer": "insufficient data",
-      "ground_truth_resource_ids": [
-        "Observation/179016"
-      ],
-      "predicted_resource_ids": [
-        "Patient/178186"
-      ],
-      "refinement_rounds": 2,
-      "total_llm_calls": 5,
-      "elapsed_seconds": 38.81,
-      "retrieval_precision": 0.0,
-      "retrieval_recall": 0.0,
-      "retrieval_f1": 0.0,
-      "answer_correctness": 0
-    },
-    {
-      "question_id": "dbmi_0006",
-      "question": "What was the most recent BMI recorded for patient 178186?",
-      "patient_subject_id": "178186",
-      "ground_truth_answer": "28.0",
-      "predicted_answer": "insufficient data",
-      "ground_truth_resource_ids": [
-        "Observation/179017"
-      ],
-      "predicted_resource_ids": [
-        "Patient/178186"
-      ],
-      "refinement_rounds": 2,
-      "total_llm_calls": 5,
-      "elapsed_seconds": 40.66,
-      "retrieval_precision": 0.0,
-      "retrieval_recall": 0.0,
-      "retrieval_f1": 0.0,
-      "answer_correctness": 0
-    },
-    {
-      "question_id": "dhr_0007",
-      "question": "What was the most recent heart rate recorded for patient 178186?",
-      "patient_subject_id": "178186",
-      "ground_truth_answer": "95.0",
-      "predicted_answer": "insufficient data",
-      "ground_truth_resource_ids": [
-        "Observation/179019"
-      ],
-      "predicted_resource_ids": [
-        "Patient/178186"
-      ],
-      "refinement_rounds": 2,
-      "total_llm_calls": 5,
-      "elapsed_seconds": 36.56,
-      "retrieval_precision": 0.0,
-      "retrieval_recall": 0.0,
-      "retrieval_f1": 0.0,
-      "answer_correctness": 0
-    },
-    {
-      "question_id": "demo_0008",
-      "question": "What is the birth date of patient 179097?",
-      "patient_subject_id": "179097",
-      "ground_truth_answer": "1944-06-26",
-      "predicted_answer": "insufficient data",
-      "ground_truth_resource_ids": [
-        "Patient/179097"
-      ],
-      "predicted_resource_ids": [
-        "Patient/179097"
-      ],
-      "refinement_rounds": 2,
-      "total_llm_calls": 5,
-      "elapsed_seconds": 25.4,
-      "retrieval_precision": 1.0,
-      "retrieval_recall": 1.0,
-      "retrieval_f1": 1.0,
-      "answer_correctness": 0
-    },
-    {
-      "question_id": "dgender_0009",
-      "question": "What is the gender of patient 179097?",
-      "patient_subject_id": "179097",
-      "ground_truth_answer": "female",
-      "predicted_answer": "insufficient data",
-      "ground_truth_resource_ids": [
-        "Patient/179097"
-      ],
-      "predicted_resource_ids": [
-        "Patient/179097"
-      ],
-      "refinement_rounds": 2,
-      "total_llm_calls": 5,
-      "elapsed_seconds": 31.94,
-      "retrieval_precision": 1.0,
-      "retrieval_recall": 1.0,
-      "retrieval_f1": 1.0,
-      "answer_correctness": 0
-    },
-    {
-      "question_id": "dcond_0010",
-      "question": "How many conditions does patient 179097 have?",
-      "patient_subject_id": "179097",
-      "ground_truth_answer": "35",
-      "predicted_answer": "insufficient data",
-      "ground_truth_resource_ids": [
-        "179099",
-        "179106",
-        "179112",
-        "179118",
-        "179124",
-        "179130",
-        "179140",
-        "179146",
-        "179152",
-        "179158"
-      ],
-      "predicted_resource_ids": [],
-      "refinement_rounds": 2,
-      "total_llm_calls": 5,
-      "elapsed_seconds": 6.96,
-      "retrieval_precision": 0.0,
-      "retrieval_recall": 0.0,
-      "retrieval_f1": 0.0,
-      "answer_correctness": 0
-    },
-    {
-      "question_id": "denc_0011",
-      "question": "How many encounters does patient 179097 have?",
-      "patient_subject_id": "179097",
-      "ground_truth_answer": "78",
-      "predicted_answer": "insufficient data",
-      "ground_truth_resource_ids": [
-        "179098",
-        "179105",
-        "179111",
-        "179117",
-        "179123",
-        "179129",
-        "179139",
-        "179145",
-        "179151",
-        "179157"
-      ],
-      "predicted_resource_ids": [
-        "Patient/179097"
-      ],
-      "refinement_rounds": 2,
-      "total_llm_calls": 5,
-      "elapsed_seconds": 27.04,
-      "retrieval_precision": 0.0,
-      "retrieval_recall": 0.0,
-      "retrieval_f1": 0.0,
-      "answer_correctness": 0
-    },
-    {
-      "question_id": "dmed_0012",
-      "question": "How many medication requests does patient 179097 have?",
-      "patient_subject_id": "179097",
-      "ground_truth_answer": "51",
-      "predicted_answer": "insufficient data",
-      "ground_truth_resource_ids": [
-        "179171",
-        "179190",
-        "179205",
-        "179244",
-        "179254",
-        "179263",
-        "179316",
-        "179326",
-        "179335",
-        "179344"
-      ],
-      "predicted_resource_ids": [],
-      "refinement_rounds": 2,
-      "total_llm_calls": 5,
-      "elapsed_seconds": 8.09,
-      "retrieval_precision": 0.0,
-      "retrieval_recall": 0.0,
-      "retrieval_f1": 0.0,
-      "answer_correctness": 0
-    },
-    {
-      "question_id": "dwt_0013",
-      "question": "What was the most recent body weight (kg) recorded for patient 179097?",
-      "patient_subject_id": "179097",
-      "ground_truth_answer": "74.3",
-      "predicted_answer": "insufficient data",
-      "ground_truth_resource_ids": [
-        "Observation/180028"
-      ],
-      "predicted_resource_ids": [
-        "Patient/179097"
-      ],
-      "refinement_rounds": 2,
-      "total_llm_calls": 5,
-      "elapsed_seconds": 38.57,
-      "retrieval_precision": 0.0,
-      "retrieval_recall": 0.0,
-      "retrieval_f1": 0.0,
-      "answer_correctness": 0
-    },
-    {
-      "question_id": "dbmi_0014",
-      "question": "What was the most recent BMI recorded for patient 179097?",
-      "patient_subject_id": "179097",
-      "ground_truth_answer": "27.9",
-      "predicted_answer": "insufficient data",
-      "ground_truth_resource_ids": [
-        "Observation/180029"
-      ],
-      "predicted_resource_ids": [],
-      "refinement_rounds": 2,
-      "total_llm_calls": 5,
-      "elapsed_seconds": 18.35,
-      "retrieval_precision": 0.0,
-      "retrieval_recall": 0.0,
-      "retrieval_f1": 0.0,
-      "answer_correctness": 0
-    },
-    {
-      "question_id": "dhr_0015",
-      "question": "What was the most recent heart rate recorded for patient 179097?",
-      "patient_subject_id": "179097",
-      "ground_truth_answer": "68.0",
-      "predicted_answer": "insufficient data",
-      "ground_truth_resource_ids": [
-        "Observation/180031"
-      ],
-      "predicted_resource_ids": [
-        "Patient/179097"
-      ],
-      "refinement_rounds": 2,
-      "total_llm_calls": 5,
-      "elapsed_seconds": 40.2,
-      "retrieval_precision": 0.0,
-      "retrieval_recall": 0.0,
-      "retrieval_f1": 0.0,
-      "answer_correctness": 0
-    },
-    {
-      "question_id": "demo_0016",
-      "question": "What is the birth date of patient 180145?",
-      "patient_subject_id": "180145",
-      "ground_truth_answer": "1958-06-07",
-      "predicted_answer": "insufficient data",
-      "ground_truth_resource_ids": [
-        "Patient/180145"
-      ],
-      "predicted_resource_ids": [
-        "Patient/180145"
-      ],
-      "refinement_rounds": 2,
-      "total_llm_calls": 5,
-      "elapsed_seconds": 29.55,
-      "retrieval_precision": 1.0,
-      "retrieval_recall": 1.0,
-      "retrieval_f1": 1.0,
-      "answer_correctness": 0
-    },
-    {
-      "question_id": "dgender_0017",
-      "question": "What is the gender of patient 180145?",
-      "patient_subject_id": "180145",
-      "ground_truth_answer": "female",
-      "predicted_answer": "male",
-      "ground_truth_resource_ids": [
-        "Patient/180145"
-      ],
-      "predicted_resource_ids": [
-        "Patient/180145"
+        "Patient/13745"
       ],
       "refinement_rounds": 1,
       "total_llm_calls": 3,
-      "elapsed_seconds": 18.67,
-      "retrieval_precision": 1.0,
-      "retrieval_recall": 1.0,
-      "retrieval_f1": 1.0,
-      "answer_correctness": 0
-    },
-    {
-      "question_id": "dcond_0018",
-      "question": "How many conditions does patient 180145 have?",
-      "patient_subject_id": "180145",
-      "ground_truth_answer": "37",
-      "predicted_answer": "insufficient data",
-      "ground_truth_resource_ids": [
-        "180147",
-        "180148",
-        "180149",
-        "180159",
-        "180165",
-        "180172",
-        "180178",
-        "180185",
-        "180191",
-        "180198"
-      ],
-      "predicted_resource_ids": [],
-      "refinement_rounds": 2,
-      "total_llm_calls": 5,
-      "elapsed_seconds": 9.49,
-      "retrieval_precision": 0.0,
-      "retrieval_recall": 0.0,
-      "retrieval_f1": 0.0,
-      "answer_correctness": 0
-    },
-    {
-      "question_id": "denc_0019",
-      "question": "How many encounters does patient 180145 have?",
-      "patient_subject_id": "180145",
-      "ground_truth_answer": "53",
-      "predicted_answer": "insufficient data",
-      "ground_truth_resource_ids": [
-        "180146",
-        "180158",
-        "180164",
-        "180171",
-        "180177",
-        "180184",
-        "180190",
-        "180197",
-        "180203",
-        "180211"
-      ],
-      "predicted_resource_ids": [],
-      "refinement_rounds": 2,
-      "total_llm_calls": 5,
-      "elapsed_seconds": 7.98,
-      "retrieval_precision": 0.0,
-      "retrieval_recall": 0.0,
-      "retrieval_f1": 0.0,
-      "answer_correctness": 0
-    },
-    {
-      "question_id": "dmed_0020",
-      "question": "How many medication requests does patient 180145 have?",
-      "patient_subject_id": "180145",
-      "ground_truth_answer": "14",
-      "predicted_answer": "insufficient data",
-      "ground_truth_resource_ids": [
-        "180281",
-        "180351",
-        "180427",
-        "180517",
-        "180620",
-        "180702",
-        "180788",
-        "180857",
-        "180878",
-        "181077"
-      ],
-      "predicted_resource_ids": [],
-      "refinement_rounds": 2,
-      "total_llm_calls": 5,
-      "elapsed_seconds": 8.54,
-      "retrieval_precision": 0.0,
-      "retrieval_recall": 0.0,
-      "retrieval_f1": 0.0,
-      "answer_correctness": 0
-    },
-    {
-      "question_id": "dwt_0021",
-      "question": "What was the most recent body weight (kg) recorded for patient 180145?",
-      "patient_subject_id": "180145",
-      "ground_truth_answer": "50.4",
-      "predicted_answer": "insufficient data",
-      "ground_truth_resource_ids": [
-        "Observation/181240"
-      ],
-      "predicted_resource_ids": [],
-      "refinement_rounds": 2,
-      "total_llm_calls": 5,
-      "elapsed_seconds": 8.54,
-      "retrieval_precision": 0.0,
-      "retrieval_recall": 0.0,
-      "retrieval_f1": 0.0,
-      "answer_correctness": 0
-    },
-    {
-      "question_id": "dbmi_0022",
-      "question": "What was the most recent BMI recorded for patient 180145?",
-      "patient_subject_id": "180145",
-      "ground_truth_answer": "21.0",
-      "predicted_answer": "insufficient data",
-      "ground_truth_resource_ids": [
-        "Observation/181241"
-      ],
-      "predicted_resource_ids": [],
-      "refinement_rounds": 2,
-      "total_llm_calls": 5,
-      "elapsed_seconds": 24.47,
-      "retrieval_precision": 0.0,
-      "retrieval_recall": 0.0,
-      "retrieval_f1": 0.0,
-      "answer_correctness": 0
-    },
-    {
-      "question_id": "dhr_0023",
-      "question": "What was the most recent heart rate recorded for patient 180145?",
-      "patient_subject_id": "180145",
-      "ground_truth_answer": "95.0",
-      "predicted_answer": "insufficient data",
-      "ground_truth_resource_ids": [
-        "Observation/181243"
-      ],
-      "predicted_resource_ids": [
-        "Patient/180145"
-      ],
-      "refinement_rounds": 2,
-      "total_llm_calls": 5,
-      "elapsed_seconds": 43.72,
-      "retrieval_precision": 0.0,
-      "retrieval_recall": 0.0,
-      "retrieval_f1": 0.0,
-      "answer_correctness": 0
-    },
-    {
-      "question_id": "demo_0024",
-      "question": "What is the birth date of patient 181314?",
-      "patient_subject_id": "181314",
-      "ground_truth_answer": "1996-03-27",
-      "predicted_answer": "insufficient data",
-      "ground_truth_resource_ids": [
-        "Patient/181314"
-      ],
-      "predicted_resource_ids": [
-        "Patient/181314"
-      ],
-      "refinement_rounds": 2,
-      "total_llm_calls": 5,
-      "elapsed_seconds": 29.6,
-      "retrieval_precision": 1.0,
-      "retrieval_recall": 1.0,
-      "retrieval_f1": 1.0,
-      "answer_correctness": 0
-    },
-    {
-      "question_id": "dgender_0025",
-      "question": "What is the gender of patient 181314?",
-      "patient_subject_id": "181314",
-      "ground_truth_answer": "male",
-      "predicted_answer": "male",
-      "ground_truth_resource_ids": [
-        "Patient/181314"
-      ],
-      "predicted_resource_ids": [
-        "Patient/181314"
-      ],
-      "refinement_rounds": 2,
-      "total_llm_calls": 5,
-      "elapsed_seconds": 19.96,
+      "elapsed_seconds": 15.16,
+      "retry_attempts": 1,
       "retrieval_precision": 1.0,
       "retrieval_recall": 1.0,
       "retrieval_f1": 1.0,
       "answer_correctness": 1
     },
     {
-      "question_id": "dcond_0026",
-      "question": "How many conditions does patient 181314 have?",
-      "patient_subject_id": "181314",
-      "ground_truth_answer": "20",
-      "predicted_answer": "insufficient data",
-      "ground_truth_resource_ids": [
-        "181331",
-        "181337",
-        "181343",
-        "181344",
-        "181350",
-        "181351",
-        "181357",
-        "181358",
-        "181359",
-        "181365"
-      ],
-      "predicted_resource_ids": [],
-      "refinement_rounds": 2,
-      "total_llm_calls": 5,
-      "elapsed_seconds": 8.59,
-      "retrieval_precision": 0.0,
-      "retrieval_recall": 0.0,
-      "retrieval_f1": 0.0,
-      "answer_correctness": 0
-    },
-    {
-      "question_id": "denc_0027",
-      "question": "How many encounters does patient 181314 have?",
-      "patient_subject_id": "181314",
-      "ground_truth_answer": "20",
-      "predicted_answer": "insufficient data",
-      "ground_truth_resource_ids": [
-        "181315",
-        "181330",
-        "181336",
-        "181342",
-        "181349",
-        "181356",
-        "181364",
-        "181410",
-        "181417",
-        "181425"
-      ],
-      "predicted_resource_ids": [],
-      "refinement_rounds": 2,
-      "total_llm_calls": 5,
-      "elapsed_seconds": 19.15,
-      "retrieval_precision": 0.0,
-      "retrieval_recall": 0.0,
-      "retrieval_f1": 0.0,
-      "answer_correctness": 0
-    },
-    {
-      "question_id": "dmed_0028",
-      "question": "How many medication requests does patient 181314 have?",
-      "patient_subject_id": "181314",
-      "ground_truth_answer": "2",
-      "predicted_answer": "insufficient data",
-      "ground_truth_resource_ids": [
-        "181318",
-        "181321"
-      ],
-      "predicted_resource_ids": [],
-      "refinement_rounds": 2,
-      "total_llm_calls": 5,
-      "elapsed_seconds": 9.11,
-      "retrieval_precision": 0.0,
-      "retrieval_recall": 0.0,
-      "retrieval_f1": 0.0,
-      "answer_correctness": 0
-    },
-    {
-      "question_id": "dwt_0029",
-      "question": "What was the most recent body weight (kg) recorded for patient 181314?",
-      "patient_subject_id": "181314",
-      "ground_truth_answer": "92.6",
-      "predicted_answer": "insufficient data",
-      "ground_truth_resource_ids": [
-        "Observation/181506"
-      ],
-      "predicted_resource_ids": [
-        "Patient/181314"
-      ],
-      "refinement_rounds": 2,
-      "total_llm_calls": 5,
-      "elapsed_seconds": 26.57,
-      "retrieval_precision": 0.0,
-      "retrieval_recall": 0.0,
-      "retrieval_f1": 0.0,
-      "answer_correctness": 0
-    },
-    {
-      "question_id": "dbmi_0030",
-      "question": "What was the most recent BMI recorded for patient 181314?",
-      "patient_subject_id": "181314",
-      "ground_truth_answer": "24.8",
-      "predicted_answer": "insufficient data",
-      "ground_truth_resource_ids": [
-        "Observation/181507"
-      ],
-      "predicted_resource_ids": [],
-      "refinement_rounds": 2,
-      "total_llm_calls": 5,
-      "elapsed_seconds": 29.39,
-      "retrieval_precision": 0.0,
-      "retrieval_recall": 0.0,
-      "retrieval_f1": 0.0,
-      "answer_correctness": 0
-    },
-    {
-      "question_id": "dhr_0031",
-      "question": "What was the most recent heart rate recorded for patient 181314?",
-      "patient_subject_id": "181314",
-      "ground_truth_answer": "69.0",
-      "predicted_answer": "insufficient data",
-      "ground_truth_resource_ids": [
-        "Observation/181509"
-      ],
-      "predicted_resource_ids": [
-        "Patient/181314"
-      ],
-      "refinement_rounds": 2,
-      "total_llm_calls": 5,
-      "elapsed_seconds": 44.81,
-      "retrieval_precision": 0.0,
-      "retrieval_recall": 0.0,
-      "retrieval_f1": 0.0,
-      "answer_correctness": 0
-    },
-    {
-      "question_id": "demo_0032",
-      "question": "What is the birth date of patient 181559?",
-      "patient_subject_id": "181559",
-      "ground_truth_answer": "1946-11-02",
-      "predicted_answer": "insufficient data",
-      "ground_truth_resource_ids": [
-        "Patient/181559"
-      ],
-      "predicted_resource_ids": [
-        "Patient/181559"
-      ],
-      "refinement_rounds": 2,
-      "total_llm_calls": 5,
-      "elapsed_seconds": 39.49,
-      "retrieval_precision": 1.0,
-      "retrieval_recall": 1.0,
-      "retrieval_f1": 1.0,
-      "answer_correctness": 0
-    },
-    {
-      "question_id": "dgender_0033",
-      "question": "What is the gender of patient 181559?",
-      "patient_subject_id": "181559",
-      "ground_truth_answer": "male",
+      "question_id": "dgender_0001",
+      "question": "What is the gender of patient 13745?",
+      "patient_subject_id": "13745",
+      "ground_truth_answer": "female",
       "predicted_answer": "female",
       "ground_truth_resource_ids": [
-        "Patient/181559"
+        "Patient/13745"
       ],
       "predicted_resource_ids": [
-        "Patient/181559"
+        "Patient/13745"
       ],
       "refinement_rounds": 1,
       "total_llm_calls": 3,
-      "elapsed_seconds": 13.77,
+      "elapsed_seconds": 9.23,
+      "retry_attempts": 1,
       "retrieval_precision": 1.0,
       "retrieval_recall": 1.0,
       "retrieval_f1": 1.0,
-      "answer_correctness": 0
+      "answer_correctness": 1
     },
     {
-      "question_id": "dcond_0034",
-      "question": "How many conditions does patient 181559 have?",
-      "patient_subject_id": "181559",
-      "ground_truth_answer": "86",
-      "predicted_answer": "insufficient data",
+      "question_id": "dact_cond_0002",
+      "question": "How many active conditions does patient 13745 currently have?",
+      "patient_subject_id": "13745",
+      "ground_truth_answer": "23",
+      "predicted_answer": "23",
       "ground_truth_resource_ids": [
-        "181570",
-        "181576",
-        "181582",
-        "181588",
-        "181594",
-        "181600",
-        "181608",
-        "181614",
-        "181620",
-        "181626"
-      ],
-      "predicted_resource_ids": [],
-      "refinement_rounds": 2,
-      "total_llm_calls": 5,
-      "elapsed_seconds": 15.88,
-      "retrieval_precision": 0.0,
-      "retrieval_recall": 0.0,
-      "retrieval_f1": 0.0,
-      "answer_correctness": 0
-    },
-    {
-      "question_id": "denc_0035",
-      "question": "How many encounters does patient 181559 have?",
-      "patient_subject_id": "181559",
-      "ground_truth_answer": "415",
-      "predicted_answer": "insufficient data",
-      "ground_truth_resource_ids": [
-        "181560",
-        "181569",
-        "181575",
-        "181581",
-        "181587",
-        "181593",
-        "181599",
-        "181607",
-        "181613",
-        "181619"
-      ],
-      "predicted_resource_ids": [],
-      "refinement_rounds": 2,
-      "total_llm_calls": 5,
-      "elapsed_seconds": 11.11,
-      "retrieval_precision": 0.0,
-      "retrieval_recall": 0.0,
-      "retrieval_f1": 0.0,
-      "answer_correctness": 0
-    },
-    {
-      "question_id": "dmed_0036",
-      "question": "How many medication requests does patient 181559 have?",
-      "patient_subject_id": "181559",
-      "ground_truth_answer": "76",
-      "predicted_answer": "insufficient data",
-      "ground_truth_resource_ids": [
-        "181699",
-        "181702",
-        "181759",
-        "181762",
-        "181828",
-        "181831",
-        "181887",
-        "181890",
-        "181956",
-        "181959"
-      ],
-      "predicted_resource_ids": [],
-      "refinement_rounds": 2,
-      "total_llm_calls": 5,
-      "elapsed_seconds": 6.72,
-      "retrieval_precision": 0.0,
-      "retrieval_recall": 0.0,
-      "retrieval_f1": 0.0,
-      "answer_correctness": 0
-    },
-    {
-      "question_id": "dwt_0037",
-      "question": "What was the most recent body weight (kg) recorded for patient 181559?",
-      "patient_subject_id": "181559",
-      "ground_truth_answer": "90.2",
-      "predicted_answer": "insufficient data",
-      "ground_truth_resource_ids": [
-        "Observation/187604"
+        "Condition/13747",
+        "Condition/13753",
+        "Condition/13759",
+        "Condition/13765",
+        "Condition/13766",
+        "Condition/13776",
+        "Condition/13783",
+        "Condition/13789",
+        "Condition/13814",
+        "Condition/13815"
       ],
       "predicted_resource_ids": [
-        "Patient/181559"
+        "Condition/13747",
+        "Condition/13753",
+        "Condition/13759",
+        "Condition/13765",
+        "Condition/13766",
+        "Condition/13776",
+        "Condition/13783",
+        "Condition/13789",
+        "Condition/13814",
+        "Condition/13815",
+        "Condition/13822",
+        "Condition/13838",
+        "Condition/13844",
+        "Condition/13851",
+        "Condition/13852",
+        "Condition/13858",
+        "Condition/13878",
+        "Condition/13884",
+        "Condition/14308",
+        "Condition/14590"
       ],
-      "refinement_rounds": 2,
-      "total_llm_calls": 5,
-      "elapsed_seconds": 44.63,
-      "retrieval_precision": 0.0,
-      "retrieval_recall": 0.0,
-      "retrieval_f1": 0.0,
-      "answer_correctness": 0
+      "refinement_rounds": 1,
+      "total_llm_calls": 3,
+      "elapsed_seconds": 10.4,
+      "retry_attempts": 1,
+      "retrieval_precision": 0.5,
+      "retrieval_recall": 1.0,
+      "retrieval_f1": 0.6666666666666666,
+      "answer_correctness": 1
     },
     {
-      "question_id": "dbmi_0038",
-      "question": "What was the most recent BMI recorded for patient 181559?",
-      "patient_subject_id": "181559",
-      "ground_truth_answer": "28.4",
-      "predicted_answer": "insufficient data",
+      "question_id": "dproc_count_0003",
+      "question": "How many procedures has patient 13745 had in total?",
+      "patient_subject_id": "13745",
+      "ground_truth_answer": "242",
+      "predicted_answer": "not found",
       "ground_truth_resource_ids": [
-        "Observation/187605"
-      ],
-      "predicted_resource_ids": [
-        "Patient/181559"
-      ],
-      "refinement_rounds": 2,
-      "total_llm_calls": 5,
-      "elapsed_seconds": 46.71,
-      "retrieval_precision": 0.0,
-      "retrieval_recall": 0.0,
-      "retrieval_f1": 0.0,
-      "answer_correctness": 0
-    },
-    {
-      "question_id": "dhr_0039",
-      "question": "What was the most recent heart rate recorded for patient 181559?",
-      "patient_subject_id": "181559",
-      "ground_truth_answer": "69.0",
-      "predicted_answer": "insufficient data",
-      "ground_truth_resource_ids": [
-        "Observation/187607"
+        "Procedure/13976",
+        "Procedure/13977",
+        "Procedure/13978",
+        "Procedure/13979",
+        "Procedure/13980",
+        "Procedure/13981",
+        "Procedure/13982",
+        "Procedure/14025",
+        "Procedure/14026",
+        "Procedure/14027"
       ],
       "predicted_resource_ids": [],
       "refinement_rounds": 2,
       "total_llm_calls": 5,
-      "elapsed_seconds": 9.96,
+      "elapsed_seconds": 29.56,
+      "retry_attempts": 1,
       "retrieval_precision": 0.0,
       "retrieval_recall": 0.0,
       "retrieval_f1": 0.0,
       "answer_correctness": 0
     },
     {
-      "question_id": "demo_0040",
-      "question": "What is the birth date of patient 188116?",
-      "patient_subject_id": "188116",
-      "ground_truth_answer": "1994-07-28",
-      "predicted_answer": "insufficient data",
+      "question_id": "dact_med_0004",
+      "question": "How many active medication requests does patient 13745 currently have?",
+      "patient_subject_id": "13745",
+      "ground_truth_answer": "11",
+      "predicted_answer": "11",
       "ground_truth_resource_ids": [
-        "Patient/188116"
+        "MedicationRequest/13861",
+        "MedicationRequest/13864",
+        "MedicationRequest/13867",
+        "MedicationRequest/13870",
+        "MedicationRequest/13898",
+        "MedicationRequest/14309",
+        "MedicationRequest/15108",
+        "MedicationRequest/15513",
+        "MedicationRequest/15727",
+        "MedicationRequest/15730"
       ],
       "predicted_resource_ids": [
-        "Patient/188116"
+        "MedicationRequest/13861",
+        "MedicationRequest/13864",
+        "MedicationRequest/13867",
+        "MedicationRequest/13870",
+        "MedicationRequest/13898",
+        "MedicationRequest/14309",
+        "MedicationRequest/15108",
+        "MedicationRequest/15513",
+        "MedicationRequest/15727",
+        "MedicationRequest/15730",
+        "MedicationRequest/15733"
       ],
       "refinement_rounds": 2,
       "total_llm_calls": 5,
-      "elapsed_seconds": 32.06,
+      "elapsed_seconds": 35.39,
+      "retry_attempts": 1,
+      "retrieval_precision": 0.9090909090909091,
+      "retrieval_recall": 1.0,
+      "retrieval_f1": 0.9523809523809523,
+      "answer_correctness": 1
+    },
+    {
+      "question_id": "dwt_0005",
+      "question": "What was the most recent body weight (kg) recorded for patient 13745?",
+      "patient_subject_id": "13745",
+      "ground_truth_answer": "74.4",
+      "predicted_answer": "74.4",
+      "ground_truth_resource_ids": [
+        "Observation/15695"
+      ],
+      "predicted_resource_ids": [
+        "Observation/15695"
+      ],
+      "refinement_rounds": 1,
+      "total_llm_calls": 3,
+      "elapsed_seconds": 13.46,
+      "retry_attempts": 1,
       "retrieval_precision": 1.0,
       "retrieval_recall": 1.0,
       "retrieval_f1": 1.0,
-      "answer_correctness": 0
+      "answer_correctness": 1
     },
     {
-      "question_id": "dgender_0041",
-      "question": "What is the gender of patient 188116?",
-      "patient_subject_id": "188116",
+      "question_id": "dbmi_0006",
+      "question": "What was the most recent BMI recorded for patient 13745?",
+      "patient_subject_id": "13745",
+      "ground_truth_answer": "27.7",
+      "predicted_answer": "27.66",
+      "ground_truth_resource_ids": [
+        "Observation/15696"
+      ],
+      "predicted_resource_ids": [
+        "Observation/15696"
+      ],
+      "refinement_rounds": 1,
+      "total_llm_calls": 3,
+      "elapsed_seconds": 7.63,
+      "retry_attempts": 1,
+      "retrieval_precision": 1.0,
+      "retrieval_recall": 1.0,
+      "retrieval_f1": 1.0,
+      "answer_correctness": 1
+    },
+    {
+      "question_id": "dhr_0007",
+      "question": "What was the most recent heart rate (beats/min) recorded for patient 13745?",
+      "patient_subject_id": "13745",
+      "ground_truth_answer": "78.0",
+      "predicted_answer": "78",
+      "ground_truth_resource_ids": [
+        "Observation/15698"
+      ],
+      "predicted_resource_ids": [
+        "Observation/15698"
+      ],
+      "refinement_rounds": 1,
+      "total_llm_calls": 3,
+      "elapsed_seconds": 7.75,
+      "retry_attempts": 1,
+      "retrieval_precision": 1.0,
+      "retrieval_recall": 1.0,
+      "retrieval_f1": 1.0,
+      "answer_correctness": 1
+    },
+    {
+      "question_id": "dsbp_0008",
+      "question": "What was the most recent systolic blood pressure (mmHg) for patient 13745?",
+      "patient_subject_id": "13745",
+      "ground_truth_answer": "not found",
+      "predicted_answer": "not found",
+      "ground_truth_resource_ids": [],
+      "predicted_resource_ids": [],
+      "refinement_rounds": 1,
+      "total_llm_calls": 3,
+      "elapsed_seconds": 6.13,
+      "retry_attempts": 1,
+      "retrieval_precision": 1.0,
+      "retrieval_recall": 1.0,
+      "retrieval_f1": 1.0,
+      "answer_correctness": 1
+    },
+    {
+      "question_id": "dhba1c_0009",
+      "question": "What was the most recent hemoglobin A1c (%) recorded for patient 13745?",
+      "patient_subject_id": "13745",
+      "ground_truth_answer": "6.9",
+      "predicted_answer": "6.92",
+      "ground_truth_resource_ids": [
+        "Observation/15692"
+      ],
+      "predicted_resource_ids": [
+        "Observation/15692"
+      ],
+      "refinement_rounds": 1,
+      "total_llm_calls": 3,
+      "elapsed_seconds": 8.02,
+      "retry_attempts": 1,
+      "retrieval_precision": 1.0,
+      "retrieval_recall": 1.0,
+      "retrieval_f1": 1.0,
+      "answer_correctness": 1
+    },
+    {
+      "question_id": "dwt_trend_0010",
+      "question": "Has patient 13745's body weight increased or decreased from their first to their most recent recorded measurement? Answer with one word: increased, decreased, or unchanged.",
+      "patient_subject_id": "13745",
+      "ground_truth_answer": "unchanged",
+      "predicted_answer": "unchanged",
+      "ground_truth_resource_ids": [
+        "Observation/14000",
+        "Observation/15695"
+      ],
+      "predicted_resource_ids": [
+        "Observation/14000",
+        "Observation/15695"
+      ],
+      "refinement_rounds": 1,
+      "total_llm_calls": 3,
+      "elapsed_seconds": 8.79,
+      "retry_attempts": 1,
+      "retrieval_precision": 1.0,
+      "retrieval_recall": 1.0,
+      "retrieval_f1": 1.0,
+      "answer_correctness": 1
+    },
+    {
+      "question_id": "dwt_count_0011",
+      "question": "How many body weight observations have been recorded for patient 13745?",
+      "patient_subject_id": "13745",
+      "ground_truth_answer": "16",
+      "predicted_answer": "16",
+      "ground_truth_resource_ids": [
+        "Observation/14000",
+        "Observation/14072",
+        "Observation/14194",
+        "Observation/14321",
+        "Observation/14465",
+        "Observation/14603",
+        "Observation/14698",
+        "Observation/14807",
+        "Observation/14904",
+        "Observation/15066"
+      ],
+      "predicted_resource_ids": [
+        "Observation/14000",
+        "Observation/14072",
+        "Observation/14194",
+        "Observation/14321",
+        "Observation/14465",
+        "Observation/14603",
+        "Observation/14698",
+        "Observation/14807",
+        "Observation/14904",
+        "Observation/15066",
+        "Observation/15191",
+        "Observation/15284",
+        "Observation/15399",
+        "Observation/15530",
+        "Observation/15635",
+        "Observation/15695"
+      ],
+      "refinement_rounds": 1,
+      "total_llm_calls": 3,
+      "elapsed_seconds": 18.79,
+      "retry_attempts": 1,
+      "retrieval_precision": 0.625,
+      "retrieval_recall": 1.0,
+      "retrieval_f1": 0.7692307692307693,
+      "answer_correctness": 1
+    },
+    {
+      "question_id": "demo_0012",
+      "question": "What is the birth date of patient 15753?",
+      "patient_subject_id": "15753",
+      "ground_truth_answer": "1961-03-15",
+      "predicted_answer": "1961-03-15",
+      "ground_truth_resource_ids": [
+        "Patient/15753"
+      ],
+      "predicted_resource_ids": [
+        "Patient/15753"
+      ],
+      "refinement_rounds": 1,
+      "total_llm_calls": 3,
+      "elapsed_seconds": 14.14,
+      "retry_attempts": 1,
+      "retrieval_precision": 1.0,
+      "retrieval_recall": 1.0,
+      "retrieval_f1": 1.0,
+      "answer_correctness": 1
+    },
+    {
+      "question_id": "dgender_0013",
+      "question": "What is the gender of patient 15753?",
+      "patient_subject_id": "15753",
       "ground_truth_answer": "female",
-      "predicted_answer": "insufficient data",
+      "predicted_answer": "s the clinical question about the patient's gender.",
       "ground_truth_resource_ids": [
-        "Patient/188116"
+        "Patient/15753"
       ],
       "predicted_resource_ids": [
-        "Patient/188116"
+        "Patient/15753"
       ],
-      "refinement_rounds": 2,
-      "total_llm_calls": 5,
-      "elapsed_seconds": 37.16,
+      "refinement_rounds": 1,
+      "total_llm_calls": 3,
+      "elapsed_seconds": 14.81,
+      "retry_attempts": 1,
       "retrieval_precision": 1.0,
       "retrieval_recall": 1.0,
       "retrieval_f1": 1.0,
       "answer_correctness": 0
     },
     {
-      "question_id": "dcond_0042",
-      "question": "How many conditions does patient 188116 have?",
-      "patient_subject_id": "188116",
-      "ground_truth_answer": "28",
-      "predicted_answer": "insufficient data",
+      "question_id": "dact_cond_0014",
+      "question": "How many active conditions does patient 15753 currently have?",
+      "patient_subject_id": "15753",
+      "ground_truth_answer": "22",
+      "predicted_answer": "22",
       "ground_truth_resource_ids": [
-        "188118",
-        "188124",
-        "188130",
-        "188137",
-        "188138",
-        "188139",
-        "188145",
-        "188151",
-        "188177",
-        "188178"
-      ],
-      "predicted_resource_ids": [],
-      "refinement_rounds": 2,
-      "total_llm_calls": 5,
-      "elapsed_seconds": 9.42,
-      "retrieval_precision": 0.0,
-      "retrieval_recall": 0.0,
-      "retrieval_f1": 0.0,
-      "answer_correctness": 0
-    },
-    {
-      "question_id": "denc_0043",
-      "question": "How many encounters does patient 188116 have?",
-      "patient_subject_id": "188116",
-      "ground_truth_answer": "88",
-      "predicted_answer": "insufficient data",
-      "ground_truth_resource_ids": [
-        "188117",
-        "188123",
-        "188129",
-        "188136",
-        "188144",
-        "188150",
-        "188156",
-        "188162",
-        "188170",
-        "188176"
-      ],
-      "predicted_resource_ids": [],
-      "refinement_rounds": 2,
-      "total_llm_calls": 5,
-      "elapsed_seconds": 7.16,
-      "retrieval_precision": 0.0,
-      "retrieval_recall": 0.0,
-      "retrieval_f1": 0.0,
-      "answer_correctness": 0
-    },
-    {
-      "question_id": "dmed_0044",
-      "question": "How many medication requests does patient 188116 have?",
-      "patient_subject_id": "188116",
-      "ground_truth_answer": "7",
-      "predicted_answer": "insufficient data",
-      "ground_truth_resource_ids": [
-        "188163",
-        "188243",
-        "188274",
-        "188298",
-        "188331",
-        "188404",
-        "188749"
-      ],
-      "predicted_resource_ids": [],
-      "refinement_rounds": 2,
-      "total_llm_calls": 5,
-      "elapsed_seconds": 6.96,
-      "retrieval_precision": 0.0,
-      "retrieval_recall": 0.0,
-      "retrieval_f1": 0.0,
-      "answer_correctness": 0
-    },
-    {
-      "question_id": "dwt_0045",
-      "question": "What was the most recent body weight (kg) recorded for patient 188116?",
-      "patient_subject_id": "188116",
-      "ground_truth_answer": "71.7",
-      "predicted_answer": "insufficient data",
-      "ground_truth_resource_ids": [
-        "Observation/188907"
+        "Condition/15762",
+        "Condition/15763",
+        "Condition/15769",
+        "Condition/15775",
+        "Condition/15781",
+        "Condition/15792",
+        "Condition/15798",
+        "Condition/15806",
+        "Condition/15819",
+        "Condition/15961"
       ],
       "predicted_resource_ids": [
-        "Patient/188116"
+        "Condition/15762",
+        "Condition/15763",
+        "Condition/15769",
+        "Condition/15775",
+        "Condition/15781",
+        "Condition/15792",
+        "Condition/15798",
+        "Condition/15806",
+        "Condition/15819",
+        "Condition/15961",
+        "Condition/15962",
+        "Condition/16133",
+        "Condition/16134",
+        "Condition/16208",
+        "Condition/16448",
+        "Condition/16537",
+        "Condition/16538",
+        "Condition/18369",
+        "Condition/18457",
+        "Condition/18524"
       ],
       "refinement_rounds": 2,
       "total_llm_calls": 5,
-      "elapsed_seconds": 41.57,
-      "retrieval_precision": 0.0,
-      "retrieval_recall": 0.0,
-      "retrieval_f1": 0.0,
-      "answer_correctness": 0
+      "elapsed_seconds": 30.93,
+      "retry_attempts": 1,
+      "retrieval_precision": 0.5,
+      "retrieval_recall": 1.0,
+      "retrieval_f1": 0.6666666666666666,
+      "answer_correctness": 1
     },
     {
-      "question_id": "dbmi_0046",
-      "question": "What was the most recent BMI recorded for patient 188116?",
-      "patient_subject_id": "188116",
-      "ground_truth_answer": "30.1",
-      "predicted_answer": "insufficient data",
+      "question_id": "dproc_count_0015",
+      "question": "How many procedures has patient 15753 had in total?",
+      "patient_subject_id": "15753",
+      "ground_truth_answer": "218",
+      "predicted_answer": "200",
       "ground_truth_resource_ids": [
-        "Observation/188908"
+        "Procedure/15868",
+        "Procedure/15869",
+        "Procedure/15870",
+        "Procedure/15871",
+        "Procedure/15872",
+        "Procedure/15873",
+        "Procedure/15888",
+        "Procedure/15927",
+        "Procedure/15928",
+        "Procedure/15929"
       ],
       "predicted_resource_ids": [
-        "Patient/188116"
+        "Procedure/15868",
+        "Procedure/15869",
+        "Procedure/15870",
+        "Procedure/15871",
+        "Procedure/15872",
+        "Procedure/15873",
+        "Procedure/15888",
+        "Procedure/15927",
+        "Procedure/15928",
+        "Procedure/15929",
+        "Procedure/15930",
+        "Procedure/15931",
+        "Procedure/15932",
+        "Procedure/16013",
+        "Procedure/16014",
+        "Procedure/16015",
+        "Procedure/16016",
+        "Procedure/16017",
+        "Procedure/16018",
+        "Procedure/16019"
+      ],
+      "refinement_rounds": 1,
+      "total_llm_calls": 3,
+      "elapsed_seconds": 7.75,
+      "retry_attempts": 1,
+      "retrieval_precision": 0.5,
+      "retrieval_recall": 1.0,
+      "retrieval_f1": 0.6666666666666666,
+      "answer_correctness": 0
+    },
+    {
+      "question_id": "dact_med_0016",
+      "question": "How many active medication requests does patient 15753 currently have?",
+      "patient_subject_id": "15753",
+      "ground_truth_answer": "2",
+      "predicted_answer": "2",
+      "ground_truth_resource_ids": [
+        "MedicationRequest/18691",
+        "MedicationRequest/18694"
+      ],
+      "predicted_resource_ids": [
+        "MedicationRequest/18691",
+        "MedicationRequest/18694"
+      ],
+      "refinement_rounds": 1,
+      "total_llm_calls": 3,
+      "elapsed_seconds": 10.95,
+      "retry_attempts": 1,
+      "retrieval_precision": 1.0,
+      "retrieval_recall": 1.0,
+      "retrieval_f1": 1.0,
+      "answer_correctness": 1
+    },
+    {
+      "question_id": "dwt_0017",
+      "question": "What was the most recent body weight (kg) recorded for patient 15753?",
+      "patient_subject_id": "15753",
+      "ground_truth_answer": "78.1",
+      "predicted_answer": "78.1",
+      "ground_truth_resource_ids": [
+        "Observation/18676"
+      ],
+      "predicted_resource_ids": [
+        "Observation/18676"
+      ],
+      "refinement_rounds": 1,
+      "total_llm_calls": 3,
+      "elapsed_seconds": 7.23,
+      "retry_attempts": 1,
+      "retrieval_precision": 1.0,
+      "retrieval_recall": 1.0,
+      "retrieval_f1": 1.0,
+      "answer_correctness": 1
+    },
+    {
+      "question_id": "dbmi_0018",
+      "question": "What was the most recent BMI recorded for patient 15753?",
+      "patient_subject_id": "15753",
+      "ground_truth_answer": "28.0",
+      "predicted_answer": "27.97",
+      "ground_truth_resource_ids": [
+        "Observation/18677"
+      ],
+      "predicted_resource_ids": [
+        "Observation/18677"
+      ],
+      "refinement_rounds": 1,
+      "total_llm_calls": 3,
+      "elapsed_seconds": 7.74,
+      "retry_attempts": 1,
+      "retrieval_precision": 1.0,
+      "retrieval_recall": 1.0,
+      "retrieval_f1": 1.0,
+      "answer_correctness": 1
+    },
+    {
+      "question_id": "dhr_0019",
+      "question": "What was the most recent heart rate (beats/min) recorded for patient 15753?",
+      "patient_subject_id": "15753",
+      "ground_truth_answer": "94.0",
+      "predicted_answer": "94",
+      "ground_truth_resource_ids": [
+        "Observation/18679"
+      ],
+      "predicted_resource_ids": [
+        "Observation/18679"
+      ],
+      "refinement_rounds": 1,
+      "total_llm_calls": 3,
+      "elapsed_seconds": 6.81,
+      "retry_attempts": 1,
+      "retrieval_precision": 1.0,
+      "retrieval_recall": 1.0,
+      "retrieval_f1": 1.0,
+      "answer_correctness": 1
+    },
+    {
+      "question_id": "dsbp_0020",
+      "question": "What was the most recent systolic blood pressure (mmHg) for patient 15753?",
+      "patient_subject_id": "15753",
+      "ground_truth_answer": "not found",
+      "predicted_answer": "129",
+      "ground_truth_resource_ids": [],
+      "predicted_resource_ids": [
+        "Observation/18678"
       ],
       "refinement_rounds": 2,
       "total_llm_calls": 5,
-      "elapsed_seconds": 31.12,
+      "elapsed_seconds": 17.53,
+      "retry_attempts": 1,
       "retrieval_precision": 0.0,
-      "retrieval_recall": 0.0,
+      "retrieval_recall": 1.0,
       "retrieval_f1": 0.0,
       "answer_correctness": 0
     },
     {
-      "question_id": "dhr_0047",
-      "question": "What was the most recent heart rate recorded for patient 188116?",
-      "patient_subject_id": "188116",
+      "question_id": "dhba1c_0021",
+      "question": "What was the most recent hemoglobin A1c (%) recorded for patient 15753?",
+      "patient_subject_id": "15753",
+      "ground_truth_answer": "3.3",
+      "predicted_answer": "3.3",
+      "ground_truth_resource_ids": [
+        "Observation/18673"
+      ],
+      "predicted_resource_ids": [
+        "Observation/18673"
+      ],
+      "refinement_rounds": 1,
+      "total_llm_calls": 3,
+      "elapsed_seconds": 7.59,
+      "retry_attempts": 1,
+      "retrieval_precision": 1.0,
+      "retrieval_recall": 1.0,
+      "retrieval_f1": 1.0,
+      "answer_correctness": 1
+    },
+    {
+      "question_id": "dwt_trend_0022",
+      "question": "Has patient 15753's body weight increased or decreased from their first to their most recent recorded measurement? Answer with one word: increased, decreased, or unchanged.",
+      "patient_subject_id": "15753",
+      "ground_truth_answer": "unchanged",
+      "predicted_answer": "unchanged",
+      "ground_truth_resource_ids": [
+        "Observation/15847",
+        "Observation/18676"
+      ],
+      "predicted_resource_ids": [
+        "Observation/15847",
+        "Observation/18676"
+      ],
+      "refinement_rounds": 1,
+      "total_llm_calls": 3,
+      "elapsed_seconds": 9.45,
+      "retry_attempts": 1,
+      "retrieval_precision": 1.0,
+      "retrieval_recall": 1.0,
+      "retrieval_f1": 1.0,
+      "answer_correctness": 1
+    },
+    {
+      "question_id": "dwt_count_0023",
+      "question": "How many body weight observations have been recorded for patient 15753?",
+      "patient_subject_id": "15753",
+      "ground_truth_answer": "34",
+      "predicted_answer": "34",
+      "ground_truth_resource_ids": [
+        "Observation/15847",
+        "Observation/15898",
+        "Observation/15994",
+        "Observation/16077",
+        "Observation/16165",
+        "Observation/16239",
+        "Observation/16319",
+        "Observation/16399",
+        "Observation/16478",
+        "Observation/16570"
+      ],
+      "predicted_resource_ids": [
+        "Observation/15847",
+        "Observation/15898",
+        "Observation/15994",
+        "Observation/16077",
+        "Observation/16165",
+        "Observation/16239",
+        "Observation/16319",
+        "Observation/16399",
+        "Observation/16478",
+        "Observation/16570",
+        "Observation/16641",
+        "Observation/16715",
+        "Observation/16788",
+        "Observation/16866",
+        "Observation/16981",
+        "Observation/17062",
+        "Observation/17176",
+        "Observation/17253",
+        "Observation/17333",
+        "Observation/17411"
+      ],
+      "refinement_rounds": 1,
+      "total_llm_calls": 3,
+      "elapsed_seconds": 10.36,
+      "retry_attempts": 1,
+      "retrieval_precision": 0.5,
+      "retrieval_recall": 1.0,
+      "retrieval_f1": 0.6666666666666666,
+      "answer_correctness": 1
+    },
+    {
+      "question_id": "demo_0024",
+      "question": "What is the birth date of patient 18705?",
+      "patient_subject_id": "18705",
+      "ground_truth_answer": "2015-07-04",
+      "predicted_answer": "2015-07-04",
+      "ground_truth_resource_ids": [
+        "Patient/18705"
+      ],
+      "predicted_resource_ids": [
+        "Patient/18705"
+      ],
+      "refinement_rounds": 1,
+      "total_llm_calls": 3,
+      "elapsed_seconds": 10.75,
+      "retry_attempts": 1,
+      "retrieval_precision": 1.0,
+      "retrieval_recall": 1.0,
+      "retrieval_f1": 1.0,
+      "answer_correctness": 1
+    },
+    {
+      "question_id": "dgender_0025",
+      "question": "What is the gender of patient 18705?",
+      "patient_subject_id": "18705",
+      "ground_truth_answer": "male",
+      "predicted_answer": "male",
+      "ground_truth_resource_ids": [
+        "Patient/18705"
+      ],
+      "predicted_resource_ids": [
+        "Patient/18705"
+      ],
+      "refinement_rounds": 1,
+      "total_llm_calls": 3,
+      "elapsed_seconds": 15.35,
+      "retry_attempts": 1,
+      "retrieval_precision": 1.0,
+      "retrieval_recall": 1.0,
+      "retrieval_f1": 1.0,
+      "answer_correctness": 1
+    },
+    {
+      "question_id": "dact_cond_0026",
+      "question": "How many active conditions does patient 18705 currently have?",
+      "patient_subject_id": "18705",
+      "ground_truth_answer": "1",
+      "predicted_answer": "1",
+      "ground_truth_resource_ids": [
+        "Condition/19001"
+      ],
+      "predicted_resource_ids": [
+        "Condition/19001"
+      ],
+      "refinement_rounds": 1,
+      "total_llm_calls": 3,
+      "elapsed_seconds": 7.71,
+      "retry_attempts": 1,
+      "retrieval_precision": 1.0,
+      "retrieval_recall": 1.0,
+      "retrieval_f1": 1.0,
+      "answer_correctness": 1
+    },
+    {
+      "question_id": "dproc_count_0027",
+      "question": "How many procedures has patient 18705 had in total?",
+      "patient_subject_id": "18705",
+      "ground_truth_answer": "19",
+      "predicted_answer": "19",
+      "ground_truth_resource_ids": [
+        "Procedure/18738",
+        "Procedure/18760",
+        "Procedure/18808",
+        "Procedure/18828",
+        "Procedure/18848",
+        "Procedure/18867",
+        "Procedure/18868",
+        "Procedure/18876",
+        "Procedure/18892",
+        "Procedure/18940"
+      ],
+      "predicted_resource_ids": [
+        "Procedure/18738",
+        "Procedure/18760",
+        "Procedure/18808",
+        "Procedure/18828",
+        "Procedure/18848",
+        "Procedure/18867",
+        "Procedure/18868",
+        "Procedure/18876",
+        "Procedure/18892",
+        "Procedure/18940",
+        "Procedure/18941",
+        "Procedure/18948",
+        "Procedure/18949",
+        "Procedure/18950",
+        "Procedure/18958",
+        "Procedure/18979",
+        "Procedure/18980",
+        "Procedure/18987",
+        "Procedure/18995"
+      ],
+      "refinement_rounds": 1,
+      "total_llm_calls": 3,
+      "elapsed_seconds": 10.4,
+      "retry_attempts": 1,
+      "retrieval_precision": 0.5263157894736842,
+      "retrieval_recall": 1.0,
+      "retrieval_f1": 0.6896551724137931,
+      "answer_correctness": 1
+    },
+    {
+      "question_id": "dact_med_0028",
+      "question": "How many active medication requests does patient 18705 currently have?",
+      "patient_subject_id": "18705",
+      "ground_truth_answer": "0",
+      "predicted_answer": "0",
+      "ground_truth_resource_ids": [],
+      "predicted_resource_ids": [],
+      "refinement_rounds": 1,
+      "total_llm_calls": 3,
+      "elapsed_seconds": 4.89,
+      "retry_attempts": 1,
+      "retrieval_precision": 1.0,
+      "retrieval_recall": 1.0,
+      "retrieval_f1": 1.0,
+      "answer_correctness": 1
+    },
+    {
+      "question_id": "dwt_0029",
+      "question": "What was the most recent body weight (kg) recorded for patient 18705?",
+      "patient_subject_id": "18705",
+      "ground_truth_answer": "27.0",
+      "predicted_answer": "27",
+      "ground_truth_resource_ids": [
+        "Observation/19025"
+      ],
+      "predicted_resource_ids": [
+        "Observation/19025"
+      ],
+      "refinement_rounds": 1,
+      "total_llm_calls": 3,
+      "elapsed_seconds": 8.75,
+      "retry_attempts": 1,
+      "retrieval_precision": 1.0,
+      "retrieval_recall": 1.0,
+      "retrieval_f1": 1.0,
+      "answer_correctness": 1
+    },
+    {
+      "question_id": "dbmi_0030",
+      "question": "What was the most recent BMI recorded for patient 18705?",
+      "patient_subject_id": "18705",
+      "ground_truth_answer": "15.6",
+      "predicted_answer": "15.63",
+      "ground_truth_resource_ids": [
+        "Observation/19026"
+      ],
+      "predicted_resource_ids": [
+        "Observation/19026"
+      ],
+      "refinement_rounds": 1,
+      "total_llm_calls": 3,
+      "elapsed_seconds": 9.46,
+      "retry_attempts": 1,
+      "retrieval_precision": 1.0,
+      "retrieval_recall": 1.0,
+      "retrieval_f1": 1.0,
+      "answer_correctness": 1
+    },
+    {
+      "question_id": "dhr_0031",
+      "question": "What was the most recent heart rate (beats/min) recorded for patient 18705?",
+      "patient_subject_id": "18705",
       "ground_truth_answer": "67.0",
-      "predicted_answer": "insufficient data",
+      "predicted_answer": "67",
       "ground_truth_resource_ids": [
-        "Observation/188910"
+        "Observation/19029"
       ],
       "predicted_resource_ids": [
-        "Patient/188116"
+        "Observation/19029",
+        "Patient/18705"
+      ],
+      "refinement_rounds": 1,
+      "total_llm_calls": 3,
+      "elapsed_seconds": 8.79,
+      "retry_attempts": 1,
+      "retrieval_precision": 0.5,
+      "retrieval_recall": 1.0,
+      "retrieval_f1": 0.6666666666666666,
+      "answer_correctness": 1
+    },
+    {
+      "question_id": "dsbp_0032",
+      "question": "What was the most recent systolic blood pressure (mmHg) for patient 18705?",
+      "patient_subject_id": "18705",
+      "ground_truth_answer": "not found",
+      "predicted_answer": "139",
+      "ground_truth_resource_ids": [],
+      "predicted_resource_ids": [
+        "Observation/19028"
       ],
       "refinement_rounds": 2,
       "total_llm_calls": 5,
-      "elapsed_seconds": 39.99,
+      "elapsed_seconds": 18.75,
+      "retry_attempts": 1,
+      "retrieval_precision": 0.0,
+      "retrieval_recall": 1.0,
+      "retrieval_f1": 0.0,
+      "answer_correctness": 0
+    },
+    {
+      "question_id": "dhba1c_0033",
+      "question": "What was the most recent hemoglobin A1c (%) recorded for patient 18705?",
+      "patient_subject_id": "18705",
+      "ground_truth_answer": "not found",
+      "predicted_answer": "not found",
+      "ground_truth_resource_ids": [],
+      "predicted_resource_ids": [],
+      "refinement_rounds": 1,
+      "total_llm_calls": 3,
+      "elapsed_seconds": 6.21,
+      "retry_attempts": 1,
+      "retrieval_precision": 1.0,
+      "retrieval_recall": 1.0,
+      "retrieval_f1": 1.0,
+      "answer_correctness": 1
+    },
+    {
+      "question_id": "dwt_trend_0034",
+      "question": "Has patient 18705's body weight increased or decreased from their first to their most recent recorded measurement? Answer with one word: increased, decreased, or unchanged.",
+      "patient_subject_id": "18705",
+      "ground_truth_answer": "increased",
+      "predicted_answer": "increased",
+      "ground_truth_resource_ids": [
+        "Observation/19025",
+        "Observation/18715"
+      ],
+      "predicted_resource_ids": [
+        "Observation/18715",
+        "Observation/19025"
+      ],
+      "refinement_rounds": 1,
+      "total_llm_calls": 3,
+      "elapsed_seconds": 9.97,
+      "retry_attempts": 1,
+      "retrieval_precision": 1.0,
+      "retrieval_recall": 1.0,
+      "retrieval_f1": 1.0,
+      "answer_correctness": 1
+    },
+    {
+      "question_id": "dwt_count_0035",
+      "question": "How many body weight observations have been recorded for patient 18705?",
+      "patient_subject_id": "18705",
+      "ground_truth_answer": "14",
+      "predicted_answer": "not found",
+      "ground_truth_resource_ids": [
+        "Observation/18715",
+        "Observation/18730",
+        "Observation/18752",
+        "Observation/18782",
+        "Observation/18798",
+        "Observation/18818",
+        "Observation/18838",
+        "Observation/18857",
+        "Observation/18885",
+        "Observation/18906"
+      ],
+      "predicted_resource_ids": [],
+      "refinement_rounds": 2,
+      "total_llm_calls": 5,
+      "elapsed_seconds": 39.13,
+      "retry_attempts": 1,
       "retrieval_precision": 0.0,
       "retrieval_recall": 0.0,
       "retrieval_f1": 0.0,
       "answer_correctness": 0
+    },
+    {
+      "question_id": "demo_0036",
+      "question": "What is the birth date of patient 19038?",
+      "patient_subject_id": "19038",
+      "ground_truth_answer": "1990-03-14",
+      "predicted_answer": "1990-03-14",
+      "ground_truth_resource_ids": [
+        "Patient/19038"
+      ],
+      "predicted_resource_ids": [
+        "Patient/19038"
+      ],
+      "refinement_rounds": 1,
+      "total_llm_calls": 3,
+      "elapsed_seconds": 13.16,
+      "retry_attempts": 1,
+      "retrieval_precision": 1.0,
+      "retrieval_recall": 1.0,
+      "retrieval_f1": 1.0,
+      "answer_correctness": 1
+    },
+    {
+      "question_id": "dgender_0037",
+      "question": "What is the gender of patient 19038?",
+      "patient_subject_id": "19038",
+      "ground_truth_answer": "male",
+      "predicted_answer": "male",
+      "ground_truth_resource_ids": [
+        "Patient/19038"
+      ],
+      "predicted_resource_ids": [
+        "Patient/19038"
+      ],
+      "refinement_rounds": 1,
+      "total_llm_calls": 3,
+      "elapsed_seconds": 13.99,
+      "retry_attempts": 1,
+      "retrieval_precision": 1.0,
+      "retrieval_recall": 1.0,
+      "retrieval_f1": 1.0,
+      "answer_correctness": 1
+    },
+    {
+      "question_id": "dact_cond_0038",
+      "question": "How many active conditions does patient 19038 currently have?",
+      "patient_subject_id": "19038",
+      "ground_truth_answer": "8",
+      "predicted_answer": "8",
+      "ground_truth_resource_ids": [
+        "Condition/19040",
+        "Condition/19060",
+        "Condition/19061",
+        "Condition/19068",
+        "Condition/19087",
+        "Condition/19214",
+        "Condition/19215",
+        "Condition/19216"
+      ],
+      "predicted_resource_ids": [
+        "Condition/19040",
+        "Condition/19060",
+        "Condition/19061",
+        "Condition/19068",
+        "Condition/19087",
+        "Condition/19214",
+        "Condition/19215",
+        "Condition/19216"
+      ],
+      "refinement_rounds": 1,
+      "total_llm_calls": 3,
+      "elapsed_seconds": 18.24,
+      "retry_attempts": 1,
+      "retrieval_precision": 1.0,
+      "retrieval_recall": 1.0,
+      "retrieval_f1": 1.0,
+      "answer_correctness": 1
+    },
+    {
+      "question_id": "dproc_count_0039",
+      "question": "How many procedures has patient 19038 had in total?",
+      "patient_subject_id": "19038",
+      "ground_truth_answer": "31",
+      "predicted_answer": "31",
+      "ground_truth_resource_ids": [
+        "Procedure/19110",
+        "Procedure/19111",
+        "Procedure/19112",
+        "Procedure/19113",
+        "Procedure/19114",
+        "Procedure/19115",
+        "Procedure/19127",
+        "Procedure/19149",
+        "Procedure/19150",
+        "Procedure/19151"
+      ],
+      "predicted_resource_ids": [
+        "Procedure/19110",
+        "Procedure/19111",
+        "Procedure/19112",
+        "Procedure/19113",
+        "Procedure/19114",
+        "Procedure/19115",
+        "Procedure/19127",
+        "Procedure/19149",
+        "Procedure/19150",
+        "Procedure/19151",
+        "Procedure/19152",
+        "Procedure/19153",
+        "Procedure/19154",
+        "Procedure/19197",
+        "Procedure/19198",
+        "Procedure/19199",
+        "Procedure/19200",
+        "Procedure/19201",
+        "Procedure/19202",
+        "Procedure/19244"
+      ],
+      "refinement_rounds": 1,
+      "total_llm_calls": 3,
+      "elapsed_seconds": 8.58,
+      "retry_attempts": 1,
+      "retrieval_precision": 0.5,
+      "retrieval_recall": 1.0,
+      "retrieval_f1": 0.6666666666666666,
+      "answer_correctness": 1
+    },
+    {
+      "question_id": "dact_med_0040",
+      "question": "How many active medication requests does patient 19038 currently have?",
+      "patient_subject_id": "19038",
+      "ground_truth_answer": "0",
+      "predicted_answer": ".",
+      "ground_truth_resource_ids": [],
+      "predicted_resource_ids": [],
+      "refinement_rounds": 1,
+      "total_llm_calls": 3,
+      "elapsed_seconds": 5.24,
+      "retry_attempts": 1,
+      "retrieval_precision": 1.0,
+      "retrieval_recall": 1.0,
+      "retrieval_f1": 1.0,
+      "answer_correctness": 0
+    },
+    {
+      "question_id": "dwt_0041",
+      "question": "What was the most recent body weight (kg) recorded for patient 19038?",
+      "patient_subject_id": "19038",
+      "ground_truth_answer": "78.6",
+      "predicted_answer": "s.",
+      "ground_truth_resource_ids": [
+        "Observation/19219"
+      ],
+      "predicted_resource_ids": [
+        "Observation/19219"
+      ],
+      "refinement_rounds": 1,
+      "total_llm_calls": 3,
+      "elapsed_seconds": 7.68,
+      "retry_attempts": 1,
+      "retrieval_precision": 1.0,
+      "retrieval_recall": 1.0,
+      "retrieval_f1": 1.0,
+      "answer_correctness": 0
+    },
+    {
+      "question_id": "dbmi_0042",
+      "question": "What was the most recent BMI recorded for patient 19038?",
+      "patient_subject_id": "19038",
+      "ground_truth_answer": "27.7",
+      "predicted_answer": "27.73",
+      "ground_truth_resource_ids": [
+        "Observation/19220"
+      ],
+      "predicted_resource_ids": [
+        "Observation/19220"
+      ],
+      "refinement_rounds": 1,
+      "total_llm_calls": 3,
+      "elapsed_seconds": 6.83,
+      "retry_attempts": 1,
+      "retrieval_precision": 1.0,
+      "retrieval_recall": 1.0,
+      "retrieval_f1": 1.0,
+      "answer_correctness": 1
+    },
+    {
+      "question_id": "dhr_0043",
+      "question": "What was the most recent heart rate (beats/min) recorded for patient 19038?",
+      "patient_subject_id": "19038",
+      "ground_truth_answer": "68.0",
+      "predicted_answer": "68",
+      "ground_truth_resource_ids": [
+        "Observation/19222"
+      ],
+      "predicted_resource_ids": [
+        "Observation/19222"
+      ],
+      "refinement_rounds": 1,
+      "total_llm_calls": 3,
+      "elapsed_seconds": 7.57,
+      "retry_attempts": 1,
+      "retrieval_precision": 1.0,
+      "retrieval_recall": 1.0,
+      "retrieval_f1": 1.0,
+      "answer_correctness": 1
+    },
+    {
+      "question_id": "dsbp_0044",
+      "question": "What was the most recent systolic blood pressure (mmHg) for patient 19038?",
+      "patient_subject_id": "19038",
+      "ground_truth_answer": "not found",
+      "predicted_answer": "not found",
+      "ground_truth_resource_ids": [],
+      "predicted_resource_ids": [],
+      "refinement_rounds": 1,
+      "total_llm_calls": 3,
+      "elapsed_seconds": 6.5,
+      "retry_attempts": 1,
+      "retrieval_precision": 1.0,
+      "retrieval_recall": 1.0,
+      "retrieval_f1": 1.0,
+      "answer_correctness": 1
+    },
+    {
+      "question_id": "dhba1c_0045",
+      "question": "What was the most recent hemoglobin A1c (%) recorded for patient 19038?",
+      "patient_subject_id": "19038",
+      "ground_truth_answer": "not found",
+      "predicted_answer": "not found",
+      "ground_truth_resource_ids": [],
+      "predicted_resource_ids": [],
+      "refinement_rounds": 1,
+      "total_llm_calls": 3,
+      "elapsed_seconds": 5.8,
+      "retry_attempts": 1,
+      "retrieval_precision": 1.0,
+      "retrieval_recall": 1.0,
+      "retrieval_f1": 1.0,
+      "answer_correctness": 1
+    },
+    {
+      "question_id": "dwt_trend_0046",
+      "question": "Has patient 19038's body weight increased or decreased from their first to their most recent recorded measurement? Answer with one word: increased, decreased, or unchanged.",
+      "patient_subject_id": "19038",
+      "ground_truth_answer": "decreased",
+      "predicted_answer": "decreased",
+      "ground_truth_resource_ids": [
+        "Observation/19090",
+        "Observation/19219"
+      ],
+      "predicted_resource_ids": [
+        "Observation/19090",
+        "Observation/19219"
+      ],
+      "refinement_rounds": 1,
+      "total_llm_calls": 3,
+      "elapsed_seconds": 10.07,
+      "retry_attempts": 1,
+      "retrieval_precision": 1.0,
+      "retrieval_recall": 1.0,
+      "retrieval_f1": 1.0,
+      "answer_correctness": 1
+    },
+    {
+      "question_id": "dwt_count_0047",
+      "question": "How many body weight observations have been recorded for patient 19038?",
+      "patient_subject_id": "19038",
+      "ground_truth_answer": "4",
+      "predicted_answer": "4",
+      "ground_truth_resource_ids": [
+        "Observation/19090",
+        "Observation/19140",
+        "Observation/19184",
+        "Observation/19219"
+      ],
+      "predicted_resource_ids": [
+        "Observation/19090",
+        "Observation/19140",
+        "Observation/19184",
+        "Observation/19219"
+      ],
+      "refinement_rounds": 1,
+      "total_llm_calls": 3,
+      "elapsed_seconds": 13.1,
+      "retry_attempts": 1,
+      "retrieval_precision": 1.0,
+      "retrieval_recall": 1.0,
+      "retrieval_f1": 1.0,
+      "answer_correctness": 1
     },
     {
       "question_id": "demo_0048",
-      "question": "What is the birth date of patient 189018?",
-      "patient_subject_id": "189018",
-      "ground_truth_answer": "1964-09-29",
-      "predicted_answer": "insufficient data",
+      "question": "What is the birth date of patient 19272?",
+      "patient_subject_id": "19272",
+      "ground_truth_answer": "2004-11-15",
+      "predicted_answer": "2004-11-15",
       "ground_truth_resource_ids": [
-        "Patient/189018"
+        "Patient/19272"
       ],
       "predicted_resource_ids": [
-        "Patient/189018"
+        "Patient/19272"
       ],
-      "refinement_rounds": 2,
-      "total_llm_calls": 5,
-      "elapsed_seconds": 26.46,
+      "refinement_rounds": 1,
+      "total_llm_calls": 3,
+      "elapsed_seconds": 13.26,
+      "retry_attempts": 1,
       "retrieval_precision": 1.0,
       "retrieval_recall": 1.0,
       "retrieval_f1": 1.0,
-      "answer_correctness": 0
+      "answer_correctness": 1
     },
     {
       "question_id": "dgender_0049",
-      "question": "What is the gender of patient 189018?",
-      "patient_subject_id": "189018",
+      "question": "What is the gender of patient 19272?",
+      "patient_subject_id": "19272",
       "ground_truth_answer": "female",
-      "predicted_answer": "insufficient data",
+      "predicted_answer": "female",
       "ground_truth_resource_ids": [
-        "Patient/189018"
+        "Patient/19272"
       ],
       "predicted_resource_ids": [
-        "Patient/189018"
+        "Patient/19272"
       ],
-      "refinement_rounds": 2,
-      "total_llm_calls": 5,
-      "elapsed_seconds": 24.26,
+      "refinement_rounds": 1,
+      "total_llm_calls": 3,
+      "elapsed_seconds": 13.67,
+      "retry_attempts": 1,
       "retrieval_precision": 1.0,
       "retrieval_recall": 1.0,
       "retrieval_f1": 1.0,
-      "answer_correctness": 0
+      "answer_correctness": 1
     }
   ]
 }

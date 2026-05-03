@@ -1,0 +1,170 @@
+{
+  "aggregate": {
+    "system": "triage_fhir",
+    "n_questions": 5,
+    "n_errors": 0,
+    "timestamp": "2026-04-25T14:26:36.318477",
+    "mean_retrieval_precision": 0.6770562770562771,
+    "mean_retrieval_recall": 0.8,
+    "mean_retrieval_f1": 0.7195084485407065,
+    "answer_correctness": 0.8,
+    "mean_refinement_rounds": 1.2,
+    "mean_llm_calls": 5.4
+  },
+  "results": [
+    {
+      "question_id": "demo_0000",
+      "question": "What is the birth date of patient 13745?",
+      "patient_subject_id": "13745",
+      "ground_truth_answer": "1947-11-15",
+      "predicted_answer": "1947-11-15",
+      "ground_truth_resource_ids": [
+        "Patient/13745"
+      ],
+      "predicted_resource_ids": [
+        "Patient/13745"
+      ],
+      "refinement_rounds": 1,
+      "total_llm_calls": 4,
+      "elapsed_seconds": 6.38,
+      "retry_attempts": 1,
+      "retrieval_precision": 1.0,
+      "retrieval_recall": 1.0,
+      "retrieval_f1": 1.0,
+      "answer_correctness": 1
+    },
+    {
+      "question_id": "dgender_0001",
+      "question": "What is the gender of patient 13745?",
+      "patient_subject_id": "13745",
+      "ground_truth_answer": "female",
+      "predicted_answer": "female",
+      "ground_truth_resource_ids": [
+        "Patient/13745"
+      ],
+      "predicted_resource_ids": [
+        "Patient/13745"
+      ],
+      "refinement_rounds": 1,
+      "total_llm_calls": 4,
+      "elapsed_seconds": 5.18,
+      "retry_attempts": 1,
+      "retrieval_precision": 1.0,
+      "retrieval_recall": 1.0,
+      "retrieval_f1": 1.0,
+      "answer_correctness": 1
+    },
+    {
+      "question_id": "dact_cond_0002",
+      "question": "How many active conditions does patient 13745 currently have?",
+      "patient_subject_id": "13745",
+      "ground_truth_answer": "23",
+      "predicted_answer": "23",
+      "ground_truth_resource_ids": [
+        "Condition/13747",
+        "Condition/13753",
+        "Condition/13759",
+        "Condition/13765",
+        "Condition/13766",
+        "Condition/13776",
+        "Condition/13783",
+        "Condition/13789",
+        "Condition/13814",
+        "Condition/13815"
+      ],
+      "predicted_resource_ids": [
+        "Patient/13745",
+        "Condition/13747",
+        "Condition/13753",
+        "Condition/13759",
+        "Condition/13765",
+        "Condition/13766",
+        "Condition/13776",
+        "Condition/13783",
+        "Condition/13789",
+        "Condition/13814",
+        "Condition/13815",
+        "Condition/13822",
+        "Condition/13838",
+        "Condition/13844",
+        "Condition/13851",
+        "Condition/13852",
+        "Condition/13858",
+        "Condition/13878",
+        "Condition/13884",
+        "Condition/14308",
+        "Condition/14590"
+      ],
+      "refinement_rounds": 1,
+      "total_llm_calls": 4,
+      "elapsed_seconds": 11.93,
+      "retry_attempts": 1,
+      "retrieval_precision": 0.47619047619047616,
+      "retrieval_recall": 1.0,
+      "retrieval_f1": 0.6451612903225806,
+      "answer_correctness": 1
+    },
+    {
+      "question_id": "denc_year_0003",
+      "question": "How many encounters did patient 13745 have in 2026?",
+      "patient_subject_id": "13745",
+      "ground_truth_answer": "4",
+      "predicted_answer": "not found",
+      "ground_truth_resource_ids": [
+        "Encounter/15629",
+        "Encounter/15684",
+        "Encounter/15690",
+        "Encounter/15745"
+      ],
+      "predicted_resource_ids": [],
+      "refinement_rounds": 2,
+      "total_llm_calls": 11,
+      "elapsed_seconds": 146.19,
+      "retry_attempts": 1,
+      "retrieval_precision": 0.0,
+      "retrieval_recall": 0.0,
+      "retrieval_f1": 0.0,
+      "answer_correctness": 0
+    },
+    {
+      "question_id": "dact_med_0004",
+      "question": "How many active medication requests does patient 13745 currently have?",
+      "patient_subject_id": "13745",
+      "ground_truth_answer": "11",
+      "predicted_answer": "11",
+      "ground_truth_resource_ids": [
+        "MedicationRequest/13861",
+        "MedicationRequest/13864",
+        "MedicationRequest/13867",
+        "MedicationRequest/13870",
+        "MedicationRequest/13898",
+        "MedicationRequest/14309",
+        "MedicationRequest/15108",
+        "MedicationRequest/15513",
+        "MedicationRequest/15727",
+        "MedicationRequest/15730"
+      ],
+      "predicted_resource_ids": [
+        "MedicationRequest/13861",
+        "MedicationRequest/13864",
+        "MedicationRequest/13867",
+        "MedicationRequest/13870",
+        "MedicationRequest/13898",
+        "MedicationRequest/14309",
+        "MedicationRequest/15108",
+        "MedicationRequest/15513",
+        "MedicationRequest/15727",
+        "MedicationRequest/15730",
+        "MedicationRequest/15733"
+      ],
+      "refinement_rounds": 1,
+      "total_llm_calls": 4,
+      "elapsed_seconds": 11.08,
+      "retry_attempts": 1,
+      "retrieval_precision": 0.9090909090909091,
+      "retrieval_recall": 1.0,
+      "retrieval_f1": 0.9523809523809523,
+      "answer_correctness": 1
+    }
+  ]
+}

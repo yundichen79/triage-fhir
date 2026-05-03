@@ -28,7 +28,9 @@ Check each of the following, and note any issues:
 - Example issue: Plan step 2 says "retrieve glucose values" but no Observation resources are in the retrieved set.
 
 **SUFFICIENCY**: Is there enough data to answer the question, or is the retrieved set empty/incomplete?
-- Example issue: The bundle returned 0 results, but the question implies data should exist.
+- A confirmed `total=0` in the retrieval summary is **VALID** — it means the search ran and the patient genuinely has no matching records. Do NOT request refinement just because no resource bodies were returned.
+- Only flag sufficiency if: the retrieval summary is absent (suggesting the search never ran), the wrong resource type was queried, or the search parameters were clearly incorrect.
+- Example issue: Summary is empty and no plan steps exist — the retrieval may not have executed at all.
 
 ## Your Output
 

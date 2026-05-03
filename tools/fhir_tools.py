@@ -2,8 +2,22 @@
 Claude tool-use JSON schemas for FHIR operations, plus execution logic.
 """
 
+import copy
 import json
 from tools.fhir_client import get_client
+
+
+def _normalize_patient_param(val: str) -> str:
+    """
+    HAPI and many R4 servers match patient reference searches more reliably
+    with Patient/{logicalId} than a bare id string.
+    """
+    if not val or not isinstance(val, str):
+        return val
+    s = val.strip()
+    if not s or s.lower().startswith("patient/") or s.startswith("urn:oid:") or s.startswith("http"):
+        return s
+    return f"Patient/{s}"
 
 # ─── Tool Definitions (Claude tool-use schema format) ────────────────────────
 
@@ -24,7 +38,11 @@ FHIR_TOOL_DEFINITIONS = [
                 },
                 "params": {
                     "type": "object",
-                    "description": "FHIR search parameters as key-value pairs, e.g. {'patient': 'abc-123', 'code': '2345-7', '_sort': '-date', '_count': '10'}",
+                    "description": (
+                        "FHIR search parameters, e.g. "
+                        "{'patient': 'Patient/12345', 'code': '2345-7', '_sort': '-date', '_count': '100'}. "
+                        "For patient, use the logical id as Patient/<id> when pre-resolved in the user message."
+                    ),
                 },
             },
             "required": ["resource_type"],
@@ -105,10 +123,10 @@ def execute_tool(tool_name: str, tool_input: dict) -> str:
     client = get_client()
 
     if tool_name == "search_fhir_resource":
-        result = client.search(
-            tool_input["resource_type"],
-            params=tool_input.get("params", {}),
-        )
+        p = copy.deepcopy(tool_input.get("params") or {})
+        if "patient" in p and p["patient"]:
+            p["patient"] = _normalize_patient_param(p["patient"])
+        result = client.search(tool_input["resource_type"], params=p)
         # Trim large bundles to avoid token overflow: cap at 20 resources for the model
         if len(result.get("entry", [])) > 20:
             result["entry"] = result["entry"][:20]
@@ -127,8 +145,11 @@ def execute_tool(tool_name: str, tool_input: dict) -> str:
                            "message": f"No Patient found for subject_id={tool_input['subject_id']}"})
 
     elif tool_name == "list_resource_references":
-        params = {"patient": tool_input["patient_fhir_id"], "_count": "50"}
+        pid = _normalize_patient_param(str(tool_input.get("patient_fhir_id", "")))
+        params = {"patient": pid, "_count": "50"}
         params.update(tool_input.get("extra_params", {}))
+        if "patient" in params and params["patient"]:
+            params["patient"] = _normalize_patient_param(str(params["patient"]))
         bundle = client.search(tool_input["resource_type"], params=params)
 
         references = []

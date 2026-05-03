@@ -55,15 +55,21 @@ def _build_user_prompt(question: str, query_result: QueryAgentResult) -> str:
 
 
 def _parse_verification_output(raw_text: str) -> dict:
-    """Extract the JSON verification report from the model's response."""
-    match = re.search(r"```json\s*(\{.*?\})\s*```", raw_text, re.DOTALL)
-    if match:
-        try:
-            return json.loads(match.group(1))
-        except json.JSONDecodeError:
-            pass
+    """Extract the JSON verification report from a ```json ... ``` block (nested objects safe)."""
+    start = re.search(r"```json\s*", raw_text, re.IGNORECASE)
+    if start:
+        inner = raw_text[start.end() :]
+        if "```" in inner:
+            inner = inner.split("```", 1)[0]
+        s = inner.lstrip()
+        if s.startswith("{"):
+            try:
+                obj, _ = json.JSONDecoder().raw_decode(s)
+                if isinstance(obj, dict):
+                    return obj
+            except json.JSONDecodeError:
+                pass
 
-    # Fallback: find any JSON object with a "status" key
     match = re.search(r'(\{[^{}]*"status"[^{}]*\})', raw_text, re.DOTALL)
     if match:
         try:
@@ -87,11 +93,20 @@ def run_verification_agent(question: str, query_result: QueryAgentResult) -> Ver
     """
     result = VerificationResult()
 
-    # If query returned nothing at all, skip LLM call and return NEEDS_REFINEMENT immediately
-    if not query_result.retrieved_resource_ids and not query_result.error:
+    # Short-circuit only when the query agent produced *nothing at all*: no IDs, no summary,
+    # and no plan steps. This indicates the retrieval never ran (API error, parse failure, etc.).
+    # Do NOT short-circuit when a summary is present — a search that returned total=0 is a
+    # valid outcome (patient has no matching records) and should be verified by the LLM.
+    summary = getattr(query_result, "retrieved_resources_summary", "") or ""
+    plan = getattr(query_result, "plan_steps", []) or []
+    if not query_result.retrieved_resource_ids and not summary and not plan and not query_result.error:
         result.status = "NEEDS_REFINEMENT"
-        result.issues = ["No resources were retrieved — the retrieval plan returned empty results."]
-        result.feedback = "The Query Agent retrieved no resources. Please re-examine the search parameters: try removing the LOINC code filter and searching by category, or use a broader date range. If the patient ID was not resolved, that is the root cause."
+        result.issues = ["No resources were retrieved and no retrieval summary was produced."]
+        result.feedback = (
+            "The Query Agent retrieved no resources and left the summary empty. "
+            "Re-examine the search parameters: try removing the LOINC code filter, "
+            "use a broader date range, or verify the patient ID was resolved correctly."
+        )
         result.confidence = 0.0
         return result
 
