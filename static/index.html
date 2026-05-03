@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRIAGE-FHIR</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --sidebar-bg: #ffffff;
+      --header-bg: #ffffff;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-light: #eff6ff;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --bot-bubble: #ffffff;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-md: 0 4px 6px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.04);
+      --radius: 16px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { font-size: 16px; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* ── Header ─────────────────────────────────── */
+    header {
+      background: var(--header-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+      z-index: 10;
+      flex-shrink: 0;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: -0.4px;
+    }
+
+    .logo-divider { color: var(--border); font-weight: 300; }
+
+    .logo-sub {
+      font-size: 16px;
+      color: var(--text-muted);
+    }
+
+    .header-badge {
+      margin-left: auto;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 4px 14px;
+      border-radius: 20px;
+    }
+
+    /* ── Layout ──────────────────────────────────── */
+    .layout {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    /* ── Sidebar ─────────────────────────────────── */
+    aside {
+      width: 260px;
+      background: var(--sidebar-bg);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 24px 20px;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .sidebar-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 15px;
+      color: var(--text);
+      background: #f8fafc;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.15s;
+      font-family: inherit;
+    }
+
+    select:focus { border-color: var(--primary); background: white; }
+
+    .sidebar-note {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      padding-top: 4px;
+    }
+
+    .sidebar-divider {
+      margin: 14px 0;
+      border: none;
+      border-top: 1px solid var(--border);
+    }
+
+    .sidebar-tip {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .sidebar-tip strong { color: var(--text); }
+
+    /* ── Chat area ───────────────────────────────── */
+    .chat-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      max-width: 900px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      scroll-behavior: smooth;
+    }
+
+    /* Scrollbar */
+    .messages::-webkit-scrollbar { width: 6px; }
+    .messages::-webkit-scrollbar-track { background: transparent; }
+    .messages::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+
+    /* ── Empty state ─────────────────────────────── */
+    .empty-state {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 40px;
+    }
+
+    .empty-icon {
+      width: 68px;
+      height: 68px;
+      background: var(--primary-light);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      margin-bottom: 4px;
+    }
+
+    .empty-state h3 {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .empty-state p {
+      font-size: 15px;
+      max-width: 300px;
+      line-height: 1.5;
+    }
+
+    .example-qs {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .example-q {
+      padding: 10px 16px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .example-q:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    /* ── Message row ─────────────────────────────── */
+    .message {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .message.user {
+      flex-direction: row-reverse;
+    }
+
+    .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      flex-shrink: 0;
+    }
+
+    .user .avatar { background: var(--primary); }
+    .bot  .avatar { background: var(--primary-light); }
+
+    /* ── Bubbles ─────────────────────────────────── */
+    .bubble {
+      padding: 14px 18px;
+      border-radius: var(--radius);
+      line-height: 1.6;
+      font-size: 16px;
+      max-width: 640px;
+    }
+
+    .user .bubble {
+      background: var(--primary);
+      color: white;
+      border-top-right-radius: 4px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .bot .bubble {
+      background: var(--bot-bubble);
+      color: var(--text);
+      border-top-left-radius: 4px;
+      box-shadow: var(--shadow-md);
+    }
+
+    /* ── Progress indicator ──────────────────────── */
+    .progress-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid #e2e8f0;
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── Answer ──────────────────────────────────── */
+    .answer-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .answer-text {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 14px;
+      line-height: 1.3;
+    }
+
+    /* ── Audit trace ─────────────────────────────── */
+    .audit-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      color: var(--primary);
+      cursor: pointer;
+      user-select: none;
+      padding: 4px 0;
+      border: none;
+      background: none;
+      font-family: inherit;
+    }
+
+    .audit-toggle:hover { text-decoration: underline; }
+
+    .audit-arrow { font-size: 10px; transition: transform 0.2s; }
+    .audit-arrow.open { transform: rotate(90deg); }
+
+    .audit-content {
+      margin-top: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 13px;
+      font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+      white-space: pre-wrap;
+      line-height: 1.7;
+      color: #475569;
+      display: none;
+      max-height: 320px;
+      overflow-y: auto;
+    }
+
+    .audit-content.open { display: block; }
+
+    /* ── Metadata pills ──────────────────────────── */
+    .pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .pill {
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 500;
+      background: #f1f5f9;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    /* ── Error ───────────────────────────────────── */
+    .error-bubble {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    /* ── Input footer ────────────────────────────── */
+    footer {
+      padding: 16px 28px 20px;
+      background: white;
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -1px 3px rgba(0,0,0,0.04);
+    }
+
+    .input-row {
+      display: flex;
+      gap: 12px;
+      align-items: flex-end;
+    }
+
+    textarea {
+      flex: 1;
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 16px;
+      font-family: inherit;
+      resize: none;
+      outline: none;
+      line-height: 1.5;
+      max-height: 120px;
+      transition: border-color 0.15s;
+      background: #f8fafc;
+      color: var(--text);
+    }
+
+    textarea:focus { border-color: var(--primary); background: white; }
+    textarea::placeholder { color: #94a3b8; }
+
+    .send-btn {
+      padding: 12px 22px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+      white-space: nowrap;
+      font-family: inherit;
+      flex-shrink: 0;
+    }
+
+    .send-btn:hover:not(:disabled) {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .send-btn:active:not(:disabled) { transform: translateY(0); }
+    .send-btn:disabled { background: #94a3b8; cursor: not-allowed; }
+
+    .input-hint {
+      font-size: 13px;
+      color: #94a3b8;
+      margin-top: 7px;
+      padding-left: 2px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div>
+    <span class="logo">TRIAGE-FHIR</span>
+    <span class="logo-divider"> · </span>
+    <span class="logo-sub">Tri-Agent Clinical QA</span>
+  </div>
+  <span class="header-badge">Claude Sonnet · HAPI FHIR R4</span>
+</header>
+
+<div class="layout">
+  <aside>
+    <div class="sidebar-label">Patient</div>
+    <select id="patientSelect" title="Select a patient"></select>
+    <p class="sidebar-note">Synthetic patients from Synthea — no real PHI.</p>
+    <hr class="sidebar-divider" />
+    <p class="sidebar-tip">
+      <strong>Three agents</strong> collaborate on each question: Query → Verify → Reason.
+    </p>
+  </aside>
+
+  <div class="chat-area">
+    <div class="messages" id="messages">
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">🏥</div>
+        <h3>Ask a clinical question</h3>
+        <p>Select a patient from the sidebar, then type a question below.</p>
+        <div class="example-qs">
+          <button class="example-q" onclick="fillQuestion(this)">What is this patient's birth date?</button>
+          <button class="example-q" onclick="fillQuestion(this)">What is the most recent blood pressure reading?</button>
+          <button class="example-q" onclick="fillQuestion(this)">List all active conditions for this patient.</button>
+          <button class="example-q" onclick="fillQuestion(this)">What medications is this patient currently taking?</button>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="input-row">
+        <textarea
+          id="questionInput"
+          rows="1"
+          placeholder="Ask a clinical question about the selected patient…"
+        ></textarea>
+        <button class="send-btn" id="askBtn" onclick="ask()">Ask</button>
+      </div>
+      <div class="input-hint">Enter to send &nbsp;·&nbsp; Shift+Enter for new line</div>
+    </footer>
+  </div>
+</div>
+
+<script>
+  const messagesEl  = document.getElementById('messages');
+  const questionInput = document.getElementById('questionInput');
+  const patientSelect = document.getElementById('patientSelect');
+  const askBtn        = document.getElementById('askBtn');
+  let isStreaming = false;
+
+  // ── Load patients ─────────────────────────────────────────────────────────
+  fetch('/api/patients')
+    .then(r => r.json())
+    .then(ids => {
+      patientSelect.innerHTML = ids
+        .map(id => `<option value="${id}">Patient ${id}</option>`)
+        .join('');
+    })
+    .catch(() => {
+      patientSelect.innerHTML = '<option value="">Failed to load patients</option>';
+    });
+
+  // ── Auto-resize textarea ──────────────────────────────────────────────────
+  questionInput.addEventListener('input', () => {
+    questionInput.style.height = 'auto';
+    questionInput.style.height = Math.min(questionInput.scrollHeight, 120) + 'px';
+  });
+
+  questionInput.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      ask();
+    }
+  });
+
+  // ── Fill question from example ────────────────────────────────────────────
+  function fillQuestion(btn) {
+    questionInput.value = btn.textContent;
+    questionInput.dispatchEvent(new Event('input'));
+    questionInput.focus();
+  }
+
+  // ── Send a question ───────────────────────────────────────────────────────
+  function ask() {
+    const question  = questionInput.value.trim();
+    const patientId = patientSelect.value;
+    if (!question || !patientId || isStreaming) return;
+
+    isStreaming = true;
+    askBtn.disabled = true;
+    questionInput.value = '';
+    questionInput.style.height = 'auto';
+
+    const empty = document.getElementById('emptyState');
+    if (empty) empty.remove();
+
+    appendUserMessage(question);
+    const botEl = appendBotProgress('Connecting to FHIR server…');
+
+    const url = `/api/stream?question=${encodeURIComponent(question)}&patient_id=${encodeURIComponent(patientId)}`;
+    const es  = new EventSource(url);
+    let done  = false;
+
+    es.addEventListener('progress', e => {
+      const { message } = JSON.parse(e.data);
+      updateProgress(botEl, message);
+    });
+
+    es.addEventListener('result', e => {
+      done = true;
+      es.close();
+      const data = JSON.parse(e.data);
+      showResult(botEl, data);
+      isStreaming = false;
+      askBtn.disabled = false;
+    });
+
+    es.addEventListener('error', e => {
+      if (done) return;
+      es.close();
+      let msg = 'Something went wrong — check that the FHIR server is running.';
+      try { msg = JSON.parse(e.data).message; } catch {}
+      showError(botEl, msg);
+      isStreaming = false;
+      askBtn.disabled = false;
+    });
+  }
+
+  // ── DOM helpers ───────────────────────────────────────────────────────────
+  function appendUserMessage(text) {
+    const el = document.createElement('div');
+    el.className = 'message user';
+    el.innerHTML = `
+      <div class="avatar">💬</div>
+      <div class="bubble">${escHtml(text)}</div>
+    `;
+    messagesEl.appendChild(el);
+    scrollBottom();
+  }
+
+  function appendBotProgress(msg) {
+    const el = document.createElement('div');
+    el.className = 'message bot';
+    el.innerHTML = `
+      <div class="avatar">🏥</div>
+      <div class="bubble">
+        <div class="progress-row">
+          <div class="spinner"></div>
+          <span class="stage-msg">${escHtml(msg)}</span>
+        </div>
+      </div>
+    `;
+    messagesEl.appendChild(el);
+    scrollBottom();
+    return el;
+  }
+
+  function updateProgress(el, msg) {
+    el.querySelector('.stage-msg').textContent = msg;
+    scrollBottom();
+  }
+
+  function showResult(el, data) {
+    const { answer, audit_trace, metadata } = data;
+    const traceId = 'trace-' + Date.now();
+    const rounds  = metadata.refinement_rounds;
+    el.querySelector('.bubble').innerHTML = `
+      <div class="answer-label">Answer</div>
+      <div class="answer-text">${escHtml(answer)}</div>
+      <button class="audit-toggle" onclick="toggleTrace('${traceId}')">
+        <span class="audit-arrow" id="${traceId}-arrow">▶</span> Audit trace
+      </button>
+      <pre class="audit-content" id="${traceId}">${escHtml(audit_trace)}</pre>
+      <div class="pills">
+        <span class="pill">🔁 ${rounds} refinement${rounds !== 1 ? 's' : ''}</span>
+        <span class="pill">🤖 ${metadata.total_llm_calls} LLM calls</span>
+        <span class="pill">📄 ${metadata.resource_count} resources</span>
+      </div>
+    `;
+    scrollBottom();
+  }
+
+  function showError(el, msg) {
+    el.querySelector('.bubble').innerHTML = `
+      <div class="error-bubble">⚠️ ${escHtml(msg)}</div>
+    `;
+    scrollBottom();
+  }
+
+  function toggleTrace(id) {
+    const content = document.getElementById(id);
+    const arrow   = document.getElementById(id + '-arrow');
+    const isOpen  = content.classList.toggle('open');
+    arrow.classList.toggle('open', isOpen);
+    scrollBottom();
+  }
+
+  function scrollBottom() {
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
+
+  function escHtml(s) {
+    return String(s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+</script>
+</body>
+</html>
