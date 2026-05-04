@@ -2,7 +2,9 @@
   <h1>TRIAGE-FHIR</h1>
   <h3>A Tri-agent LLM Framework for Explainable Question Answering over FHIR EHRs</h3>
 
+  [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/) [![FastAPI](https://img.shields.io/badge/FastAPI-0.111+-009688.svg)](https://fastapi.tiangolo.com/) [![FHIR R4](https://img.shields.io/badge/FHIR-R4-orange.svg)](https://hl7.org/fhir/R4/) [![Claude Haiku](https://img.shields.io/badge/Claude-Haiku_4.5-6B46C1.svg)](https://www.anthropic.com/) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
   <p align="center">
+  
   🔥 Yale CPSC 5770 Best Final Project
   </p>
   <p align="center">
