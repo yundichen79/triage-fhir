@@ -1,29 +1,38 @@
-# TRIAGE-FHIR
+<div align="center">
+  <h1>TRIAGE-FHIR</h1>
+  <h3>A Tri-agent LLM Framework for Explainable Question Answering over FHIR EHRs</h3>
 
-**A tri-agent LLM framework for explainable question answering over FHIR EHRs**
-
-Yale CPSC 577 Final Project — Yundi Chen, Jun Ni · *Yale CPSC 5770 Best Final Project*
-
----
-
-TRIAGE-FHIR answers clinical questions about individual patients by querying a live FHIR R4 server (HAPI FHIR) and turning the retrieved evidence into a natural-language response. Every answer comes with an audit trace which is a step-by-step derivation that cites the exact FHIR Resource IDs used, so the reasoning is checkable from source.
-
-Rather than delegating everything to one big prompt, the system splits the work across three specialized agents that collaborate through a refinement loop. Each agent owns exactly one job: plan and execute retrieval, validate what came back, or reason toward a final answer. This catches retrieval errors before they reach the reasoning step and keeps outputs structured and citable.
-
-The system uses **three specialized LLM agents** (all powered by `claude-haiku-4-5-20251001`) that
-collaborate through a refinement loop rather than delegating everything to a single monolithic
-prompt. This separation of concerns improves retrieval quality, catches errors before they reach
-the reasoning step, and produces structured, citeable outputs.
-
-This workspace uses [Synthea](https://github.com/synthetichealth/synthea)-generated synthetic
-patient data instead of real clinical records, so no protected health information is ever sent
-to the LLM API.
+  <p align="center">
+  🔥 Yale CPSC 5770 Best Final Project
+  </p>
+  <p align="center">
+  TRIAGE-FHIR is a tri-agent clinical QA system over FHIR-native EHR data. A query agent retrieves patient resources from a live HAPI FHIR server, a verification agent audits and refines the retrieval, and a reasoning agent   synthesizes a concise answer with a full audit trace citing exact FHIR resource IDs.
+  </p>
+</div>
 
 ---
 
-## Overview
+## 📖 Table of Contents
 
-### Architecture
+- [Overview](#-overview)
+- [Architecture](#-architecture)
+- [Chatbot](#-chatbot)
+- [Setup](#-data-preparation)
+- [Quick Start](#-quick-start)
+- [Evaluation](#-evaluation)
+- [Repository Structure](#-repository-structure)
+
+
+---
+
+## 🌟 Overview
+
+TRIAGE-FHIR answers clinical questions about individual patients by querying a live HAPI FHIR R4 server and turning retrieved evidence into a natural-language response. Every answer includes an audit trace — a step-by-step derivation citing the exact FHIR Resource IDs used, so reasoning is checkable from source.
+
+The system splits work across three specialized agents collaborating through a refinement loop: a **query agent** plans
+and executes retrieval, a **verification agent** validates what came back, and a **reasoning agent** synthesizes the final answer. This catches retrieval errors before they reach the reasoning step and keeps outputs structured and citable. Patient data is generated with [Synthea](https://github.com/synthetichealth/synthea)
+
+### 🏗️ Architecture
 
 ```
 Clinical Question + Patient ID
@@ -59,7 +68,7 @@ Clinical Question + Patient ID
   Answer + Audit Trace
 ```
 
-### Query Agent
+### 🤖 Query Agent
 
 Converts a natural-language clinical question into a FHIR retrieval plan and executes it. The agent runs Claude tool-use in a multi-turn loop, calling four FHIR tools:
 
@@ -69,26 +78,6 @@ Converts a natural-language clinical question into a FHIR retrieval plan and exe
 - **`list_resource_references`**: Summarize available resources for discovery
 
 Continues calling tools until it has enough data, then emits a structured JSON block:
-
-**How it works:**
-
-- The orchestrator pre-resolves the patient FHIR UUID once before the first query round and injects
-  it into the prompt, so the Query Agent can skip `get_patient_fhir_id` and use the correct
-  `Patient/<id>` reference on every search.
-- Uses **Claude tool-use** in a multi-turn loop (up to `MAX_QUERY_ITERATIONS = 4` iterations) to
-  call four FHIR tools:
-  - `get_patient_fhir_id(subject_id)` — resolve the patient identifier to a FHIR UUID (skipped when pre-resolved).
-  - `search_fhir_resource(resource_type, params)` — search by LOINC code, date range, status, etc.
-  - `get_fhir_resource_by_id(resource_type, resource_id)` — fetch a single known resource.
-  - `list_resource_references(resource_type, patient_fhir_id)` — summarize available resources for discovery.
-- Always emits a `retrieved_resources_summary` in the final JSON block — even when all searches
-  return `total=0`. This lets downstream agents distinguish a successful zero-result search from a
-  retrieval failure.
-- In **single-turn ablation** mode (`multi_turn=False`), the agent executes only one batch of tool
-  calls before being forced to produce a final response.
-- Sets an explicit error if all iterations are exhausted without producing a final JSON block.
-
-**Final JSON block format:**
 
 ```json
 {
@@ -104,7 +93,7 @@ Continues calling tools until it has enough data, then emits a structured JSON b
 
 **Key files:** `agents/query_agent.py`, `prompts/query_agent_system.txt`
 
-### Verification Agent
+### 🤖 Verification Agent
 
 Validates the retrieved resources before any answer is generated by reasoning over what the Query Agent returned. It checks:
 
@@ -113,15 +102,9 @@ Validates the retrieved resources before any answer is generated by reasoning ov
 - **Temporal accuracy**: If the question asks for "most recent" or a date range, does the data reflect that?
 - **Code accuracy**: Were the correct clinical codes used (LOINC, SNOMED, ICD-10)?
 - **Plan-resource consistency**: Do retrieved resources match what the plan intended?
-- **Sufficiency**: Is there enough data to answer? A confirmed `total=0` in the summary is treated as **VALID** (no matching records), not as a failure.
+- **Sufficiency**: Is there enough data to answer? A confirmed `total=0` in the summary is treated as VALID (no matching records), not as a failure.
 
-It returns a structured verdict that decides whether feedback loops back to the Query Agent or the pipeline continues.
-
-**How it works:**
-
-- Receives the original question and the full `QueryAgentResult`.
-- Checks the six dimensions above without access to any external API.
-- Returns a structured verdict:
+It returns a structured verdict that decides whether feedback loops back to the Query Agent or the pipeline continues:
 
   ```json
   {
@@ -132,34 +115,12 @@ It returns a structured verdict that decides whether feedback loops back to the 
   }
   ```
 
-- Short-circuits to `NEEDS_REFINEMENT` **only** when the query result has no resource IDs,
-  no summary, and no plan steps — indicating the retrieval never ran at all.
-- If `NEEDS_REFINEMENT`, the feedback is passed back to the Query Agent for another round
-  (up to `MAX_REFINEMENT_ROUNDS = 2`). If `VALID`, the pipeline proceeds to the Reasoning Agent.
-
-**Key files:** `agents/verification_agent.py`, `prompts/verification_agent_system.txt`
-
-### Reasoning Agent
+### 🤖 Reasoning Agent
 
 Takes the verified evidence and produces a final answer with a full audit trail. Every response has two required sections:
 
 - **Derivation**: 3–7 reasoning steps, each citing at least one ResourceType/id
 - **Answer**: A single normalized line (number without units, date as YYYY-MM-DD, yes/no, or comma-separated list)
-
-**How it works:**
-
-- Receives the question, the verified resources, the retrieval summary, and the verification report.
-- Produces a response in two mandatory sections:
-  - **DERIVATION** — 3–7 reasoning steps, each citing at least one `ResourceType/id` token.
-  - **ANSWER** — a single normalized value. Format rules:
-    - Numbers: without units (`82.3` not `82.3 kg`)
-    - Dates: `YYYY-MM-DD`
-    - Counts: integer (use `0` if `total=0` confirmed in summary — never `not found` for counts)
-    - Yes/no: `yes` or `no`
-    - Trend: exactly `increased`, `decreased`, or `unchanged`
-    - Missing data: `not found` (for observation questions when `total=0` confirmed in summary)
-- Short-circuits to `not found` only when no resources, no summary, and no plan steps exist
-  (retrieval completely failed before any search ran).
 
 Example output:
 
@@ -173,9 +134,7 @@ DERIVATION:
 ANSWER: 82.3
 ```
 
-**Key files:** `agents/reasoning_agent.py`, `prompts/reasoning_agent_system.txt`
-
-### Orchestrator
+### 📯 Orchestrator
 
 Controls the refinement loop and assembles the final results:
 
@@ -191,30 +150,23 @@ PipelineResult:
 
 **Ablation flags** on `run_pipeline()`:
 
-- `use_verification=False` — skip Agent 2 entirely (Ablation 1: No Verification)
-- `multi_turn=False` — run Query Agent in single-turn mode (Ablation 2: Single-Turn)
+- `use_verification=False`: skip Agent 2 entirely (Ablation 1: No Verification)
+- `multi_turn=False`: run Query Agent in single-turn mode (Ablation 2: Single-Turn)
 
-### FHIR tool layer (`tools/`)
+## 🔧 FHIR tools
 
-| File | Purpose |
-|---|---|
-| `fhir_client.py` | `requests`-based HTTP client for HAPI FHIR with tenacity retry (3 attempts, exponential backoff) |
-| `fhir_tools.py` | Claude tool-use JSON schemas + `execute_tool()` dispatcher; normalizes `patient` params to `Patient/<id>` format; caps tool results at 20 entries to avoid token overflow |
-| `fhir_resource_index.py` | Reference table of supported resource types and search parameters, injected into the Query Agent system prompt |
+The query agent has access to four FHIR tools for structured patient data retrieval:
+  
+  | Tool | Description |
+  |---|---|
+  | `get_patient_fhir_id` | Resolves a patient identifier to its FHIR UUID |
+  | `search_fhir_resource` | Searches resources by type, LOINC/SNOMED code, date range, and status |
+  | `get_fhir_resource_by_id` | Fetches a single resource by type and ID |
+  | `list_resource_references` | Discovers available resource types for a given patient |
 
-`FHIRClient.get_patient_fhir_id()` handles UUID-style HAPI IDs (pass-through) and numeric HAPI IDs
-(pass-through), keeping the interface uniform.
+---
 
-### Data layer
-
-| Path | Contents |
-|---|---|
-| `data/raw/synthea-fhir/` | Synthea FHIR R4 Transaction Bundle JSON files (one per patient) |
-| `data/processed/synthea_patient_ids.json` | HAPI-assigned Patient FHIR IDs, written by `import_synthea.py` |
-| `data/processed/eval_questions_synthea.json` | Auto-generated Q&A benchmark with multi-difficulty questions |
-| `fhir_server/docker-compose.yml` | HAPI FHIR v6 + PostgreSQL 16 |
-
-### Chatbot
+## 💬 Chatbot
 
 TRIAGE-FHIR ships with a chatbot interface that makes the pipeline interactive and observable. Select a synthetic patient, ask any clinical question, and watch all three agents work in real time: the browser streams live stage updates as the pipeline moves from FHIR retrieval through verification and into reasoning.
 
@@ -224,17 +176,15 @@ The final response shows the normalized answer alongside a collapsible audit tra
 |:---:|:---:|:---:|
 | ![Homepage](static/homepage.png) | ![Agent calls](static/agent_calls.png) | ![Answer](static/answering.png) |
 
-Run the web UI (from the project root, with dependencies installed and `.env` configured):
+Run the web UI from the project root, with dependencies installed and `.env` configured:
 
 ```bash
 uvicorn app:app --reload --port 8000
 ```
 
-Then open `http://127.0.0.1:8000` (or the URL shown in the terminal).
-
 ---
 
-## Setup
+## ⚙️ Setup
 
 ### 1. Create environment and install dependencies
 
@@ -310,7 +260,7 @@ for question types and ground-truth conventions.
 
 ---
 
-## Quick test
+## ⚡️ Quick Start
 
 ```bash
 python -c "
@@ -330,7 +280,7 @@ print('Total LLM calls:', result.total_llm_calls)
 
 ---
 
-## Evaluation
+## 📊 Evaluation
 
 ### Metrics
 
@@ -341,18 +291,6 @@ print('Total LLM calls:', result.total_llm_calls)
 | Retrieval F1 | Harmonic mean of P and R | Overall retrieval quality |
 | Answer Correctness | Binary exact match after normalization | Normalized: units stripped, dates → YYYY-MM-DD, numbers → 1 decimal |
 
-**Normalization details (`evaluation/metrics.py`):**
-
-- "Not found" synonyms (`"insufficient data"`, `"no data"`, `"not available"`, `"unknown"`, `"none"`, etc.)
-  all normalize to `"not found"` for comparison against ground-truth.
-- Numbers are rounded to 1 decimal; whole numbers are returned as integers (`"5.0"` → `"5"`).
-- Dates in any common format are canonicalized to `YYYY-MM-DD`.
-
-**Error handling in aggregates:**
-
-- Questions that error (API failure, timeout after retries) always receive metrics of 0.0 — they
-  are not excluded from the aggregate, so error-prone systems are correctly penalized.
-- `.partial.json` files (from Ctrl+C interrupted runs) are excluded from `analyze_results.py`.
 
 ### Ablations
 
@@ -386,13 +324,13 @@ python evaluation/run_eval.py --system no_verification --n 50 \
 python evaluation/run_eval.py --system single_turn --n 50 \
   --data data/processed/eval_questions_synthea.json --delay 30
 
-# Analyze and compare all results (pass a directory or explicit JSON paths)
+# Analyze and compare all results
 python evaluation/analyze_results.py results/
 ```
 
 Ground-truth resource IDs come from `eval_questions_synthea.json`, derived programmatically from
 the FHIR server at dataset generation time. For count and "not found" questions, the ground-truth
-ID list is empty (no specific resource body is required to answer).
+ID list is empty.
 
 ### Evaluation dataset
 
@@ -414,54 +352,52 @@ provably correct ground-truth answers and resource IDs. Questions span three dif
 | `dwt_trend` | Did weight increase or decreased from first to most recent? | Hard | Requires two queries (`_sort=date` and `_sort=-date`); comparison; answer is `increased`/`decreased`/`unchanged` |
 | `dwt_count` | How many body weight observations are recorded? | Hard | Must read `bundle.total`, not count returned entries |
 
-**Ground-truth conventions:**
-
-- Count questions return `"0"` when no matching resources exist (not `"not found"`).
-- Observation questions return `"not found"` when no observation of that type exists for the patient.
-- Trend questions (`dwt_trend`) are skipped for patients with fewer than 2 weight observations
-  (the question is ill-posed, not a "not found" case).
-- Encounter-year questions (`denc_year`) are skipped when no suitable year can be selected.
-
 ---
 
-## Project structure
+## 🧱 Repository structure
 
 ```
 triage-fhir/
-├── app.py                           # FastAPI server + SSE streaming (chatbot)
-├── static/
-│   └── index.html                   # Chatbot web UI
-├── config.py                        # API keys, model name, loop limits
-├── requirements.txt
+├── app.py                           # FastAPI backend + SSE streaming
+├── static/index.html                # Chatbot web UI
+├── config.py                        # Model name, API keys, loop limits
 ├── data/
-│   ├── raw/synthea-fhir/            # Synthea FHIR R4 Bundle JSON files (one per patient)
+│   ├── raw/synthea-fhir/            # Synthea FHIR R4 bundles
 │   └── processed/
-│       ├── synthea_patient_ids.json # HAPI-assigned patient IDs (written by import_synthea.py)
-│       └── eval_questions_synthea.json  # Generated Q&A benchmark
+│       ├── synthea_patient_ids.json # HAPI patient IDs
+│       └── eval_questions_synthea.json  # Q&A benchmark
 ├── fhir_server/
 │   ├── docker-compose.yml           # HAPI FHIR v6 + PostgreSQL 16
-│   ├── import_synthea.py            # Bulk-import Synthea bundles (shared resources first)
-│   └── verify_synthea_import.py     # Sanity-check resource counts
+│   ├── import_synthea.py            # Bulk-import bundles
+│   └── verify_synthea_import.py     # Verify resource counts
 ├── tools/
-│   ├── fhir_client.py               # HAPI FHIR REST client (tenacity retry, 3 attempts)
-│   ├── fhir_tools.py                # Claude tool schemas + dispatcher (patient param normalization)
-│   └── fhir_resource_index.py       # Supported resource types + search params (injected into prompt)
+│   ├── fhir_client.py               # FHIR REST client with retry
+│   ├── fhir_tools.py                # Claude tool schemas + dispatcher
+│   └── fhir_resource_index.py       # Supported resource types + search params
 ├── agents/
-│   ├── orchestrator.py              # Pipeline controller: pre-resolves patient UUID, runs refinement loop
-│   ├── query_agent.py               # Agent 1: multi-turn FHIR retrieval + backfill + loop exhaustion detection
-│   ├── verification_agent.py        # Agent 2: resource validation (smart zero-result shortcut)
-│   └── reasoning_agent.py           # Agent 3: answer synthesis (distinguishes "0" count from "not found")
+│   ├── orchestrator.py              # Pipeline controller
+│   ├── query_agent.py               # Agent 1: FHIR retrieval
+│   ├── verification_agent.py        # Agent 2: resource validation
+│   └── reasoning_agent.py           # Agent 3: answer synthesis
 ├── prompts/
-│   ├── query_agent_system.txt       # Instructs model to always write summary, even for total=0
-│   ├── verification_agent_system.txt # total=0 confirmed in summary is VALID, not a sufficiency issue
-│   └── reasoning_agent_system.txt   # "How many" + total=0 → "0"; "What was" + total=0 → "not found"
+│   ├── query_agent_system.txt
+│   ├── verification_agent_system.txt
+│   └── reasoning_agent_system.txt
 ├── baselines/
-│   ├── single_agent.py              # One-agent baseline (Claude + FHIR tools, full format rules)
-│   └── vanilla_llm.py               # Zero-shot Claude baseline (no FHIR access)
+│   ├── single_agent.py              # Single-agent baseline
+│   └── vanilla_llm.py               # Zero-shot baseline (no FHIR)
 ├── evaluation/
-│   ├── generate_synthea_eval.py     # Auto-generate Q&A: 12 templates, 3 difficulty levels
-│   ├── run_eval.py                  # Batch runner: per-question metrics, error rows always score 0
-│   ├── metrics.py                   # Precision, recall, F1, answer correctness + not-found normalization
-│   └── analyze_results.py           # Cross-system comparison + figures (skips .partial.json)
-└── results/                         # Evaluation JSON outputs + figures/
+│   ├── generate_synthea_eval.py     # Q&A dataset generation
+│   ├── run_eval.py                  # Batch evaluation runner
+│   ├── metrics.py                   # Precision, recall, F1, answer correctness
+│   └── analyze_results.py           # Cross-system comparison + figures
+└── results/
+    ├── triage_fhir_50.json          # Full pipeline results (n=50)
+    ├── no_verification_50.json      # Ablation: no verification
+    ├── single_agent_50.json         # Ablation: single agent
+    ├── single_turn_50.json          # Ablation: single turn
+    ├── plot_results.py              # Figure generation
+    ├── fig1_grouped_bar.png
+    ├── fig2_radar.png
+    └── fig3_boxplots.png
 ```
