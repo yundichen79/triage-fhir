@@ -10,6 +10,9 @@
   <p align="center">
   TRIAGE-FHIR is a tri-agent clinical QA system over FHIR-native EHR data. A query agent retrieves patient resources from a live HAPI FHIR server, a verification agent audits and refines the retrieval, and a reasoning agent   synthesizes a concise answer with a full audit trace citing exact FHIR resource IDs.
   </p>
+  <p align="center">
+  <b>Follow-up:</b> <a href="https://github.com/yundichen79/beyond-triage-fhir">Beyond TRIAGE-FHIR</a> studies whether supervised fine-tuning on verified teacher trajectories makes a small tool-using model (Qwen3-8B) more accurate or efficient at FHIR chart-review questions.
+  </p>
 </div>
 
 ---
